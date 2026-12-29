@@ -1,0 +1,2778 @@
+[
+  {
+    "id": "banner_main_01",
+    "title": "Saiyan Arrival",
+    "subtitle": "Saiyan Saga",
+    "badgeText": "SPECIAL BANNER",
+    "cost": 50,
+    "multiCost": 450,
+    "items": [
+      {
+        "charId": "char_002",
+        "name": "Piccolo",
+        "title": "Raging Roar",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1200,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_002/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 5,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_003",
+        "name": "Kriline",
+        "title": "Earthling",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_003/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 10
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 15,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "NPC_1",
+        "name": "Saibaman",
+        "title": "",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_1/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 20
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 22,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_004",
+        "name": "Vegeta",
+        "title": "Ultra Limit",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_004/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 70
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "rate": 1,
+        "showOnBanner": true
+      },
+      {
+        "charId": "char_008",
+        "name": "Raditz",
+        "title": "Raditz the Runt",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1300,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_008/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_007",
+        "name": "Nappa",
+        "title": "Cold Blood",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 3000,
+          "atk": 1000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_007/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 75
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 5,
+        "showOnBanner": true
+      },
+      {
+        "charId": "char_018",
+        "name": "Yamucha",
+        "title": "Fang of the Wolf",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_018/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_019",
+        "name": "Tien",
+        "title": "Three-Eyed Ascetic",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 2200,
+          "atk": 1800,
+          "def": 1000
+        },
+        "portrait": "assets/characters/char_019/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "NPC_2",
+        "name": "Frieza Soldier",
+        "title": "Frieza Soldier",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_2/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 22
+      }
+    ],
+    "showcaseIds": [
+      "char_004",
+      "char_007"
+    ],
+    "bannerImage": "assets/gacha/1.png",
+    "cutsceneGif": "assets/gacha/summon_dokkan.gif",
+    "cutsceneDurationMs": 2500,
+    "bannerImageUrl": "assets/gacha/1.png"
+  },
+  {
+    "id": "banner_1797360277112",
+    "title": "Low Class Warrior",
+    "subtitle": "“It's up to me... I'm... I'm gonna change the future!”",
+    "badgeText": "SPECIAL BANNER",
+    "cost": 50,
+    "multiCost": 450,
+    "items": [
+      {
+        "charId": "char_001",
+        "name": "Son Goku",
+        "title": "Saiyan Raised on Earth",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 3000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_001/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "rate": 5,
+        "showOnBanner": true
+      },
+      {
+        "charId": "char_002",
+        "name": "Piccolo",
+        "title": "Raging Roar",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1200,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_002/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 5,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_003",
+        "name": "Kriline",
+        "title": "Earthling",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_003/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 10
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 15,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "NPC_1",
+        "name": "Saibaman",
+        "title": "",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_1/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 20
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 22,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_006",
+        "name": "Bardock",
+        "title": "Saiyan Pride",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_006/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 50
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "rate": 1,
+        "showOnBanner": true
+      },
+      {
+        "charId": "char_008",
+        "name": "Raditz",
+        "title": "Raditz the Runt",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1300,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_008/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_018",
+        "name": "Yamucha",
+        "title": "Fang of the Wolf",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_018/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_019",
+        "name": "Tien",
+        "title": "Three-Eyed Ascetic",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 2200,
+          "atk": 1800,
+          "def": 1000
+        },
+        "portrait": "assets/characters/char_019/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "NPC_2",
+        "name": "Frieza Soldier",
+        "title": "Frieza Soldier",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_2/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 22
+      }
+    ],
+    "showcaseIds": [
+      "char_001",
+      "char_006"
+    ],
+    "bannerImage": "assets/gacha/2.png",
+    "cutsceneGif": "assets/gacha/summon_dokkan.gif",
+    "cutsceneDurationMs": 2500,
+    "bannerImageUrl": "assets/gacha/2.png"
+  },
+  {
+    "id": "banner_1797824889239",
+    "title": "Namek Rising",
+    "subtitle": "Legendary Goku Turn to SSJ",
+    "badgeText": "FESTIVAL",
+    "cost": 50,
+    "multiCost": 450,
+    "items": [
+      {
+        "charId": "char_001",
+        "name": "Son Goku",
+        "title": "Saiyan Raised on Earth",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 3000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_001/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 3,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_002",
+        "name": "Piccolo",
+        "title": "Raging Roar",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1200,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_002/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 5,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_003",
+        "name": "Kriline",
+        "title": "Earthling",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_003/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 10
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 15,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "NPC_1",
+        "name": "Saibaman",
+        "title": "",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_1/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 20
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 20.1,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_004",
+        "name": "Vegeta",
+        "title": "Ultra Limit",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_004/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 70
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 0.3,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_006",
+        "name": "Bardock",
+        "title": "Saiyan Pride",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_006/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 50
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 0.3,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_007",
+        "name": "Nappa",
+        "title": "Cold Blood",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 3000,
+          "atk": 1000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_007/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 75
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 3,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_008",
+        "name": "Raditz",
+        "title": "Raditz the Runt",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1300,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_008/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_009",
+        "name": "Goku",
+        "title": "Awakens Super Saiyan",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_009/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "rate": 0.3,
+        "showOnBanner": true
+      },
+      {
+        "charId": "NPC_2",
+        "name": "Frieza Soldier",
+        "title": "Frieza Soldier",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_2/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 20
+      },
+      {
+        "charId": "char_018",
+        "name": "Yamucha",
+        "title": "Fang of the Wolf",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_018/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_019",
+        "name": "Tien",
+        "title": "Three-Eyed Ascetic",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 2200,
+          "atk": 1800,
+          "def": 1000
+        },
+        "portrait": "assets/characters/char_019/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_017",
+        "name": "Gohan(Kid)",
+        "title": "Demon's Protégé",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 2500
+        },
+        "portrait": "assets/characters/char_017/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "showOnBanner": true,
+        "rate": 3
+      }
+    ],
+    "showcaseIds": [
+      "char_009",
+      "char_017"
+    ],
+    "bannerImage": "assets/gacha/3.png",
+    "cutsceneGif": "assets/gacha/summon_dokkan.gif",
+    "cutsceneDurationMs": 2500,
+    "bannerImageUrl": "assets/gacha/3.png"
+  },
+  {
+    "id": "banner_1797913784636",
+    "title": "Emperor of Universe",
+    "subtitle": "Frieza 1st Form และ เหล่าทหารพร้อมแล้ว",
+    "badgeText": "FESTIVAL",
+    "cost": 50,
+    "multiCost": 450,
+    "items": [
+      {
+        "charId": "char_002",
+        "name": "Piccolo",
+        "title": "Raging Roar",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1200,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_002/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 5,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_003",
+        "name": "Kriline",
+        "title": "Earthling",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_003/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 10
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 15,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "NPC_1",
+        "name": "Saibaman",
+        "title": "",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_1/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 20
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 20,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_004",
+        "name": "Vegeta",
+        "title": "Ultra Limit",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_004/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 70
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 0.5,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_008",
+        "name": "Raditz",
+        "title": "Raditz the Runt",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1300,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_008/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_012",
+        "name": "Zarbon & Dodoria",
+        "title": "Loyalty Frieza's Army",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 3000,
+          "atk": 1200,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_012/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 15,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "rate": 3,
+        "showOnBanner": true
+      },
+      {
+        "charId": "char_011",
+        "name": "Frieza",
+        "title": "Emperor of Evil",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 4000,
+          "def": 4000
+        },
+        "portrait": "assets/characters/char_011/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 80
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "rate": 0.5,
+        "showOnBanner": true
+      },
+      {
+        "charId": "char_007",
+        "name": "Nappa",
+        "title": "Cold Blood",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 3000,
+          "atk": 1000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_007/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 75
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 3,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_001",
+        "name": "Son Goku",
+        "title": "Saiyan Raised on Earth",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 3000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_001/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 3,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_019",
+        "name": "Tien",
+        "title": "Three-Eyed Ascetic",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 2200,
+          "atk": 1800,
+          "def": 1000
+        },
+        "portrait": "assets/characters/char_019/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_018",
+        "name": "Yamucha",
+        "title": "Fang of the Wolf",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_018/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "NPC_2",
+        "name": "Frieza Soldier",
+        "title": "Frieza Soldier",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_2/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 20
+      }
+    ],
+    "showcaseIds": [
+      "char_012",
+      "char_011"
+    ],
+    "bannerImage": "assets/gacha/4.png",
+    "cutsceneGif": "assets/gacha/summon_dokkan.gif",
+    "cutsceneDurationMs": 2500,
+    "bannerImageUrl": "assets/gacha/4.png"
+  },
+  {
+    "id": "banner_1798097986349",
+    "title": "Andriod Mission",
+    "subtitle": "เมื่อเผชิญหน้ากับ Goku หมายเลข 16 พร้อมลุยภารกิจ",
+    "badgeText": "SPECIAL BANNER",
+    "cost": 50,
+    "multiCost": 450,
+    "items": [
+      {
+        "charId": "char_001",
+        "name": "Son Goku",
+        "title": "Saiyan Raised on Earth",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 3000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_001/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 3,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_002",
+        "name": "Piccolo",
+        "title": "Raging Roar",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1200,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_002/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 5,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_003",
+        "name": "Kriline",
+        "title": "Earthling",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_003/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 10
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 15,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_008",
+        "name": "Raditz",
+        "title": "Raditz the Runt",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1300,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_008/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 10,
+        "showOnBanner": false
+      },
+      {
+        "charId": "NPC_1",
+        "name": "Saibaman",
+        "title": "",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_1/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 20
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 20,
+        "showOnBanner": false
+      },
+      {
+        "charId": "NPC_2",
+        "name": "Frieza Soldier",
+        "title": "Frieza Soldier",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_2/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 20,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_007",
+        "name": "Nappa",
+        "title": "Cold Blood",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 3000,
+          "atk": 1000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_007/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 75
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "rate": 3,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_016",
+        "name": "Andriod 19",
+        "title": "Robot Enjoy",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 3500,
+          "atk": 1500,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_016/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 3,
+        "showOnBanner": true
+      },
+      {
+        "charId": "char_014",
+        "name": "Andriod 17&18",
+        "title": "w/ Andriod 16",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 4000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_014/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 90
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 30,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 0.5,
+        "showOnBanner": true
+      },
+      {
+        "charId": "char_004",
+        "name": "Vegeta",
+        "title": "Ultra Limit",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_004/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 70
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "rate": 0.5,
+        "showOnBanner": false
+      },
+      {
+        "charId": "char_018",
+        "name": "Yamucha",
+        "title": "Fang of the Wolf",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_018/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_019",
+        "name": "Tien",
+        "title": "Three-Eyed Ascetic",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 2200,
+          "atk": 1800,
+          "def": 1000
+        },
+        "portrait": "assets/characters/char_019/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      }
+    ],
+    "showcaseIds": [
+      "char_016",
+      "char_014"
+    ],
+    "bannerImage": "assets/gacha/5.png",
+    "cutsceneGif": "assets/gacha/summon_dokkan.gif",
+    "cutsceneDurationMs": 2500,
+    "bannerImageUrl": "assets/gacha/5.png"
+  },
+  {
+    "id": "banner_1798442095815",
+    "title": "Legendary SuperSaiyan",
+    "subtitle": "",
+    "badgeText": "SPECIAL BANNER",
+    "cost": 50,
+    "multiCost": 450,
+    "bannerImage": "assets/gacha/6.png",
+    "bannerImageUrl": "assets/gacha/6.png",
+    "cutsceneGif": "assets/gacha/summon_dokkan.gif",
+    "cutsceneDurationMs": 2500,
+    "items": [
+      {
+        "charId": "char_001",
+        "name": "Son Goku",
+        "title": "Saiyan Raised on Earth",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 3000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_001/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 3
+      },
+      {
+        "charId": "char_002",
+        "name": "Piccolo",
+        "title": "Raging Roar",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1200,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_002/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 5,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_003",
+        "name": "Kriline",
+        "title": "Earthling",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_003/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 10
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 15,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "NPC_1",
+        "name": "Saibaman",
+        "title": "",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_1/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 20
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 20.005
+      },
+      {
+        "charId": "char_007",
+        "name": "Nappa",
+        "title": "Cold Blood",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 3000,
+          "atk": 1000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_007/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 75
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 3
+      },
+      {
+        "charId": "char_008",
+        "name": "Raditz",
+        "title": "Raditz the Runt",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1300,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_008/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "NPC_2",
+        "name": "Frieza Soldier",
+        "title": "Frieza Soldier",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_2/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 20.005
+      },
+      {
+        "charId": "char_018",
+        "name": "Yamucha",
+        "title": "Fang of the Wolf",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_018/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_019",
+        "name": "Tien",
+        "title": "Three-Eyed Ascetic",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 2200,
+          "atk": 1800,
+          "def": 1000
+        },
+        "portrait": "assets/characters/char_019/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_022",
+        "name": "Paragus(Z)",
+        "title": "False Sovereign",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1800,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_022/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "showOnBanner": true,
+        "rate": 3
+      },
+      {
+        "charId": "char_020",
+        "name": "Broly SSJ",
+        "title": "The Legendary Super Saiyan",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 3500,
+          "atk": 2500,
+          "def": 4000
+        },
+        "portrait": "assets/characters/char_020/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "showOnBanner": true,
+        "rate": 0.33
+      },
+      {
+        "charId": "char_004",
+        "name": "Vegeta",
+        "title": "Ultra Limit",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_004/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 70
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 0.33
+      },
+      {
+        "charId": "char_006",
+        "name": "Bardock",
+        "title": "Saiyan Pride",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_006/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 50
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 0.33
+      }
+    ],
+    "showcaseIds": [
+      "char_022",
+      "char_020"
+    ]
+  },
+  {
+    "id": "banner_1798510240074",
+    "title": "Chrome Evil",
+    "subtitle": "สุ่มตัวละครเข้าทีมและสะสมตัวซ้ำเพื่อปลุกพลังสูงสุด 7 ดาว (7★)",
+    "badgeText": "SPECIAL BANNER",
+    "cost": 50,
+    "multiCost": 450,
+    "bannerImage": "assets/gacha/7.png",
+    "bannerImageUrl": "assets/gacha/7.png",
+    "cutsceneGif": "assets/gacha/summon_dokkan.gif",
+    "cutsceneDurationMs": 2500,
+    "items": [
+      {
+        "charId": "char_023",
+        "name": "Metal Cooler",
+        "title": "Relentless Automaton",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 5000,
+          "atk": 1500,
+          "def": 2500
+        },
+        "portrait": "assets/characters/char_023/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 75
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "showOnBanner": true,
+        "rate": 0.33
+      },
+      {
+        "charId": "char_004",
+        "name": "Vegeta",
+        "title": "Ultra Limit",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_004/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 70
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 0.33
+      },
+      {
+        "charId": "char_024",
+        "name": "Metal Cooler(Clone)",
+        "title": "Chrome Phantom",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2500
+        },
+        "portrait": "assets/characters/char_024/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "showOnBanner": true,
+        "rate": 3
+      },
+      {
+        "charId": "char_001",
+        "name": "Son Goku",
+        "title": "Saiyan Raised on Earth",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 3000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_001/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 3
+      },
+      {
+        "charId": "char_007",
+        "name": "Nappa",
+        "title": "Cold Blood",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 3000,
+          "atk": 1000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_007/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 75
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 3
+      },
+      {
+        "charId": "char_002",
+        "name": "Piccolo",
+        "title": "Raging Roar",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1200,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_002/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 5,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_003",
+        "name": "Kriline",
+        "title": "Earthling",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_003/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 10
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 15,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_008",
+        "name": "Raditz",
+        "title": "Raditz the Runt",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1300,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_008/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_018",
+        "name": "Yamucha",
+        "title": "Fang of the Wolf",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_018/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_019",
+        "name": "Tien",
+        "title": "Three-Eyed Ascetic",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 2200,
+          "atk": 1800,
+          "def": 1000
+        },
+        "portrait": "assets/characters/char_019/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "NPC_1",
+        "name": "Saibaman",
+        "title": "",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_1/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 20
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 20.005
+      },
+      {
+        "charId": "NPC_2",
+        "name": "Frieza Soldier",
+        "title": "Frieza Soldier",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_2/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 20.005
+      },
+      {
+        "charId": "char_006",
+        "name": "Bardock",
+        "title": "Saiyan Pride",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_006/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 50
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 0.33
+      }
+    ],
+    "showcaseIds": [
+      "char_023",
+      "char_024"
+    ]
+  },
+  {
+    "id": "banner_1798523227267",
+    "title": "Show Me Power",
+    "subtitle": "สุ่มตัวละครเข้าทีมและสะสมตัวซ้ำเพื่อปลุกพลังสูงสุด 7 ดาว (7★)",
+    "badgeText": "SPECIAL BANNER",
+    "cost": 50,
+    "multiCost": 450,
+    "bannerImage": "assets/gacha/8.png",
+    "bannerImageUrl": "assets/gacha/8.png",
+    "cutsceneGif": "assets/gacha/summon_dokkan.gif",
+    "cutsceneDurationMs": 2500,
+    "items": [
+      {
+        "charId": "char_025",
+        "name": "Super Vegeta",
+        "title": "Prince of Arrogance",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 5000
+        },
+        "portrait": "assets/characters/char_025/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "showOnBanner": true,
+        "rate": 0.33
+      },
+      {
+        "charId": "char_006",
+        "name": "Bardock",
+        "title": "Saiyan Pride",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_006/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 50
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 0.33
+      },
+      {
+        "charId": "char_004",
+        "name": "Vegeta",
+        "title": "Ultra Limit",
+        "rarity": "Legendary",
+        "rarityColor": "#f59e0b",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 4000,
+          "atk": 2000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_004/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 70
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 0.33
+      },
+      {
+        "charId": "char_026",
+        "name": "Trunks SSJ",
+        "title": "Super Saiyan Grade 3",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 4500,
+          "atk": 3000,
+          "def": 2500
+        },
+        "portrait": "assets/characters/char_026/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": true,
+        "showOnBanner": true,
+        "rate": 3
+      },
+      {
+        "charId": "char_001",
+        "name": "Son Goku",
+        "title": "Saiyan Raised on Earth",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 3000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_001/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 3
+      },
+      {
+        "charId": "char_007",
+        "name": "Nappa",
+        "title": "Cold Blood",
+        "rarity": "Epic",
+        "rarityColor": "#a855f7",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 3000,
+          "atk": 1000,
+          "def": 2000
+        },
+        "portrait": "assets/characters/char_007/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 75
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 3
+      },
+      {
+        "charId": "char_002",
+        "name": "Piccolo",
+        "title": "Raging Roar",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "paper",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1200,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_002/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 30
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 5,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_003",
+        "name": "Kriline",
+        "title": "Earthling",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_003/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 10
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 15,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_008",
+        "name": "Raditz",
+        "title": "Raditz the Runt",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 1300,
+          "def": 1200
+        },
+        "portrait": "assets/characters/char_008/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_018",
+        "name": "Yamucha",
+        "title": "Fang of the Wolf",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 2500,
+          "atk": 2000,
+          "def": 1500
+        },
+        "portrait": "assets/characters/char_018/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "char_019",
+        "name": "Tien",
+        "title": "Three-Eyed Ascetic",
+        "rarity": "Rare",
+        "rarityColor": "#38bdf8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 2200,
+          "atk": 1800,
+          "def": 1000
+        },
+        "portrait": "assets/characters/char_019/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 20,
+            "style": "afterimage"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 10
+      },
+      {
+        "charId": "NPC_2",
+        "name": "Frieza Soldier",
+        "title": "Frieza Soldier",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "scissors",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_2/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 65
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 20.005
+      },
+      {
+        "charId": "NPC_1",
+        "name": "Saibaman",
+        "title": "",
+        "rarity": "Normal",
+        "rarityColor": "#94a3b8",
+        "rpsType": "rock",
+        "baseStats": {
+          "hp": 1000,
+          "atk": 1000,
+          "def": 1000
+        },
+        "portrait": "assets/characters/NPC_1/portrait.png",
+        "status": {
+          "guard": {
+            "enabled": true,
+            "damage_reduction_pct": 20
+          },
+          "dodge": {
+            "enabled": true,
+            "evade_rate_pct": 10,
+            "style": "sidestep"
+          }
+        },
+        "featured": false,
+        "showOnBanner": false,
+        "rate": 20.005
+      }
+    ],
+    "showcaseIds": [
+      "char_025",
+      "char_026"
+    ]
+  }
+]
