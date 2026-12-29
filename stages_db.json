@@ -1,0 +1,4338 @@
+{
+  "acts": [
+    {
+      "actNumber": 1,
+      "title": "Saiyan Saga",
+      "category": "story",
+      "isEvent": false,
+      "bgImage": ""
+    },
+    {
+      "actNumber": 2,
+      "title": "Medal",
+      "category": "event",
+      "isEvent": true,
+      "bgImage": ""
+    },
+    {
+      "actNumber": 3,
+      "title": "ศึกดาวนาเม็ก",
+      "category": "story",
+      "isEvent": false,
+      "bgImage": ""
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage_act1_1",
+      "stageNumber": 1,
+      "act": 1,
+      "actName": "Saiyan Saga",
+      "actBgImage": "",
+      "category": "story",
+      "isEvent": false,
+      "name": "บททดสอบนักรบชาวโลก 1",
+      "rawConfig": {
+        "act": 1,
+        "actName": "Saiyan Saga",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "stageIndex": 0,
+        "difficulty": "normal",
+        "aiMode": "balanced",
+        "waveCount": 1,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 1,
+          "atk": 1,
+          "def": 1
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "scissors",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 300,
+          "expMultiplier": 1,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_NPC_1",
+              "name": "เหรียญ Saibaman",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "NPC_1",
+              "dropRatePct": 50,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 1,
+        "actName": "Saiyan Saga",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 300,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_NPC_1",
+              "name": "เหรียญ Saibaman",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "NPC_1",
+              "dropRatePct": 50,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "stage_act1_1_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act1_1_w1_e1",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 1320,
+                "maxHp": 1320,
+                "atk": 1320,
+                "def": 1320,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Boss1",
+      "stageNumber": 2,
+      "act": 2,
+      "actName": "Medal",
+      "actBgImage": "",
+      "category": "event",
+      "isEvent": true,
+      "name": "I am the prince of all Saiyans!",
+      "rawConfig": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "stageIndex": 3,
+        "difficulty": "z_hard",
+        "aiMode": "balanced",
+        "waveCount": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_003",
+            "characterName": "Kriline",
+            "minCount": 1
+          }
+        ],
+        "statMultipliers": {
+          "hp": 2.5,
+          "atk": 2,
+          "def": 1.8
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "char_004",
+                "level": 15,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_004",
+            "level": 15,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 1000,
+          "expMultiplier": 2,
+          "zeni": 10000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_004",
+              "name": "เหรียญ Vegeta",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_004",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_003",
+            "characterName": "Kriline",
+            "minCount": 1
+          }
+        ],
+        "rewardsSummary": {
+          "exp": 2000,
+          "zeni": 10000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_004",
+              "name": "เหรียญ Vegeta",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_004",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "Boss1_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "Boss1_w1_e1",
+                "id": "char_004",
+                "dbId": "char_004",
+                "name": "Vegeta",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 21200,
+                "maxHp": 21200,
+                "atk": 8480,
+                "def": 7632,
+                "sprites": {
+                  "portrait": "assets/characters/char_004/portrait.png",
+                  "idle": "assets/characters/char_004/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage_1-2",
+      "stageNumber": 3,
+      "act": 1,
+      "actName": "Saiyan Saga",
+      "actBgImage": "",
+      "category": "story",
+      "isEvent": false,
+      "name": "บททดสอบนักรบชาวโลก 2",
+      "rawConfig": {
+        "act": 1,
+        "actName": "Saiyan Saga",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "stageIndex": 3,
+        "difficulty": "normal",
+        "aiMode": "balanced",
+        "waveCount": 2,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 1,
+          "atk": 1,
+          "def": 1
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": 500,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": 500,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": 500,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 2,
+            "levelOffset": 1,
+            "hpMult": 1.12,
+            "atkMult": 1.12,
+            "defMult": 1.12,
+            "enemies": [
+              {
+                "dbId": "char_008",
+                "level": 10,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": 500,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": 500,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": 500,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 600,
+          "expMultiplier": 1,
+          "zeni": 400,
+          "gems": 0,
+          "drops": [
+            {
+              "itemId": "medal_NPC_1",
+              "name": "เหรียญ Saibaman",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "NPC_1",
+              "dropRatePct": 60,
+              "minQty": 3,
+              "maxQty": 5
+            },
+            {
+              "itemId": "medal_char_008",
+              "name": "เหรียญ Raditz",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_008",
+              "dropRatePct": 35,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 1,
+        "actName": "Saiyan Saga",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "forcedSequence": true,
+        "totalWaves": 2,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 600,
+          "zeni": 400,
+          "gems": 0,
+          "drops": [
+            {
+              "itemId": "medal_NPC_1",
+              "name": "เหรียญ Saibaman",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "NPC_1",
+              "dropRatePct": 60,
+              "minQty": 3,
+              "maxQty": 5
+            },
+            {
+              "itemId": "medal_char_008",
+              "name": "เหรียญ Raditz",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_008",
+              "dropRatePct": 35,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "stage_1-2_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_1-2_w1_e1",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 1320,
+                "maxHp": 1320,
+                "atk": 500,
+                "def": 1320,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_1-2_w1_e2",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 1320,
+                "maxHp": 1320,
+                "atk": 500,
+                "def": 1320,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_1-2_w1_e3",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 1320,
+                "maxHp": 1320,
+                "atk": 500,
+                "def": 1320,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 1,
+            "waveNumber": 2,
+            "waveCode": "stage_1-2_w2",
+            "levelOffset": 1,
+            "multipliers": {
+              "hp": 1.12,
+              "atk": 1.12,
+              "def": 1.12
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_1-2_w2_e1",
+                "id": "char_008",
+                "dbId": "char_008",
+                "name": "Raditz",
+                "level": 11,
+                "lv": 11,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 5040,
+                "maxHp": 5040,
+                "atk": 2621,
+                "def": 2419,
+                "sprites": {
+                  "portrait": "assets/characters/char_008/portrait.png",
+                  "idle": "assets/characters/char_008/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage_1-3",
+      "stageNumber": 4,
+      "act": 1,
+      "actName": "Saiyan Saga",
+      "actBgImage": "",
+      "category": "story",
+      "isEvent": false,
+      "name": "บททดสอบนักรบชาวโลก 3",
+      "rawConfig": {
+        "act": 1,
+        "actName": "Saiyan Saga",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "stageIndex": 0,
+        "difficulty": "custom",
+        "aiMode": "passive",
+        "waveCount": 2,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 2,
+          "atk": 1,
+          "def": 1.5
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 2,
+            "levelOffset": 1,
+            "hpMult": 1.12,
+            "atkMult": 1.12,
+            "defMult": 1.12,
+            "enemies": [
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "char_007",
+                "level": 8,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "scissors",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 300,
+          "expMultiplier": 1.5,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_018",
+              "name": "เหรียญ Yamucha",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_018",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_002",
+              "name": "เหรียญ Piccolo",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_002",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 1,
+        "actName": "Saiyan Saga",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "forcedSequence": true,
+        "totalWaves": 2,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 450,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_018",
+              "name": "เหรียญ Yamucha",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_018",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_002",
+              "name": "เหรียญ Piccolo",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_002",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "stage_1-3_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_1-3_w1_e1",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 2640,
+                "maxHp": 2640,
+                "atk": 1320,
+                "def": 1980,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_1-3_w1_e2",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 2640,
+                "maxHp": 2640,
+                "atk": 1320,
+                "def": 1980,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_1-3_w1_e3",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 2640,
+                "maxHp": 2640,
+                "atk": 1320,
+                "def": 1980,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 1,
+            "waveNumber": 2,
+            "waveCode": "stage_1-3_w2",
+            "levelOffset": 1,
+            "multipliers": {
+              "hp": 1.12,
+              "atk": 1.12,
+              "def": 1.12
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_1-3_w2_e1",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 6,
+                "lv": 6,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 3136,
+                "maxHp": 3136,
+                "atk": 1568,
+                "def": 2352,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_1-3_w2_e2",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 6,
+                "lv": 6,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 3136,
+                "maxHp": 3136,
+                "atk": 1568,
+                "def": 2352,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_1-3_w2_e3",
+                "id": "char_007",
+                "dbId": "char_007",
+                "name": "Nappa",
+                "level": 9,
+                "lv": 9,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 11021,
+                "maxHp": 11021,
+                "atk": 1837,
+                "def": 5510,
+                "sprites": {
+                  "portrait": "assets/characters/char_007/portrait.png",
+                  "idle": "assets/characters/char_007/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage_1-4",
+      "stageNumber": 5,
+      "act": 1,
+      "actName": "Saiyan Saga",
+      "actBgImage": "",
+      "category": "story",
+      "isEvent": false,
+      "name": "บททดสอบนักรบชาวโลก 4",
+      "rawConfig": {
+        "act": 1,
+        "actName": "Saiyan Saga",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "stageIndex": 2,
+        "difficulty": "custom",
+        "aiMode": "aggressive",
+        "waveCount": 3,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 2,
+          "atk": 1.4,
+          "def": 1.3
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": 500,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": 500,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 2,
+            "levelOffset": 1,
+            "hpMult": 1.12,
+            "atkMult": 1.12,
+            "defMult": 1.12,
+            "enemies": [
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_1",
+                "level": 5,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 3,
+            "levelOffset": 2,
+            "hpMult": 1.24,
+            "atkMult": 1.24,
+            "defMult": 1.24,
+            "enemies": [
+              {
+                "dbId": "char_004",
+                "level": 10,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": 500,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": 500,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_1",
+            "level": 5,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 3000,
+          "expMultiplier": 1,
+          "zeni": 2000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_001",
+              "name": "เหรียญ Son Goku",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_001",
+              "dropRatePct": 30,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_007",
+              "name": "เหรียญ Nappa",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_007",
+              "dropRatePct": 30,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_003",
+              "name": "เหรียญ Kriline",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_003",
+              "dropRatePct": 35,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 1,
+        "actName": "Saiyan Saga",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "forcedSequence": true,
+        "totalWaves": 3,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 3000,
+          "zeni": 2000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_001",
+              "name": "เหรียญ Son Goku",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_001",
+              "dropRatePct": 30,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_007",
+              "name": "เหรียญ Nappa",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_007",
+              "dropRatePct": 30,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_003",
+              "name": "เหรียญ Kriline",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_003",
+              "dropRatePct": 35,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "stage_1-4_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_1-4_w1_e1",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 2640,
+                "maxHp": 2640,
+                "atk": 700,
+                "def": 1716,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_1-4_w1_e2",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 2640,
+                "maxHp": 2640,
+                "atk": 700,
+                "def": 1716,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_1-4_w1_e3",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 2640,
+                "maxHp": 2640,
+                "atk": 1848,
+                "def": 1716,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 1,
+            "waveNumber": 2,
+            "waveCode": "stage_1-4_w2",
+            "levelOffset": 1,
+            "multipliers": {
+              "hp": 1.12,
+              "atk": 1.12,
+              "def": 1.12
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_1-4_w2_e1",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 6,
+                "lv": 6,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 3136,
+                "maxHp": 3136,
+                "atk": 2195,
+                "def": 2038,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_1-4_w2_e2",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 6,
+                "lv": 6,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 3136,
+                "maxHp": 3136,
+                "atk": 2195,
+                "def": 2038,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_1-4_w2_e3",
+                "id": "NPC_1",
+                "dbId": "NPC_1",
+                "name": "Saibaman",
+                "level": 6,
+                "lv": 6,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 3136,
+                "maxHp": 3136,
+                "atk": 2195,
+                "def": 2038,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_1/portrait.png",
+                  "idle": "assets/characters/NPC_1/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 2,
+            "waveNumber": 3,
+            "waveCode": "stage_1-4_w3",
+            "levelOffset": 2,
+            "multipliers": {
+              "hp": 1.24,
+              "atk": 1.24,
+              "def": 1.24
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_1-4_w3_e1",
+                "id": "char_004",
+                "dbId": "char_004",
+                "name": "Vegeta",
+                "level": 12,
+                "lv": 12,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 18650,
+                "maxHp": 18650,
+                "atk": 6527,
+                "def": 6061,
+                "sprites": {
+                  "portrait": "assets/characters/char_004/portrait.png",
+                  "idle": "assets/characters/char_004/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "BOSS",
+      "stageNumber": 6,
+      "act": 2,
+      "actName": "Medal",
+      "actBgImage": "",
+      "category": "event",
+      "isEvent": true,
+      "name": "“It's up to me... I'm... I'm gonna change the future!”",
+      "rawConfig": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "stageIndex": 6,
+        "difficulty": "z_hard",
+        "aiMode": "balanced",
+        "waveCount": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_001",
+            "characterName": "Son Goku",
+            "minCount": 1
+          }
+        ],
+        "statMultipliers": {
+          "hp": 2.5,
+          "atk": 2,
+          "def": 1.8
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "char_006",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_006",
+            "level": 15,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 1000,
+          "expMultiplier": 2,
+          "zeni": 10000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_006",
+              "name": "เหรียญ Bardock",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_006",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_001",
+            "characterName": "Son Goku",
+            "minCount": 1
+          }
+        ],
+        "rewardsSummary": {
+          "exp": 2000,
+          "zeni": 10000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_006",
+              "name": "เหรียญ Bardock",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_006",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "BOSS_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "BOSS_w1_e1",
+                "id": "char_006",
+                "dbId": "char_006",
+                "name": "Bardock",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 21200,
+                "maxHp": 21200,
+                "atk": 8480,
+                "def": 7632,
+                "sprites": {
+                  "portrait": "assets/characters/char_006/portrait.png",
+                  "idle": "assets/characters/char_006/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ฺBoss3",
+      "stageNumber": 7,
+      "act": 2,
+      "actName": "Medal",
+      "actBgImage": "",
+      "category": "event",
+      "isEvent": true,
+      "name": "Explosion of Anger",
+      "rawConfig": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "stageIndex": 5,
+        "difficulty": "z_hard",
+        "aiMode": "aggressive",
+        "waveCount": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_011",
+            "characterName": "Frieza",
+            "minCount": 1
+          }
+        ],
+        "statMultipliers": {
+          "hp": 2.5,
+          "atk": 2,
+          "def": 1.8
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "char_003",
+                "level": 15,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "char_009",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_003",
+            "level": 15,
+            "rpsType": "scissors",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "char_009",
+            "level": 15,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 2000,
+          "expMultiplier": 2.2,
+          "zeni": 10000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_009",
+              "name": "เหรียญ Goku",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_009",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_011",
+            "characterName": "Frieza",
+            "minCount": 1
+          }
+        ],
+        "rewardsSummary": {
+          "exp": 4400,
+          "zeni": 10000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_009",
+              "name": "เหรียญ Goku",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_009",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "ฺBoss3_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "ฺBoss3_w1_e1",
+                "id": "char_003",
+                "dbId": "char_003",
+                "name": "Kriline",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 7950,
+                "maxHp": 7950,
+                "atk": 8480,
+                "def": 5724,
+                "sprites": {
+                  "portrait": "assets/characters/char_003/portrait.png",
+                  "idle": "assets/characters/char_003/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "ฺBoss3_w1_e2",
+                "id": "char_009",
+                "dbId": "char_009",
+                "name": "Goku",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 13250,
+                "maxHp": 13250,
+                "atk": 8480,
+                "def": 5724,
+                "sprites": {
+                  "portrait": "assets/characters/char_009/portrait.png",
+                  "idle": "assets/characters/char_009/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ฺBOSS4",
+      "stageNumber": 8,
+      "act": 2,
+      "actName": "Medal",
+      "actBgImage": "",
+      "category": "event",
+      "isEvent": true,
+      "name": "Galactic Tylant",
+      "rawConfig": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "stageIndex": 0,
+        "difficulty": "z_hard",
+        "aiMode": "aggressive",
+        "waveCount": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_009",
+            "characterName": "Goku",
+            "minCount": 1
+          }
+        ],
+        "statMultipliers": {
+          "hp": 2.5,
+          "atk": 2,
+          "def": 1.8
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 2,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "char_012",
+                "level": 15,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "char_011",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": 50000,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_012",
+            "level": 15,
+            "rpsType": "scissors",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "char_011",
+            "level": 15,
+            "rpsType": "rock",
+            "hpOverride": 50000,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 3000,
+          "expMultiplier": 2.2,
+          "zeni": 10000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_012",
+              "name": "เหรียญ Zarbon & Dodoria",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_012",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_011",
+              "name": "เหรียญ Frieza",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_011",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_009",
+            "characterName": "Goku",
+            "minCount": 1
+          }
+        ],
+        "rewardsSummary": {
+          "exp": 6600,
+          "zeni": 10000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_012",
+              "name": "เหรียญ Zarbon & Dodoria",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_012",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_011",
+              "name": "เหรียญ Frieza",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_011",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "ฺBOSS4_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 2,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "ฺBOSS4_w1_e1",
+                "id": "char_012",
+                "dbId": "char_012",
+                "name": "Zarbon & Dodoria",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 15900,
+                "maxHp": 15900,
+                "atk": 10176,
+                "def": 7632,
+                "sprites": {
+                  "portrait": "assets/characters/char_012/portrait.png",
+                  "idle": "assets/characters/char_012/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "ฺBOSS4_w1_e2",
+                "id": "char_011",
+                "dbId": "char_011",
+                "name": "Frieza",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 125000,
+                "maxHp": 125000,
+                "atk": 33920,
+                "def": 15264,
+                "sprites": {
+                  "portrait": "assets/characters/char_011/portrait.png",
+                  "idle": "assets/characters/char_011/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "event_act2_14",
+      "stageNumber": 9,
+      "act": 2,
+      "actName": "Medal",
+      "actBgImage": "",
+      "category": "event",
+      "isEvent": true,
+      "name": "Red Ribbon Androids",
+      "rawConfig": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "stageIndex": 0,
+        "difficulty": "z_hard",
+        "aiMode": "aggressive",
+        "waveCount": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_002",
+            "characterName": "Piccolo",
+            "minCount": 1
+          }
+        ],
+        "statMultipliers": {
+          "hp": 2.5,
+          "atk": 2,
+          "def": 1.8
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "char_016",
+                "level": 15,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "char_014",
+                "level": 15,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_016",
+            "level": 15,
+            "rpsType": "scissors",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "char_014",
+            "level": 15,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 3000,
+          "expMultiplier": 2.2,
+          "zeni": 2000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_014",
+              "name": "เหรียญ Andriod 17&18",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_014",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_016",
+              "name": "เหรียญ Andriod 19",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_016",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_002",
+            "characterName": "Piccolo",
+            "minCount": 1
+          }
+        ],
+        "rewardsSummary": {
+          "exp": 6600,
+          "zeni": 2000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_014",
+              "name": "เหรียญ Andriod 17&18",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_014",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_016",
+              "name": "เหรียญ Andriod 19",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_016",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "event_act2_14_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "event_act2_14_w1_e1",
+                "id": "char_016",
+                "dbId": "char_016",
+                "name": "Andriod 19",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 18550,
+                "maxHp": 18550,
+                "atk": 6360,
+                "def": 7632,
+                "sprites": {
+                  "portrait": "assets/characters/char_016/portrait.png",
+                  "idle": "assets/characters/char_016/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "event_act2_14_w1_e2",
+                "id": "char_014",
+                "dbId": "char_014",
+                "name": "Andriod 17&18",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 21200,
+                "maxHp": 21200,
+                "atk": 16960,
+                "def": 7632,
+                "sprites": {
+                  "portrait": "assets/characters/char_014/portrait.png",
+                  "idle": "assets/characters/char_014/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Boss8",
+      "stageNumber": 10,
+      "act": 2,
+      "actName": "Medal",
+      "actBgImage": "",
+      "category": "event",
+      "isEvent": true,
+      "name": "The Movie Broly ",
+      "rawConfig": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "stageIndex": 2,
+        "difficulty": "z_hard",
+        "aiMode": "balanced",
+        "waveCount": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_017",
+            "characterName": "Gohan(Kid)",
+            "minCount": 1
+          }
+        ],
+        "statMultipliers": {
+          "hp": 2.5,
+          "atk": 2,
+          "def": 1.8
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 3,
+            "atkMult": 2,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "char_022",
+                "level": 15,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": 2000,
+                "defOverride": null
+              },
+              {
+                "dbId": "char_020",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_022",
+            "level": 15,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": 2000,
+            "defOverride": null
+          },
+          {
+            "dbId": "char_020",
+            "level": 15,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 3000,
+          "expMultiplier": 2.2,
+          "zeni": 2000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_022",
+              "name": "เหรียญ Paragus(Z)",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_022",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_020",
+              "name": "เหรียญ Broly SSJ",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_020",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_017",
+            "characterName": "Gohan(Kid)",
+            "minCount": 1
+          }
+        ],
+        "rewardsSummary": {
+          "exp": 6600,
+          "zeni": 2000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_022",
+              "name": "เหรียญ Paragus(Z)",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_022",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_020",
+              "name": "เหรียญ Broly SSJ",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_020",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "Boss8_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 3,
+              "atk": 2,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "Boss8_w1_e1",
+                "id": "char_022",
+                "dbId": "char_022",
+                "name": "Paragus(Z)",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 28620,
+                "maxHp": 28620,
+                "atk": 8000,
+                "def": 7632,
+                "sprites": {
+                  "portrait": "assets/characters/char_022/portrait.png",
+                  "idle": "assets/characters/char_022/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "Boss8_w1_e2",
+                "id": "char_020",
+                "dbId": "char_020",
+                "name": "Broly SSJ",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 55650,
+                "maxHp": 55650,
+                "atk": 21200,
+                "def": 15264,
+                "sprites": {
+                  "portrait": "assets/characters/char_020/portrait.png",
+                  "idle": "assets/characters/char_020/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "event_act2_17",
+      "stageNumber": 11,
+      "act": 2,
+      "actName": "Medal",
+      "actBgImage": "",
+      "category": "event",
+      "isEvent": true,
+      "name": "Big gate star chip ",
+      "rawConfig": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "stageIndex": 9,
+        "difficulty": "z_hard",
+        "aiMode": "balanced",
+        "waveCount": 3,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_004",
+            "characterName": "Vegeta",
+            "minCount": 1
+          }
+        ],
+        "statMultipliers": {
+          "hp": 2.5,
+          "atk": 2,
+          "def": 1.8
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "char_024",
+                "level": 15,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 2,
+            "levelOffset": 1,
+            "hpMult": 1.12,
+            "atkMult": 1.12,
+            "defMult": 1.12,
+            "enemies": [
+              {
+                "dbId": "char_024",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 3,
+            "levelOffset": 2,
+            "hpMult": 1.24,
+            "atkMult": 1.24,
+            "defMult": 1.24,
+            "enemies": [
+              {
+                "dbId": "char_024",
+                "level": 15,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "char_023",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_024",
+            "level": 15,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 3000,
+          "expMultiplier": 2.2,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_023",
+              "name": "เหรียญ Metal Cooler",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_023",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_024",
+              "name": "เหรียญ Metal Cooler(Clone)",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_024",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "forcedSequence": true,
+        "totalWaves": 3,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_004",
+            "characterName": "Vegeta",
+            "minCount": 1
+          }
+        ],
+        "rewardsSummary": {
+          "exp": 6600,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_023",
+              "name": "เหรียญ Metal Cooler",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_023",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_024",
+              "name": "เหรียญ Metal Cooler(Clone)",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_024",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "event_act2_17_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "event_act2_17_w1_e1",
+                "id": "char_024",
+                "dbId": "char_024",
+                "name": "Metal Cooler(Clone)",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 21200,
+                "maxHp": 21200,
+                "atk": 8480,
+                "def": 9540,
+                "sprites": {
+                  "portrait": "assets/characters/char_024/portrait.png",
+                  "idle": "assets/characters/char_024/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 1,
+            "waveNumber": 2,
+            "waveCode": "event_act2_17_w2",
+            "levelOffset": 1,
+            "multipliers": {
+              "hp": 1.12,
+              "atk": 1.12,
+              "def": 1.12
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "event_act2_17_w2_e1",
+                "id": "char_024",
+                "dbId": "char_024",
+                "name": "Metal Cooler(Clone)",
+                "level": 16,
+                "lv": 16,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 24640,
+                "maxHp": 24640,
+                "atk": 9856,
+                "def": 11088,
+                "sprites": {
+                  "portrait": "assets/characters/char_024/portrait.png",
+                  "idle": "assets/characters/char_024/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 2,
+            "waveNumber": 3,
+            "waveCode": "event_act2_17_w3",
+            "levelOffset": 2,
+            "multipliers": {
+              "hp": 1.24,
+              "atk": 1.24,
+              "def": 1.24
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "event_act2_17_w3_e1",
+                "id": "char_024",
+                "dbId": "char_024",
+                "name": "Metal Cooler(Clone)",
+                "level": 17,
+                "lv": 17,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 28272,
+                "maxHp": 28272,
+                "atk": 11309,
+                "def": 12722,
+                "sprites": {
+                  "portrait": "assets/characters/char_024/portrait.png",
+                  "idle": "assets/characters/char_024/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "event_act2_17_w3_e2",
+                "id": "char_023",
+                "dbId": "char_023",
+                "name": "Metal Cooler",
+                "level": 17,
+                "lv": 17,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 35340,
+                "maxHp": 35340,
+                "atk": 8482,
+                "def": 12722,
+                "sprites": {
+                  "portrait": "assets/characters/char_023/portrait.png",
+                  "idle": "assets/characters/char_023/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "event_act2_18",
+      "stageNumber": 12,
+      "act": 2,
+      "actName": "Medal",
+      "actBgImage": "",
+      "category": "event",
+      "isEvent": true,
+      "name": "Father & Son of the Time Chamber",
+      "rawConfig": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "stageIndex": 5,
+        "difficulty": "z_hard",
+        "aiMode": "balanced",
+        "waveCount": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_014",
+            "characterName": "Andriod 17&18",
+            "minCount": 1
+          }
+        ],
+        "statMultipliers": {
+          "hp": 2.5,
+          "atk": 2,
+          "def": 1.8
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1.25,
+            "atkMult": 1.25,
+            "defMult": 1.25,
+            "enemies": [
+              {
+                "dbId": "char_026",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "char_025",
+                "level": 15,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_026",
+            "level": 15,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "char_025",
+            "level": 15,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 3000,
+          "expMultiplier": 2.2,
+          "zeni": 2000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_025",
+              "name": "เหรียญ Super Vegeta",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_025",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_026",
+              "name": "เหรียญ Trunks SSJ",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_026",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [
+          {
+            "type": "require_character_name",
+            "characterId": "char_014",
+            "characterName": "Andriod 17&18",
+            "minCount": 1
+          }
+        ],
+        "rewardsSummary": {
+          "exp": 6600,
+          "zeni": 2000,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_025",
+              "name": "เหรียญ Super Vegeta",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_025",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_026",
+              "name": "เหรียญ Trunks SSJ",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_026",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "event_act2_18_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1.25,
+              "atk": 1.25,
+              "def": 1.25
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "event_act2_18_w1_e1",
+                "id": "char_026",
+                "dbId": "char_026",
+                "name": "Trunks SSJ",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 29813,
+                "maxHp": 29813,
+                "atk": 15900,
+                "def": 11925,
+                "sprites": {
+                  "portrait": "assets/characters/char_026/portrait.png",
+                  "idle": "assets/characters/char_026/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "event_act2_18_w1_e2",
+                "id": "char_025",
+                "dbId": "char_025",
+                "name": "Super Vegeta",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 16563,
+                "maxHp": 16563,
+                "atk": 26500,
+                "def": 14310,
+                "sprites": {
+                  "portrait": "assets/characters/char_025/portrait.png",
+                  "idle": "assets/characters/char_025/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Boss100",
+      "stageNumber": 13,
+      "act": 2,
+      "actName": "Medal",
+      "actBgImage": "",
+      "category": "event",
+      "isEvent": true,
+      "name": "Z Hard Goku SSJ",
+      "rawConfig": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "stageIndex": 11,
+        "difficulty": "custom",
+        "aiMode": "aggressive",
+        "waveCount": 1,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 10,
+          "atk": 1,
+          "def": 1
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 5,
+            "atkMult": 5,
+            "defMult": 5,
+            "enemies": [
+              {
+                "dbId": "char_010",
+                "level": 50,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_010",
+            "level": 50,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 10000,
+          "expMultiplier": 1,
+          "zeni": 100000,
+          "gems": 20,
+          "drops": []
+        }
+      },
+      "compiledWaves": {
+        "act": 2,
+        "actName": "Medal",
+        "actBgImage": "",
+        "category": "event",
+        "isEvent": true,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 10000,
+          "zeni": 100000,
+          "gems": 20,
+          "drops": []
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "Boss100_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 5,
+              "atk": 5,
+              "def": 5
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "Boss100_w1_e1",
+                "id": "char_010",
+                "dbId": "char_010",
+                "name": "Goku SSJ",
+                "level": 50,
+                "lv": 50,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 1722000,
+                "maxHp": 1722000,
+                "atk": 123000,
+                "def": 73800,
+                "sprites": {
+                  "portrait": "assets/characters/char_010/portrait.png",
+                  "idle": "assets/characters/char_010/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage_act3_10",
+      "stageNumber": 14,
+      "act": 3,
+      "actName": "ศึกดาวนาเม็ก",
+      "actBgImage": "",
+      "category": "story",
+      "isEvent": false,
+      "name": "กองทัพฟรีเซอร์ 1",
+      "rawConfig": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "stageIndex": 9,
+        "difficulty": "normal",
+        "aiMode": "balanced",
+        "waveCount": 1,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 1,
+          "atk": 1,
+          "def": 1
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "NPC_2",
+                "level": 5,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 5,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 5,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "NPC_2",
+            "level": 5,
+            "rpsType": "scissors",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_2",
+            "level": 5,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_2",
+            "level": 5,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 300,
+          "expMultiplier": 1,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_017",
+              "name": "เหรียญ Gohan(Kid)",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_017",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_019",
+              "name": "เหรียญ Tien",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_019",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "forcedSequence": true,
+        "totalWaves": 1,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 300,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_017",
+              "name": "เหรียญ Gohan(Kid)",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_017",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            },
+            {
+              "itemId": "medal_char_019",
+              "name": "เหรียญ Tien",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_019",
+              "dropRatePct": 60,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "stage_act3_10_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_10_w1_e1",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 1320,
+                "maxHp": 1320,
+                "atk": 1320,
+                "def": 1320,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_act3_10_w1_e2",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 1320,
+                "maxHp": 1320,
+                "atk": 1320,
+                "def": 1320,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_act3_10_w1_e3",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 5,
+                "lv": 5,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 1320,
+                "maxHp": 1320,
+                "atk": 1320,
+                "def": 1320,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage_act3_11",
+      "stageNumber": 15,
+      "act": 3,
+      "actName": "ศึกดาวนาเม็ก",
+      "actBgImage": "",
+      "category": "story",
+      "isEvent": false,
+      "name": "กองทัพฟรีเซอร์ 2",
+      "rawConfig": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "stageIndex": 9,
+        "difficulty": "hard",
+        "aiMode": "aggressive",
+        "waveCount": 3,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 1.6,
+          "atk": 1.4,
+          "def": 1.3
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 2,
+            "atkMult": 1,
+            "defMult": 2,
+            "enemies": [
+              {
+                "dbId": "NPC_2",
+                "level": 15,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 15,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 2,
+            "levelOffset": 1,
+            "hpMult": 1.12,
+            "atkMult": 1.12,
+            "defMult": 1.12,
+            "enemies": [
+              {
+                "dbId": "NPC_2",
+                "level": 15,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 15,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 3,
+            "levelOffset": 2,
+            "hpMult": 1.24,
+            "atkMult": 1.24,
+            "defMult": 1.24,
+            "enemies": [
+              {
+                "dbId": "NPC_2",
+                "level": 15,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 15,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 15,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "NPC_2",
+            "level": 15,
+            "rpsType": "scissors",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_2",
+            "level": 15,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_2",
+            "level": 15,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 1100,
+          "expMultiplier": 1.5,
+          "zeni": 1500,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_NPC_2",
+              "name": "เหรียญ Frieza Soldier",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "NPC_2",
+              "dropRatePct": 50,
+              "minQty": 2,
+              "maxQty": 5
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "forcedSequence": true,
+        "totalWaves": 3,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 1650,
+          "zeni": 1500,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_NPC_2",
+              "name": "เหรียญ Frieza Soldier",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "NPC_2",
+              "dropRatePct": 50,
+              "minQty": 2,
+              "maxQty": 5
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "stage_act3_11_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 2,
+              "atk": 1,
+              "def": 2
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_11_w1_e1",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 6784,
+                "maxHp": 6784,
+                "atk": 2968,
+                "def": 5512,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_act3_11_w1_e2",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 6784,
+                "maxHp": 6784,
+                "atk": 2968,
+                "def": 5512,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_act3_11_w1_e3",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 15,
+                "lv": 15,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 6784,
+                "maxHp": 6784,
+                "atk": 2968,
+                "def": 5512,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 1,
+            "waveNumber": 2,
+            "waveCode": "stage_act3_11_w2",
+            "levelOffset": 1,
+            "multipliers": {
+              "hp": 1.12,
+              "atk": 1.12,
+              "def": 1.12
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_11_w2_e1",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 16,
+                "lv": 16,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 3942,
+                "maxHp": 3942,
+                "atk": 3450,
+                "def": 3203,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_act3_11_w2_e2",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 16,
+                "lv": 16,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 3942,
+                "maxHp": 3942,
+                "atk": 3450,
+                "def": 3203,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_act3_11_w2_e3",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 16,
+                "lv": 16,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 3942,
+                "maxHp": 3942,
+                "atk": 3450,
+                "def": 3203,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 2,
+            "waveNumber": 3,
+            "waveCode": "stage_act3_11_w3",
+            "levelOffset": 2,
+            "multipliers": {
+              "hp": 1.24,
+              "atk": 1.24,
+              "def": 1.24
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_11_w3_e1",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 17,
+                "lv": 17,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 4524,
+                "maxHp": 4524,
+                "atk": 3958,
+                "def": 3675,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_act3_11_w3_e2",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 17,
+                "lv": 17,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 4524,
+                "maxHp": 4524,
+                "atk": 3958,
+                "def": 3675,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_act3_11_w3_e3",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 17,
+                "lv": 17,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 4524,
+                "maxHp": 4524,
+                "atk": 3958,
+                "def": 3675,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage_act3_16",
+      "stageNumber": 16,
+      "act": 3,
+      "actName": "ศึกดาวนาเม็ก",
+      "actBgImage": "",
+      "category": "story",
+      "isEvent": false,
+      "name": "มือซ้ายและมือขวาฟรีซเซอร์!",
+      "rawConfig": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "stageIndex": 0,
+        "difficulty": "hard",
+        "aiMode": "balanced",
+        "waveCount": 3,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 1.6,
+          "atk": 1.4,
+          "def": 1.3
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "NPC_2",
+                "level": 10,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 10,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 10,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 2,
+            "levelOffset": 1,
+            "hpMult": 1.12,
+            "atkMult": 1.12,
+            "defMult": 1.12,
+            "enemies": [
+              {
+                "dbId": "NPC_2",
+                "level": 10,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 10,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "NPC_2",
+                "level": 10,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 3,
+            "levelOffset": 2,
+            "hpMult": 1.24,
+            "atkMult": 1.24,
+            "defMult": 1.24,
+            "enemies": [
+              {
+                "dbId": "char_012",
+                "level": 12,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "NPC_2",
+            "level": 10,
+            "rpsType": "scissors",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_2",
+            "level": 10,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "NPC_2",
+            "level": 10,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 300,
+          "expMultiplier": 1.5,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_012",
+              "name": "เหรียญ Zarbon & Dodoria",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_012",
+              "dropRatePct": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "forcedSequence": true,
+        "totalWaves": 3,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 450,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_012",
+              "name": "เหรียญ Zarbon & Dodoria",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_012",
+              "dropRatePct": 10,
+              "minQty": 1,
+              "maxQty": 1
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "stage_act3_16_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_16_w1_e1",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 10,
+                "lv": 10,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 2752,
+                "maxHp": 2752,
+                "atk": 2408,
+                "def": 2236,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_act3_16_w1_e2",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 10,
+                "lv": 10,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 2752,
+                "maxHp": 2752,
+                "atk": 2408,
+                "def": 2236,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_act3_16_w1_e3",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 10,
+                "lv": 10,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 2752,
+                "maxHp": 2752,
+                "atk": 2408,
+                "def": 2236,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 1,
+            "waveNumber": 2,
+            "waveCode": "stage_act3_16_w2",
+            "levelOffset": 1,
+            "multipliers": {
+              "hp": 1.12,
+              "atk": 1.12,
+              "def": 1.12
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_16_w2_e1",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 11,
+                "lv": 11,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 3226,
+                "maxHp": 3226,
+                "atk": 2822,
+                "def": 2621,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_act3_16_w2_e2",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 11,
+                "lv": 11,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 3226,
+                "maxHp": 3226,
+                "atk": 2822,
+                "def": 2621,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              },
+              {
+                "slot": 3,
+                "instanceId": "stage_act3_16_w2_e3",
+                "id": "NPC_2",
+                "dbId": "NPC_2",
+                "name": "Frieza Soldier",
+                "level": 11,
+                "lv": 11,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 3226,
+                "maxHp": 3226,
+                "atk": 2822,
+                "def": 2621,
+                "sprites": {
+                  "portrait": "assets/characters/NPC_2/portrait.png",
+                  "idle": "assets/characters/NPC_2/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 2,
+            "waveNumber": 3,
+            "waveCode": "stage_act3_16_w3",
+            "levelOffset": 2,
+            "multipliers": {
+              "hp": 1.24,
+              "atk": 1.24,
+              "def": 1.24
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_16_w3_e1",
+                "id": "char_012",
+                "dbId": "char_012",
+                "name": "Zarbon & Dodoria",
+                "level": 14,
+                "lv": 14,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 12142,
+                "maxHp": 12142,
+                "atk": 4250,
+                "def": 6577,
+                "sprites": {
+                  "portrait": "assets/characters/char_012/portrait.png",
+                  "idle": "assets/characters/char_012/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage_act3_12",
+      "stageNumber": 17,
+      "act": 3,
+      "actName": "ศึกดาวนาเม็ก",
+      "actBgImage": "",
+      "category": "story",
+      "isEvent": false,
+      "name": "ต้านไว้!",
+      "rawConfig": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "stageIndex": 9,
+        "difficulty": "hard",
+        "aiMode": "aggressive",
+        "waveCount": 2,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 1.6,
+          "atk": 1.4,
+          "def": 1.3
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "char_003",
+                "level": 10,
+                "rpsType": "scissors",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              },
+              {
+                "dbId": "char_017",
+                "level": 10,
+                "rpsType": "rock",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 2,
+            "levelOffset": 1,
+            "hpMult": 1.12,
+            "atkMult": 1.12,
+            "defMult": 1.12,
+            "enemies": [
+              {
+                "dbId": "char_004",
+                "level": 10,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_003",
+            "level": 10,
+            "rpsType": "scissors",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          },
+          {
+            "dbId": "char_017",
+            "level": 10,
+            "rpsType": "rock",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 800,
+          "expMultiplier": 1.5,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_002",
+              "name": "เหรียญ Piccolo",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_002",
+              "dropRatePct": 60,
+              "minQty": 3,
+              "maxQty": 5
+            },
+            {
+              "itemId": "medal_char_017",
+              "name": "เหรียญ Gohan(Kid)",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_017",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "forcedSequence": true,
+        "totalWaves": 2,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 1200,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_002",
+              "name": "เหรียญ Piccolo",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_002",
+              "dropRatePct": 60,
+              "minQty": 3,
+              "maxQty": 5
+            },
+            {
+              "itemId": "medal_char_017",
+              "name": "เหรียญ Gohan(Kid)",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_017",
+              "dropRatePct": 40,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "stage_act3_12_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_12_w1_e1",
+                "id": "char_003",
+                "dbId": "char_003",
+                "name": "Kriline",
+                "level": 10,
+                "lv": 10,
+                "rps_type": "scissors",
+                "rpsType": "scissors",
+                "hp": 4128,
+                "maxHp": 4128,
+                "atk": 4816,
+                "def": 3354,
+                "sprites": {
+                  "portrait": "assets/characters/char_003/portrait.png",
+                  "idle": "assets/characters/char_003/idle/01.png"
+                }
+              },
+              {
+                "slot": 2,
+                "instanceId": "stage_act3_12_w1_e2",
+                "id": "char_017",
+                "dbId": "char_017",
+                "name": "Gohan(Kid)",
+                "level": 10,
+                "lv": 10,
+                "rps_type": "rock",
+                "rpsType": "rock",
+                "hp": 6880,
+                "maxHp": 6880,
+                "atk": 4816,
+                "def": 5590,
+                "sprites": {
+                  "portrait": "assets/characters/char_017/portrait.png",
+                  "idle": "assets/characters/char_017/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 1,
+            "waveNumber": 2,
+            "waveCode": "stage_act3_12_w2",
+            "levelOffset": 1,
+            "multipliers": {
+              "hp": 1.12,
+              "atk": 1.12,
+              "def": 1.12
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_12_w2_e1",
+                "id": "char_004",
+                "dbId": "char_004",
+                "name": "Vegeta",
+                "level": 11,
+                "lv": 11,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 12902,
+                "maxHp": 12902,
+                "atk": 5645,
+                "def": 5242,
+                "sprites": {
+                  "portrait": "assets/characters/char_004/portrait.png",
+                  "idle": "assets/characters/char_004/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage_act3_15",
+      "stageNumber": 18,
+      "act": 3,
+      "actName": "ศึกดาวนาเม็ก",
+      "actBgImage": "",
+      "category": "story",
+      "isEvent": false,
+      "name": "Goku มาถึงแล้ว!",
+      "rawConfig": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "stageIndex": 0,
+        "difficulty": "hard",
+        "aiMode": "balanced",
+        "waveCount": 2,
+        "entryConditions": [],
+        "statMultipliers": {
+          "hp": 1.6,
+          "atk": 1.4,
+          "def": 1.3
+        },
+        "waveConfigs": [
+          {
+            "waveNumber": 1,
+            "levelOffset": 0,
+            "hpMult": 1,
+            "atkMult": 1,
+            "defMult": 1,
+            "enemies": [
+              {
+                "dbId": "char_004",
+                "level": 10,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          },
+          {
+            "waveNumber": 2,
+            "levelOffset": 1,
+            "hpMult": 1.12,
+            "atkMult": 1.12,
+            "defMult": 1.12,
+            "enemies": [
+              {
+                "dbId": "char_009",
+                "level": 10,
+                "rpsType": "paper",
+                "hpOverride": null,
+                "atkOverride": null,
+                "defOverride": null
+              }
+            ]
+          }
+        ],
+        "enemies": [
+          {
+            "dbId": "char_004",
+            "level": 10,
+            "rpsType": "paper",
+            "hpOverride": null,
+            "atkOverride": null,
+            "defOverride": null
+          }
+        ],
+        "rewards": {
+          "baseExp": 800,
+          "expMultiplier": 1.5,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_001",
+              "name": "เหรียญ Son Goku",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_001",
+              "dropRatePct": 40,
+              "minQty": 2,
+              "maxQty": 4
+            }
+          ]
+        }
+      },
+      "compiledWaves": {
+        "act": 3,
+        "actName": "ศึกดาวนาเม็ก",
+        "actBgImage": "",
+        "category": "story",
+        "isEvent": false,
+        "forcedSequence": true,
+        "totalWaves": 2,
+        "entryConditions": [],
+        "rewardsSummary": {
+          "exp": 1200,
+          "zeni": 400,
+          "gems": 20,
+          "drops": [
+            {
+              "itemId": "medal_char_001",
+              "name": "เหรียญ Son Goku",
+              "icon": "🏅",
+              "type": "character_medal",
+              "isMedal": true,
+              "targetCharId": "char_001",
+              "dropRatePct": 40,
+              "minQty": 2,
+              "maxQty": 4
+            }
+          ]
+        },
+        "waves": [
+          {
+            "waveIndex": 0,
+            "waveNumber": 1,
+            "waveCode": "stage_act3_15_w1",
+            "levelOffset": 0,
+            "multipliers": {
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_15_w1_e1",
+                "id": "char_004",
+                "dbId": "char_004",
+                "name": "Vegeta",
+                "level": 10,
+                "lv": 10,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 11008,
+                "maxHp": 11008,
+                "atk": 4816,
+                "def": 4472,
+                "sprites": {
+                  "portrait": "assets/characters/char_004/portrait.png",
+                  "idle": "assets/characters/char_004/idle/01.png"
+                }
+              }
+            ]
+          },
+          {
+            "waveIndex": 1,
+            "waveNumber": 2,
+            "waveCode": "stage_act3_15_w2",
+            "levelOffset": 1,
+            "multipliers": {
+              "hp": 1.12,
+              "atk": 1.12,
+              "def": 1.12
+            },
+            "enemies": [
+              {
+                "slot": 1,
+                "instanceId": "stage_act3_15_w2_e1",
+                "id": "char_009",
+                "dbId": "char_009",
+                "name": "Goku",
+                "level": 11,
+                "lv": 11,
+                "rps_type": "paper",
+                "rpsType": "paper",
+                "hp": 8064,
+                "maxHp": 8064,
+                "atk": 5645,
+                "def": 3931,
+                "sprites": {
+                  "portrait": "assets/characters/char_009/portrait.png",
+                  "idle": "assets/characters/char_009/idle/01.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
