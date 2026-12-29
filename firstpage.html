@@ -258,6 +258,13 @@
           </svg>
           <span class="text-[11px] font-semibold text-amber-200">ใส่โค้ด (CODE)</span>
         </button>
+
+        <button onclick="logoutAccount()" class="game-btn flex items-center gap-1.5 bg-rose-950/85 hover:bg-rose-900 border border-rose-400/50 rounded-lg px-2.5 py-1.5 text-left backdrop-blur-md shadow">
+          <svg class="w-4 h-4 text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1"/>
+          </svg>
+          <span class="text-[11px] font-semibold text-rose-200">ออกจากระบบ</span>
+        </button>
       </div>
 
       <div class="flex flex-col gap-2.5 items-end pointer-events-auto">
@@ -430,6 +437,9 @@
     </div>
   </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
   <script>
     const ACCOUNTS_REGISTRY_KEY = 'db_rpg_accounts_list';
     const ACTIVE_ACCOUNT_KEY = 'db_rpg_account';
@@ -437,10 +447,6 @@
     const TEAM_KEY = 'db_rpg_team';
     const SAVE_KEY = 'db_rpg_save';
     const ACCOUNT_DATA_PREFIX = 'db_rpg_account_data_';
-
-    const REDEEM_CODES = {
-      GEM100: { gems: 1000, label: '+1,000 เพชร' }
-    };
 
     let activeAccountId = null;
     let activeAccountName = 'ไอดีใหม่';
@@ -657,6 +663,24 @@
       persistAccountState({ gems: currentGems });
     }
 
+    async function logoutAccount() {
+      try {
+        if (window.cloud && cloud.sb && cloud.sb.auth) {
+          await cloud.sb.auth.signOut();
+        }
+      } catch (_) {}
+      try {
+        localStorage.removeItem(ACTIVE_ACCOUNT_KEY);
+        localStorage.removeItem(ROSTER_KEY);
+        localStorage.removeItem(TEAM_KEY);
+        localStorage.removeItem(SAVE_KEY);
+        const accId = resolveActiveAccountId();
+        const perKey = getAccountStorageKey(accId);
+        if (perKey) localStorage.removeItem(perKey);
+      } catch (_) {}
+      window.location.href = 'account.html';
+    }
+
     function openCodeModal() {
       const input = document.getElementById('redeemCodeInput');
       const feedback = document.getElementById('codeFeedback');
@@ -669,33 +693,16 @@
       setTimeout(() => input && input.focus(), 50);
     }
 
-    function submitRedeemCode() {
-      const input = document.getElementById('redeemCodeInput');
-      const feedback = document.getElementById('codeFeedback');
-      if (!input || !feedback) return;
-
-      const normalizedCode = String(input.value || '').trim().toUpperCase();
-      if (!normalizedCode) {
-        feedback.textContent = 'กรุณากรอกโค้ดก่อนครับ';
-        feedback.className = 'mt-2 min-h-[18px] text-xs font-semibold text-amber-300';
-        return;
-      }
-
-      const reward = REDEEM_CODES[normalizedCode];
-      if (!reward) {
-        feedback.textContent = `ไม่พบโค้ด "${normalizedCode}" หรือโค้ดไม่ถูกต้อง`;
-        feedback.className = 'mt-2 min-h-[18px] text-xs font-semibold text-rose-400';
-        return;
-      }
-
-      currentGems = Math.max(0, currentGems) + reward.gems;
-      persistGemsToAccount(currentGems);
-
-      const gemEl = document.getElementById('gemCountDisplay');
-      if (gemEl) gemEl.textContent = String(currentGems);
-
-      feedback.textContent = `รับรางวัลสำเร็จ! ได้รับ ${reward.label} (เพชรปัจจุบัน: ${currentGems})`;
-      feedback.className = 'mt-2 min-h-[18px] text-xs font-bold text-emerald-400';
+    async function submitRedeemCode() {
+      const code = document.getElementById('redeemCodeInput').value.trim();
+      const out = document.getElementById('codeFeedback');
+      if (!code) return;
+      try {
+        const r = await cloud.call('redeem_code', { p_code: code });
+        persistGemsToAccount(r.gems);
+        document.getElementById('gemCountDisplay').textContent = r.gems;
+        out.textContent = `ได้รับ ${r.added} เพชร`;
+      } catch (e) { out.textContent = e.message; }
     }
 
     function buildAccountQuery() {
@@ -870,21 +877,14 @@
       document.getElementById('mailboxModal').classList.remove('hidden');
     }
 
-    function claimAllGifts() {
+    async function claimAllGifts() {
       if (giftsClaimed) return;
       giftsClaimed = true;
-
-      const targetGems = currentGems + 100;
-      const gemDisplay = document.getElementById('gemCountDisplay');
-      const timer = setInterval(() => {
-        currentGems += 4;
-        if (currentGems >= targetGems) {
-          currentGems = targetGems;
-          clearInterval(timer);
-          persistGemsToAccount(currentGems);
-        }
-        if (gemDisplay) gemDisplay.textContent = String(currentGems);
-      }, 20);
+      try {
+        const r = await cloud.call('redeem_code', { p_code: 'MAILBOX100' });
+        persistGemsToAccount(r.gems);
+        document.getElementById('gemCountDisplay').textContent = r.gems;
+      } catch (e) { alert(e.message); return; }
 
       document.getElementById('giftList').innerHTML = `
         <div class="py-8 text-center text-slate-400 text-xs">
@@ -940,5 +940,6 @@
   </script>
 <script src="mode_select.js"></script>
 <script src="game_theme.js"></script>
+<script>cloud.start(syncFromAccount);</script>
 </body>
 </html>
