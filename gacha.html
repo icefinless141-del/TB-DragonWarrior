@@ -588,6 +588,9 @@
     </div>
   </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
   <script>
     const STORAGE_KEYS = {
       BANNERS: "GAME_GACHA_BANNERS_V1",
@@ -1002,14 +1005,17 @@
       return { roster: next, meta: { isDuplicate: false, isNewFighter: true, stars: 1 } };
     }
 
-    function prepareSummon(pullCount, totalCost) {
+    async function prepareSummon(pullCount, totalCost) {
       if (machinePhase !== "idle") return;
       const snap = readCurrentAccountState();
       if (snap.gems < totalCost) return;
       const banner = getActiveBanner();
       const items = (banner.items || []).map(mergeItemWithCharacter);
-      const pulledList = [];
-      for (let i = 0; i < pullCount; i++) { const picked = pickWeightedItem(items); if (!picked) { alert("ตู้กาชายังไม่มีตัวละครหรือเรทเป็น 0%"); return; } pulledList.push(picked); }
+      machinePhase = "loading";
+      let server;
+      try { server = await cloud.call("pull_gacha", { p_banner: banner.id, p_count: pullCount }); }
+      catch (e) { machinePhase = "idle"; alert(e.message); return; }
+      const pulledList = server.pulls.map((id) => items.find((it) => it.charId === id) || { charId: id, name: id });
       const nowIso = new Date().toISOString();
       const nowStr = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       let workingRoster = [...snap.roster];
@@ -1019,7 +1025,7 @@
         history.unshift({ charId: pulled.charId, name: pulled.name, rarity: pulled.rarity || "Normal", rarityColor: pulled.rarityColor || "#e2e8f0", isNewFighter: Boolean(res.meta.isNewFighter), time: nowStr });
         return { pulled, meta: res.meta, revealed: false };
       });
-      writeCurrentAccountState({ nextGems: snap.gems - totalCost, nextRoster: workingRoster });
+      writeCurrentAccountState({ nextGems: server.gems, nextRoster: workingRoster });
       history = history.slice(0, 80);
       localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
       document.getElementById("summonStageBox").classList.remove("active");
@@ -1182,7 +1188,7 @@
     window.addEventListener("storage", (e) => { if (!e.key || [STORAGE_KEYS.BANNERS, STORAGE_KEYS.BANNER_IMAGES, STORAGE_KEYS.SHARED_CUTSCENE, STORAGE_KEYS.GEMS, STORAGE_KEYS.OWNED, ROSTER_KEY].includes(e.key)) { if (machinePhase === "idle") { loadBanners(); renderUI(); } } });
     window.addEventListener("focus", () => { if (machinePhase === "idle") { loadBanners(); renderUI(); } });
 
-    (async function init() { syncAccountGemsAndRoster(); await loadGameCharacters(); loadBanners(); renderUI(); })();
+    (async function init() { syncAccountGemsAndRoster(); await loadGameCharacters(); loadBanners(); renderUI(); cloud.start(() => { syncAccountGemsAndRoster(); renderUI(); }); })();
   </script>
 <script src="game_theme.js"></script>
 <script src="tags_view.js"></script>
