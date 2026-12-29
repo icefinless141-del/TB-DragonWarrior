@@ -1,273 +1,37 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dragon Warrior Z - สร้างไอดีใหม่</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Kanit', sans-serif;
-      background: radial-gradient(circle at 50% 15%, #1e3a8a 0%, #0b1120 58%, #04070f 100%);
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow-x: hidden;
-    }
-    .font-game { font-family: 'Orbitron', 'Chakra Petch', sans-serif; }
-    .font-tech { font-family: 'Chakra Petch', 'Kanit', sans-serif; }
-    .mobile-shell {
-      width: 100vw;
-      height: 100vh;
-      max-width: 440px;
-      max-height: 920px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, #0f172a 0%, #091021 52%, #050811 100%);
-      box-shadow: 0 25px 75px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(148, 163, 184, 0.18);
-    }
-    @media (min-width: 480px) {
-      .mobile-shell {
-        height: 95vh;
-        border-radius: 30px;
-        border: 3px solid #334155;
-      }
-    }
-    .scouter-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-      background-size: 24px 24px;
-      pointer-events: none;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
-</head>
-<body>
-  <div class="mobile-shell">
-    <div class="scouter-grid"></div>
-
-    <header class="relative z-20 px-3.5 pt-3 pb-2.5 bg-slate-950/90 border-b border-sky-500/30 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <button
-          onclick="window.location.href='firstpage.html?fromAccount=1'"
-          class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-200 text-xs font-bold transition"
-        >
-          🏠 firstpage
-        </button>
-        <div class="min-w-0">
-          <h1 class="text-sm font-extrabold text-white truncate">สร้างไอดีผู้เล่น</h1>
-          <p id="currentIdBanner" class="text-[10px] text-amber-300 truncate">สร้างเสร็จแล้วจะไปหน้า firstpage (ค่าเริ่มต้น 0)</p>
-        </div>
-      </div>
-      <button
-        onclick="window.location.href='firstpage.html?fromAccount=1'"
-        class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-extrabold text-xs shadow"
-      >
-        ไป firstpage ▶
-      </button>
-    </header>
-
-    <main class="relative z-10 flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3.5">
-      <section class="bg-slate-900/90 border border-sky-500/35 rounded-2xl p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-extrabold text-sky-300 uppercase tracking-wider">+ สร้างไอดีใหม่</h2>
-          <span class="text-[10px] font-game text-emerald-300">INIT = 0</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">ชื่อผู้เล่น / ชื่อไอดี</label>
-            <input id="newAccountName" type="text" placeholder="เช่น SaiyanZero" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-sky-400" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">รหัสไอดี (ID)</label>
-            <input id="newAccountId" type="text" placeholder="ปล่อยว่างเพื่อสุ่มอัตโนมัติ" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-sky-400" />
-          </div>
-        </div>
-
-        <div class="text-[11px] text-amber-200/90 bg-slate-950/75 border border-amber-400/25 rounded-xl px-3 py-2">
-          เมื่อกดสร้างไอดี ระบบจะตั้งค่าทุกอย่างเริ่มต้นที่ <b>0</b> และพาไปหน้า <b>firstpage</b> ทันที
-        </div>
-
-        <button
-          onclick="createNewAccountAndGoFirstPage()"
-          class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs shadow transition"
-        >
-          ยืนยันสร้างไอดีและไปหน้า firstpage
-        </button>
-
-        <button
-          onclick="resetAllToZeroAndGoFirstPage()"
-          class="w-full py-2 rounded-xl bg-slate-800 hover:bg-rose-950/70 border border-slate-700 hover:border-rose-400/60 text-slate-300 hover:text-rose-200 font-bold text-[11px] transition"
-        >
-          ล้างข้อมูลและเริ่มใหม่ที่ค่า 0 ที่หน้า firstpage
-        </button>
-      </section>
-
-      <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-2">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-extrabold text-amber-300">ไอดีที่มีในเครื่อง</h2>
-          <span id="accountListCount" class="text-[10px] font-game text-slate-400">0 IDs</span>
-        </div>
-        <div id="accountListContainer" class="space-y-2"></div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const ACCOUNTS_REGISTRY_KEY = 'db_rpg_accounts_list';
-    const ACTIVE_ACCOUNT_KEY = 'db_rpg_account';
-    const ROSTER_KEY = 'db_rpg_owned_roster';
-    const TEAM_KEY = 'db_rpg_team';
-    const SAVE_KEY = 'db_rpg_save';
-
-    function buildZeroAccount(accountId, name) {
-      return {
-        accountId,
-        name,
-        lv: 0,
-        level: 0,
-        exp: 0,
-        gold: 0,
-        coins: 0,
-        gems: 0,
-        power: 0,
-        stage: 0,
-        wins: 0,
-        losses: 0,
-        createdAt: new Date().toISOString(),
-        characters: [],
-        team: [null, null, null]
-      };
-    }
-
-    function applyZeroStateForAccount(acc) {
-      const zeroAcc = buildZeroAccount(acc.accountId, acc.name);
-      localStorage.setItem(ACTIVE_ACCOUNT_KEY, JSON.stringify(zeroAcc));
-      localStorage.setItem(ROSTER_KEY, JSON.stringify([]));
-      localStorage.setItem(TEAM_KEY, JSON.stringify([null, null, null]));
-
-      const zeroSave = {
-        accountId: zeroAcc.accountId,
-        accountName: zeroAcc.name,
-        lv: 0,
-        level: 0,
-        exp: 0,
-        gold: 0,
-        coins: 0,
-        gems: 0,
-        power: 0,
-        stage: 0,
-        ownedCharacters: [],
-        characters: [],
-        team: [null, null, null]
-      };
-      localStorage.setItem(SAVE_KEY, JSON.stringify(zeroSave));
-
-      let list = [];
-      try {
-        const raw = localStorage.getItem(ACCOUNTS_REGISTRY_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        if (Array.isArray(parsed)) list = parsed;
-      } catch (_) {}
-
-      const idx = list.findIndex((item) => item.accountId === zeroAcc.accountId);
-      if (idx >= 0) list[idx] = zeroAcc;
-      else list.unshift(zeroAcc);
-      localStorage.setItem(ACCOUNTS_REGISTRY_KEY, JSON.stringify(list));
-    }
-
-    function createNewAccountAndGoFirstPage() {
-      const nameInput = document.getElementById('newAccountName').value.trim();
-      const idInput = document.getElementById('newAccountId').value.trim();
-
-      const accountId = idInput || `ID-${Date.now().toString().slice(-6)}`;
-      const name = nameInput || `Player ${accountId}`;
-
-      const newAcc = buildZeroAccount(accountId, name);
-      applyZeroStateForAccount(newAcc);
-      window.location.href = `firstpage.html?fromAccount=1&accountId=${encodeURIComponent(accountId)}`;
-    }
-
-    function resetAllToZeroAndGoFirstPage() {
-      const accountId = `ID-${Date.now().toString().slice(-6)}`;
-      const freshAcc = buildZeroAccount(accountId, `Player ${accountId}`);
-      localStorage.removeItem(ACCOUNTS_REGISTRY_KEY);
-      applyZeroStateForAccount(freshAcc);
-      window.location.href = `firstpage.html?fromAccount=1&accountId=${encodeURIComponent(accountId)}`;
-    }
-
-    function switchAccountAndGoFirstPage(accountId) {
-      let list = [];
-      try {
-        const raw = localStorage.getItem(ACCOUNTS_REGISTRY_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        if (Array.isArray(parsed)) list = parsed;
-      } catch (_) {}
-      const found = list.find((a) => a.accountId === accountId);
-      if (!found) return;
-      applyZeroStateForAccount(found);
-      window.location.href = `firstpage.html?fromAccount=1&accountId=${encodeURIComponent(found.accountId)}`;
-    }
-
-    function renderAccountsList() {
-      let list = [];
-      try {
-        const raw = localStorage.getItem(ACCOUNTS_REGISTRY_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        if (Array.isArray(parsed)) list = parsed;
-      } catch (_) {}
-
-      let active = null;
-      try {
-        const rawActive = localStorage.getItem(ACTIVE_ACCOUNT_KEY);
-        if (rawActive) active = JSON.parse(rawActive);
-      } catch (_) {}
-
-      document.getElementById('accountListCount').textContent = `${list.length} IDs`;
-      const container = document.getElementById('accountListContainer');
-      if (!list.length) {
-        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-4 bg-slate-950/60 rounded-xl border border-slate-800">ยังไม่มีไอดีในเครื่อง สร้างไอดีใหม่ด้านบนได้เลยครับ</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map((item) => {
-        const isCurrent = active && active.accountId === item.accountId;
-        return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${isCurrent ? 'bg-sky-950/40 border-sky-400/70' : 'bg-slate-950/70 border-slate-800'}">
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-white truncate">${item.name} <span class="text-[10px] font-tech text-slate-400">(${item.accountId})</span></div>
-              <div class="text-[10px] text-amber-300">Lv.0 • ตัวละคร 0 ตัว • ค่าเริ่มต้น 0</div>
-            </div>
-            <button
-              onclick="switchAccountAndGoFirstPage('${item.accountId}')"
-              class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-sky-600 hover:bg-sky-500 text-white"
-            >
-              เลือกใช้
-            </button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.addEventListener('DOMContentLoaded', renderAccountsList);
-  </script>
-<script src="game_theme.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>เข้าสู่ระบบ</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1430;color:#f8fafc;font-family:Kanit,system-ui,sans-serif}
+main{width:min(90vw,340px);display:grid;gap:12px}
+input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #475569;background:#111c3d;color:inherit}
+button{cursor:pointer}#login{background:#f59e0b;color:#111827;border:0;font-weight:700}
+</style></head><body><main>
+<h1>เข้าสู่ระบบ</h1>
+<input id="email" type="email" placeholder="อีเมล" autocomplete="email">
+<input id="pass" type="password" placeholder="รหัสผ่าน (อย่างน้อย 8 ตัว)" autocomplete="current-password">
+<input id="name" placeholder="ชื่อผู้เล่น (ใช้ตอนสมัคร)" maxlength="24">
+<button id="login">เข้าเกม</button><button id="signup">สมัครไอดีใหม่</button>
+<button id="forgot">ลืมรหัสผ่าน</button><button id="out">ออกจากระบบ</button>
+<p id="msg" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="cloud.js"></script>
+<script>
+const $ = id => document.getElementById(id), auth = cloud.sb.auth, say = t => $('msg').textContent = t;
+const creds = () => ({ email: $('email').value.trim(), password: $('pass').value });
+const play = () => location.href = 'firstpage.html';
+auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') setTimeout(async () => {
+    const password = prompt('ตั้งรหัสผ่านใหม่');
+    if (password) say((await auth.updateUser({ password })).error?.message || 'เปลี่ยนรหัสผ่านแล้ว');
+  });
+});
+$('login').onclick = async () => { const { error } = await auth.signInWithPassword(creds()); error ? say(error.message) : play(); };
+$('signup').onclick = async () => {
+  const { data, error } = await auth.signUp({ ...creds(), options: { data: { name: $('name').value.trim() || 'ผู้เล่น' }, emailRedirectTo: location.href } });
+  if (error) return say(error.message);
+  data.session ? play() : say('เปิดอีเมลเพื่อยืนยันก่อนเข้าเกม');
+};
+$('forgot').onclick = async () => say((await auth.resetPasswordForEmail($('email').value.trim(), { redirectTo: location.href })).error?.message || 'ส่งลิงก์ไปที่อีเมลแล้ว');
+$('out').onclick = async () => { await auth.signOut(); say('ออกจากระบบแล้ว'); };
+</script></body></html>
