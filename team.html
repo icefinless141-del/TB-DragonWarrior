@@ -2665,9 +2665,9 @@
       }
 
       syncTeamNow(false);
-      const encoded = encodeURIComponent(JSON.stringify(serialized));
-      const accParam = state.accountId ? `&accountId=${encodeURIComponent(state.accountId)}` : '';
-      openModeSelect(`stage_select.html?team=${encoded}${accParam}`);
+      // ทีมถูกบันทึกลง localStorage แล้ว ไม่ต้องส่งในลิงก์ (ลิงก์ยาวเกินเซิร์ฟเวอร์จะปฏิเสธ)
+      const accParam = state.accountId ? `?accountId=${encodeURIComponent(state.accountId)}` : '';
+      openModeSelect(`stage_select.html${accParam}`);
     }
 
     let toastTimeout = null;
