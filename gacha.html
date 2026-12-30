@@ -1127,6 +1127,22 @@ button.featured-tag{border:0;cursor:pointer;font-family:inherit;font-size:12px;p
       }, 720);
     }
 
+    // อ่านความยาว GIF (มิลลิวินาที) จากเวลาของแต่ละเฟรม
+    const gifLengths = {};
+    function getGifLength(src) {
+      if (!gifLengths[src]) {
+        gifLengths[src] = fetch(src).then((r) => r.ok ? r.arrayBuffer() : null).then((buf) => {
+          const d = new Uint8Array(buf || 0);
+          let total = 0;
+          for (let i = 0; i + 7 < d.length; i++) {
+            if (d[i] === 0x21 && d[i + 1] === 0xf9 && d[i + 2] === 4 && d[i + 7] === 0) total += (d[i + 4] + d[i + 5] * 256) * 10;
+          }
+          return total;
+        }).catch(() => 0);
+      }
+      return gifLengths[src];
+    }
+
     function startCutsceneFromPending() {
       if (!pendingPullSession) return;
       clearTimeout(spinTimerId);
@@ -1149,17 +1165,22 @@ button.featured-tag{border:0;cursor:pointer;font-family:inherit;font-size:12px;p
         if (started || activePullSession !== session || !overlay.classList.contains("open")) return;
         started = true;
         clearTimeout(cutsceneTimerId);
-        cutsceneTimerId = setTimeout(() => {
+        const shownAt = Date.now();
+        const play = (length) => {
+          if (activePullSession !== session || !overlay.classList.contains("open")) return;
+          cutsceneTimerId = setTimeout(() => {
           if (hasGold) { gifImg.style.display = "none"; aura.style.display = "none"; zoomBall.innerHTML = createSevenStarMarkup(true); zoomStage.classList.add("active"); cutsceneTimerId = setTimeout(finishCutsceneToOrbs, 950); }
           else { finishCutsceneToOrbs(); }
-        }, ms);
+          }, Math.max(0, Math.max(ms, length) - (Date.now() - shownAt)));
+        };
+        getGifLength(gifImg.getAttribute("src")).then(play);
       };
-      gifImg.style.display = "none"; aura.style.display = "block"; errorNote.textContent = "";
+      gifImg.style.display = "none"; aura.style.display = "none"; errorNote.textContent = "";
       gifImg.removeAttribute("src"); // ให้ GIF เล่นใหม่ตั้งแต่เฟรมแรก
       gifImg.onload = () => { if (started) return; gifImg.style.display = "block"; aura.style.display = "none"; startTimer(); };
       gifImg.onerror = () => {
         if (gifImg.getAttribute("src") !== DEFAULT_CUTSCENE_GIF) { gifImg.src = DEFAULT_CUTSCENE_GIF; return; }
-        errorNote.textContent = `โหลดคัตซีนไม่ได้: ${DEFAULT_CUTSCENE_GIF}`;
+        errorNote.textContent = "โหลดคัตซีนไม่ได้";
         startTimer();
       };
       clearTimeout(cutsceneTimerId);
@@ -1295,7 +1316,7 @@ button.featured-tag{border:0;cursor:pointer;font-family:inherit;font-size:12px;p
     window.addEventListener("storage", (e) => { if (!e.key || [STORAGE_KEYS.BANNERS, STORAGE_KEYS.BANNER_IMAGES, STORAGE_KEYS.SHARED_CUTSCENE, STORAGE_KEYS.GEMS, STORAGE_KEYS.OWNED, ROSTER_KEY].includes(e.key)) { if (machinePhase === "idle") { loadBanners(); renderUI(); } } });
     window.addEventListener("focus", () => { if (machinePhase === "idle") { loadBanners(); renderUI(); } });
 
-    (async function init() { syncAccountGemsAndRoster(); await loadGameCharacters(); loadBanners(); renderUI(); new Set(banners.map((b) => b.cutsceneGif || DEFAULT_CUTSCENE_GIF)).forEach((src) => { new Image().src = src; }); cloud.start(() => { syncAccountGemsAndRoster(); renderUI(); }); })();
+    (async function init() { syncAccountGemsAndRoster(); await loadGameCharacters(); loadBanners(); renderUI(); new Set(banners.map((b) => b.cutsceneGif || DEFAULT_CUTSCENE_GIF)).forEach((src) => { new Image().src = src; getGifLength(src); }); cloud.start(() => { syncAccountGemsAndRoster(); renderUI(); }); })();
   </script>
 <script src="game_theme.js"></script>
 <script src="tags_view.js"></script>
