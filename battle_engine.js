@@ -2331,8 +2331,9 @@ window.SkillFx = SkillFx;
 
     const applyCurrencyToObj = (obj) => {
       if (!obj || typeof obj !== 'object') return obj;
-      if (typeof obj.zeni === 'number' || obj.zeni !== undefined) obj.zeni = Math.max(0, Number(obj.zeni) || 0) + addZeni;
-      if (typeof obj.coins === 'number' || obj.coins !== undefined) obj.coins = Math.max(0, Number(obj.coins) || 0) + addZeni;
+      // บัญชีใหม่ยังไม่มีช่องเงิน ต้องสร้างให้ (หน้าแรกอ่าน coins ส่วนหน้าอื่นอ่าน zeni)
+      const wallet = Math.max(0, Number(obj.coins ?? obj.zeni ?? obj.gold) || 0) + addZeni;
+      obj.zeni = obj.coins = wallet;
       if (typeof obj.gems === 'number' || obj.gems !== undefined) obj.gems = Math.max(0, Number(obj.gems) || 0) + addGems;
       if (obj.currencies && typeof obj.currencies === 'object') {
         obj.currencies.zeni = Math.max(0, Number(obj.currencies.zeni) || 0) + addZeni;
