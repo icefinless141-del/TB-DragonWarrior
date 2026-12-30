@@ -173,7 +173,7 @@
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1430">
 <style>
-#homeBg{position:absolute;inset:0;background:url("assets/ui/home_bg.png") center/cover no-repeat;opacity:1;pointer-events:none}
+#homeBg{position:absolute;inset:0;background:url("assets/ui/home_bg.gif") center/cover no-repeat,url("assets/ui/home_bg.png") center/cover no-repeat;opacity:.9;pointer-events:none}
 .hero-aura{position:absolute;left:12%;right:12%;top:0;bottom:8%;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,rgba(254,240,138,.55),rgba(245,158,11,.25) 40%,transparent 70%);filter:blur(10px);animation:auraBeat 1.4s ease-in-out infinite;transform-origin:50% 100%;pointer-events:none}
 @keyframes auraBeat{50%{transform:scale(1.08,1.14);opacity:.7}}
 .hero-base{position:absolute;left:0;right:0;bottom:-6px;height:74px;pointer-events:none}
@@ -196,6 +196,27 @@
 #boltAura{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);z-index:15;pointer-events:none;mix-blend-mode:screen;opacity:.85}
 #customHeroImg{z-index:12!important}
 .hero-base{z-index:0}
+/* สีการ์ดตามระดับ: --c ขอบ, --bg พื้น, --t ตัวหนังสือรอง */
+.hero-card{--c:#94a3b8;--bg:rgba(51,65,85,.72);--t:#e2e8f0}
+.hero-card[data-rarity="legendary"]{--c:#fbbf24;--bg:rgba(113,74,6,.72);--t:#fef3c7}
+.hero-card[data-rarity="epic"]{--c:#c084fc;--bg:rgba(76,29,149,.72);--t:#f3e8ff}
+.hero-card[data-rarity="rare"]{--c:#38bdf8;--bg:rgba(7,62,110,.72);--t:#e0f2fe}
+.hero-card[data-rarity]{background:linear-gradient(160deg,var(--bg),rgba(5,10,20,.7));border-color:var(--c);box-shadow:0 0 18px var(--c),inset 0 0 18px var(--bg)}
+.hero-card[data-rarity]::before,.hero-card[data-rarity]::after{border-color:var(--c)}
+.hero-card #heroName{color:#fff}
+.hero-card #heroTitle,.hero-card #heroExpText,.hero-card .text-slate-400{color:var(--t)}
+.hero-card #heroName,.hero-card #heroTitle,.hero-card #heroPower,.hero-card #heroLvLabel,.hero-card #heroExpText,.hero-card .text-slate-400{text-shadow:0 1px 3px #000,0 0 2px #000}
+.hero-card #heroPower,.hero-card #heroLvLabel{color:#fff}
+.hero-card #heroStars{color:var(--c)}
+.hero-card #heroRarityBadge{background:var(--c)!important;color:#0b1020!important;box-shadow:0 0 12px var(--c)!important}
+#cardBolt{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);pointer-events:none;mix-blend-mode:screen}
+/* ปุ่มออกรบ: ใส เคลือบเงา แสงแดงวูบวาบ */
+#gameScreen>footer .battle-btn-glow{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,123,0,.6),rgba(225,29,72,.55) 55%,rgba(159,18,57,.65))!important;border:1.5px solid rgba(254,205,211,.85)!important;backdrop-filter:blur(5px);animation:battlePulse 1.3s ease-in-out infinite}
+.battle-btn-glow::before{content:"";position:absolute;left:4px;right:4px;top:3px;height:42%;border-radius:12px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.06));pointer-events:none}
+.battle-btn-glow::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:battleShine 2.6s ease-in-out infinite;pointer-events:none}
+.battle-btn-glow>span{position:relative;z-index:1;text-shadow:0 1px 4px #4c0519}
+@keyframes battlePulse{0%,100%{box-shadow:0 0 8px rgba(244,63,94,.5),inset 0 0 8px rgba(255,255,255,.25)}50%{box-shadow:0 0 28px 6px rgba(255,30,60,.95),inset 0 0 20px rgba(255,80,100,.8)}}
+@keyframes battleShine{0%,40%{left:-60%}80%,100%{left:130%}}
 </style>
 </head>
 <body>
@@ -335,6 +356,7 @@
       </div>
 
       <div class="hero-card w-full max-w-[360px] mt-1 p-3">
+        <canvas id="cardBolt"></canvas>
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span id="heroRarityBadge" class="rarity-ssr skew-badge px-2.5 py-0.5 rounded text-white font-game font-black text-xs tracking-wider">
@@ -759,6 +781,11 @@
       window.location.href = q ? `team.html?${q}` : 'team.html';
     }
 
+    function setCardRarity(rarity) {
+      const map = { LEGENDARY: 'legendary', LR: 'legendary', UR: 'legendary', EPIC: 'epic', SSR: 'epic', RARE: 'rare', SR: 'rare' };
+      document.querySelector('.hero-card').dataset.rarity = map[String(rarity).trim().toUpperCase()] || 'normal';
+    }
+
     function renderHeroExp(c) {
       const lv = Number(c?.level ?? c?.lv ?? (c ? 1 : 0)) || 0;
       const exp = Math.max(0, Number(c?.exp ?? c?.currentExp ?? 0) || 0);
@@ -782,6 +809,7 @@
 
       if (!charObj) {
         renderHeroExp(null);
+        setCardRarity('');
         if (heroTypeBadge) heroTypeBadge.classList.remove('hidden');
         if (heroNameEl) heroNameEl.textContent = 'ไม่มีตัวละครในไอดี';
         if (heroTitleEl) heroTitleEl.textContent = `ไอดี: ${activeAccountName} • ตัวละคร 0 ตัว`;
@@ -822,6 +850,7 @@
         heroTypeBadge.classList.toggle('hidden', !cType);
       }
       renderHeroExp(charObj);
+      setCardRarity(charObj.rarity || 'SSR');
 
       if (heroRarityBadge) {
         const isLr = String(cRarity).toUpperCase() === 'LR' || String(cRarity).toUpperCase() === 'LEGENDARY';
@@ -1048,6 +1077,40 @@
       });
     }
     requestAnimationFrame(frame);
+  })();
+</script>
+<script>
+  (function () {
+    // ไฟฟ้าช็อตรอบการ์ด เฉพาะระดับ Legendary
+    const cv = document.getElementById('cardBolt');
+    const g = cv.getContext('2d');
+    setInterval(() => {
+      const w = cv.clientWidth, h = cv.clientHeight;
+      if (!w) return;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      g.clearRect(0, 0, w, h);
+      if (cv.parentElement.dataset.rarity !== 'legendary') return;
+      const x0 = 12, y0 = 12, bw = w - 24, bh = h - 24, total = 2 * (bw + bh);
+      // ตำแหน่งบนเส้นขอบการ์ด
+      const edge = (d) => {
+        d %= total;
+        if (d < bw) return [x0 + d, y0];
+        if ((d -= bw) < bh) return [x0 + bw, y0 + d];
+        if ((d -= bh) < bw) return [x0 + bw - d, y0 + bh];
+        return [x0, y0 + bh - (d - bw)];
+      };
+      for (let n = 0; n < 5; n++) {
+        const start = Math.random() * total;
+        g.beginPath();
+        for (let i = 0; i <= 8; i++) {
+          const [x, y] = edge(start + i * 9);
+          g.lineTo(x + (Math.random() - .5) * 11, y + (Math.random() - .5) * 11);
+        }
+        g.shadowColor = '#fbbf24'; g.shadowBlur = 12;
+        g.strokeStyle = '#fde047'; g.lineWidth = 2.5; g.stroke();
+        g.strokeStyle = '#fff'; g.lineWidth = .8; g.stroke();
+      }
+    }, 90);
   })();
 </script>
 </body>
