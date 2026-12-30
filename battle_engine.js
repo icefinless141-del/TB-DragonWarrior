@@ -3031,9 +3031,29 @@ window.SkillFx = SkillFx;
     topAnchorY = drawYouFoolCountdown(enemy, x, topAnchorY + 2);
 
     if (idx === battleState.selectedEnemyIndex && battleState.phase === 'PLAYER_TURN') {
-      const tipY = topAnchorY - 10;
-      ctx.fillStyle = '#facc15';
-      ctx.beginPath(); ctx.moveTo(x, tipY + 8); ctx.lineTo(x - 7, tipY); ctx.lineTo(x + 7, tipY); ctx.closePath(); ctx.fill();
+      // ลูกศรเป้าหมาย: สีแดง ใหญ่ เรืองแสงวูบวาบ และเด้งขึ้นลง
+      const pulse = (Math.sin(performance.now() / 170) + 1) / 2;
+      const bottom = topAnchorY - 2 - pulse * 6;
+      ctx.save();
+      ctx.shadowColor = '#ff1f1f';
+      ctx.shadowBlur = 8 + pulse * 22;
+      ctx.fillStyle = `rgb(255, ${Math.round(30 + pulse * 70)}, ${Math.round(30 + pulse * 50)})`;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x, bottom);
+      ctx.lineTo(x - 17, bottom - 18);
+      ctx.lineTo(x - 7, bottom - 18);
+      ctx.lineTo(x - 7, bottom - 30);
+      ctx.lineTo(x + 7, bottom - 30);
+      ctx.lineTo(x + 7, bottom - 18);
+      ctx.lineTo(x + 17, bottom - 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+      ctx.restore();
     }
   }
 
