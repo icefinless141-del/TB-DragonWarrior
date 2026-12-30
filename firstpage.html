@@ -1113,5 +1113,56 @@
     }, 90);
   })();
 </script>
+<style>
+/* ปุ่มเลือกโหมด: ใส เคลือบเงา แสงวูบวาบ */
+.mode-gloss{position:relative!important;overflow:hidden!important;backdrop-filter:blur(5px);animation:modePulse 1.4s ease-in-out infinite}
+.mode-mission{--glow:#3b82f6;background:linear-gradient(180deg,rgba(59,130,246,.65),rgba(37,99,235,.55) 55%,rgba(30,64,175,.7))!important;border:1.5px solid #bfdbfe!important}
+.mode-battle{--glow:#f97316;background:linear-gradient(180deg,rgba(249,115,22,.65),rgba(234,88,12,.55) 55%,rgba(154,52,18,.7))!important;border:1.5px solid #fed7aa!important}
+.mode-gloss::before{content:"";position:absolute;left:5px;right:5px;top:4px;height:42%;border-radius:14px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05));pointer-events:none}
+.mode-gloss::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:battleShine 2.6s ease-in-out infinite;pointer-events:none}
+.mode-gloss>*{position:relative;z-index:1}
+.mode-img{width:78px;height:78px;object-fit:contain;display:block;margin:0 auto 6px;pointer-events:none}
+@keyframes modePulse{0%,100%{box-shadow:0 0 8px var(--glow),inset 0 0 8px rgba(255,255,255,.25)}50%{box-shadow:0 0 30px 7px var(--glow),inset 0 0 22px var(--glow)}}
+</style>
+<script>
+  (function () {
+    // รูปในปุ่ม ถ้าไม่มีไฟล์จะใช้ไอคอนเดิม
+    const BUTTONS = [
+      { text: 'ภารกิจ', cls: 'mode-mission', img: 'assets/ui/mode_mission.png' },
+      { text: 'Battle', cls: 'mode-battle', img: 'assets/ui/mode_battle.png' }
+    ];
+    const letters = (v) => String(v || '').replace(/[^\u0E00-\u0E7FA-Za-z]/g, '');
+
+    function decorate(el, cfg) {
+      el.classList.add('mode-gloss', cfg.cls);
+      const img = new Image();
+      img.alt = '';
+      img.className = 'mode-img';
+      img.onload = () => {
+        [...el.childNodes].forEach((n) => {
+          if (letters(n.textContent)) return;
+          if (n.nodeType === 1) n.style.display = 'none';
+          else n.textContent = '';
+        });
+        el.prepend(img);
+      };
+      img.src = cfg.img;
+    }
+
+    function scan() {
+      if (!document.body.textContent.includes('เลือกโหมด')) return;
+      document.querySelectorAll('body div, body button, body a, body span').forEach((node) => {
+        const cfg = BUTTONS.find((b) => letters(node.textContent) === b.text);
+        if (!cfg || node.closest('.mode-gloss, footer')) return;
+        let el = node;
+        while (el.parentElement && letters(el.parentElement.textContent) === cfg.text) el = el.parentElement;
+        if (!el.classList.contains('mode-gloss') && !el.querySelector('.mode-gloss')) decorate(el, cfg);
+      });
+    }
+
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+    scan();
+  })();
+</script>
 </body>
 </html>
