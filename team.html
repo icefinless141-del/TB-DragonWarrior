@@ -404,10 +404,24 @@
 <style>/* มือถือ */
 @supports(height:100dvh){body{min-height:100dvh}.mobile-frame{height:100dvh}@media(min-width:480px){.mobile-frame{height:94dvh}}}
 </style>
+<style>
+/* พื้นหลังเดียวกับหน้าแรก */
+.mobile-shell{background:radial-gradient(circle at 50% 42%,#1d2b64 0%,#0d1326 55%,#05070e 100%)!important}
+#homeBg{position:absolute;inset:0;background:url("assets/ui/home_bg.gif") center/cover no-repeat,url("assets/ui/home_bg.png") center/cover no-repeat;opacity:.45;pointer-events:none}
+#teamFormationApp>header,#teamFormationApp>footer{background:rgba(5,10,20,.45)!important}
+#teamFormationApp>section{background:transparent!important}
+/* ปุ่มเหมือนปุ่มออกรบหน้าแรก */
+.battle-btn-glow{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,123,0,.6),rgba(225,29,72,.55) 55%,rgba(159,18,57,.65))!important;border:1.5px solid rgba(254,205,211,.85)!important;backdrop-filter:blur(5px);animation:battlePulse 1.3s ease-in-out infinite}
+.battle-btn-glow::before{content:"";position:absolute;left:4px;right:4px;top:3px;height:42%;border-radius:12px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.06));pointer-events:none}
+.battle-btn-glow::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:battleShine 2.6s ease-in-out infinite;pointer-events:none}
+.battle-btn-glow>span{position:relative;z-index:1;text-shadow:0 1px 4px #4c0519}
+@keyframes battlePulse{0%,100%{box-shadow:0 0 8px rgba(244,63,94,.5),inset 0 0 8px rgba(255,255,255,.25)}50%{box-shadow:0 0 28px 6px rgba(255,30,60,.95),inset 0 0 20px rgba(255,80,100,.8)}}
+@keyframes battleShine{0%,40%{left:-60%}80%,100%{left:130%}}
+</style>
 </head>
 <body>
   <div class="mobile-shell" id="teamFormationApp">
-    <div class="scouter-grid"></div>
+    <div id="homeBg"></div>
 
     <header class="relative z-20 px-3 pt-3 pb-2.5 bg-slate-950/90 border-b border-sky-500/30 backdrop-blur-md flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 min-w-0">
@@ -518,7 +532,7 @@
       <button
         id="goBattleBtn"
         onclick="saveAndGoBattle()"
-        class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 hover:brightness-110 border border-amber-200/70 text-white font-extrabold text-xs sm:text-sm shadow-[0_4px_18px_rgba(244,63,94,0.45)] transition flex items-center justify-center gap-1.5"
+        class="battle-btn-glow flex-1 py-3 rounded-2xl text-white font-extrabold text-sm flex items-center justify-center gap-1.5"
       >
         <span>บันทึก & ไปหน้าสู้</span>
         <span class="font-game text-[10px]">▶</span>
@@ -2828,5 +2842,64 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
+<style>
+/* ปุ่มเลือกโหมด: ใส เคลือบเงา แสงวูบวาบ */
+.mode-gloss{position:relative!important;overflow:hidden!important;backdrop-filter:blur(5px);animation:modePulse 1.4s ease-in-out infinite}
+.mode-mission{--glow:#3b82f6;background:linear-gradient(180deg,rgba(59,130,246,.65),rgba(37,99,235,.55) 55%,rgba(30,64,175,.7))!important;border:1.5px solid #bfdbfe!important}
+.mode-battle{--glow:#f97316;background:linear-gradient(180deg,rgba(249,115,22,.65),rgba(234,88,12,.55) 55%,rgba(154,52,18,.7))!important;border:1.5px solid #fed7aa!important}
+.mode-gloss::before{content:"";position:absolute;left:5px;right:5px;top:4px;height:42%;border-radius:14px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05));pointer-events:none}
+.mode-gloss::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:battleShine 2.6s ease-in-out infinite;pointer-events:none}
+.mode-gloss>*{position:relative;z-index:1}
+/* รูปเต็มกรอบ มีกระจกเคลือบทับ */
+.mode-gloss.has-img{height:150px!important;padding:0!important}
+.mode-gloss>.mode-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.mode-gloss>.mode-shade{position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75));box-shadow:inset 0 0 18px 4px var(--glow),inset 0 6px 10px rgba(0,0,0,.45)}
+.mode-gloss.has-img::before,.mode-gloss.has-img::after{z-index:2}
+.mode-gloss>.mode-label{position:absolute;left:0;right:0;bottom:8px;z-index:3;text-align:center;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #000;pointer-events:none}
+@keyframes modePulse{0%,100%{box-shadow:0 0 8px var(--glow),inset 0 0 8px rgba(255,255,255,.25)}50%{box-shadow:0 0 30px 7px var(--glow),inset 0 0 22px var(--glow)}}
+</style>
+<script>
+  (function () {
+    // รูปในปุ่ม ถ้าไม่มีไฟล์จะใช้ไอคอนเดิม
+    const BUTTONS = [
+      { text: 'ภารกิจ', cls: 'mode-mission', img: 'assets/ui/mode_mission.png' },
+      { text: 'Battle', cls: 'mode-battle', img: 'assets/ui/mode_battle.png' }
+    ];
+    const letters = (v) => String(v || '').replace(/[^\u0E00-\u0E7FA-Za-z]/g, '');
+
+    function decorate(el, cfg) {
+      el.classList.add('mode-gloss', cfg.cls);
+      const img = new Image();
+      img.alt = '';
+      img.className = 'mode-img';
+      img.onload = () => {
+        const label = document.createElement('span');
+        label.className = 'mode-label';
+        label.textContent = cfg.text;
+        const shade = document.createElement('span');
+        shade.className = 'mode-shade';
+        label.style.fontSize = '18px';
+        label.style.fontWeight = '800';
+        el.replaceChildren(img, shade, label);
+        el.classList.add('has-img');
+      };
+      img.src = cfg.img;
+    }
+
+    function scan() {
+      if (!document.body.textContent.includes('เลือกโหมด')) return;
+      document.querySelectorAll('body div, body button, body a, body span').forEach((node) => {
+        const cfg = BUTTONS.find((b) => letters(node.textContent) === b.text);
+        if (!cfg || node.closest('.mode-gloss, footer')) return;
+        let el = node;
+        while (el.parentElement && letters(el.parentElement.textContent) === cfg.text) el = el.parentElement;
+        if (!el.classList.contains('mode-gloss') && !el.querySelector('.mode-gloss')) decorate(el, cfg);
+      });
+    }
+
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+    scan();
+  })();
+</script>
 </body>
 </html>
