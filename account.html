@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>เข้าสู่ระบบ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#0b1430;color:#f8fafc;font-family:Kanit,system-ui,sans-serif}
+main{width:min(100%,720px);display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+@media(max-width:600px){main{grid-template-columns:1fr;max-width:360px}}
+form{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #334155;border-radius:16px;background:#0f1a3d}
+h1{margin:0;font-size:22px}
+input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #475569;background:#111c3d;color:inherit;min-width:0}
+button{cursor:pointer}
+.primary{background:#f59e0b;color:#111827;border:0;font-weight:700}
+.green{background:#22c55e;color:#052e16;border:0;font-weight:700}
+label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+label input{width:18px;height:18px}
+#msg{grid-column:1/-1;text-align:center;margin:0;min-height:1.5em}
+[hidden]{display:none!important}
+</style></head><body><main>
+<form id="loginForm">
+  <h1>เข้าสู่ระบบ</h1>
+  <button type="button" id="resume" class="green" hidden></button>
+  <input id="email" name="username" type="email" placeholder="อีเมล" autocomplete="username" required>
+  <input id="pass" name="password" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" required>
+  <label><input id="remember" type="checkbox" checked> จดจำการเข้าสู่ระบบ</label>
+  <button id="login" class="primary">เข้าเกม</button>
+  <button type="button" id="forgot">ลืมรหัสผ่าน</button>
+  <button type="button" id="out">ออกจากระบบ</button>
+</form>
+<form id="signupForm">
+  <h1>สมัครไอดีใหม่</h1>
+  <input id="name" placeholder="ชื่อผู้เล่น" maxlength="24" autocomplete="nickname">
+  <input id="newEmail" type="email" placeholder="อีเมล" autocomplete="email" required>
+  <input id="newPass" type="password" placeholder="รหัสผ่าน (อย่างน้อย 8 ตัว)" minlength="8" autocomplete="new-password" required>
+  <input id="newPass2" type="password" placeholder="ยืนยันรหัสผ่าน" minlength="8" autocomplete="new-password" required>
+  <button id="signup" class="primary">สมัครไอดีใหม่</button>
+</form>
+<p id="msg" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="cloud.js"></script>
+<script>
+const $ = id => document.getElementById(id), auth = cloud.sb.auth, say = t => $('msg').textContent = t;
+const creds = () => ({ email: $('email').value.trim(), password: $('pass').value });
+$('remember').checked = localStorage.getItem('rpg_remember') !== '0';
+$('email').value = localStorage.getItem('rpg_email') || '';
+function saveChoice(email) {
+  const on = $('remember').checked;
+  localStorage.setItem('rpg_remember', on ? '1' : '0');
+  on ? localStorage.setItem('rpg_email', email) : localStorage.removeItem('rpg_email');
+}
+// เคยเข้าสู่ระบบไว้แล้ว: กดปุ่มเดียวเข้าเกมได้เลย
+auth.getSession().then(({ data: { session } }) => {
+  if (!session) return;
+  $('resume').textContent = `▶ เข้าเกมต่อ (${session.user.email})`;
+  $('resume').hidden = false;
+});
+$('resume').onclick = () => play();
+const play = () => location.href = 'firstpage.html';
+auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') setTimeout(async () => {
+    const password = prompt('ตั้งรหัสผ่านใหม่');
+    if (password) say((await auth.updateUser({ password })).error?.message || 'เปลี่ยนรหัสผ่านแล้ว');
+  });
+});
+$('loginForm').onsubmit = async (e) => {
+  e.preventDefault();
+  saveChoice(creds().email);
+  const { error } = await auth.signInWithPassword(creds());
+  error ? say(error.message) : play();
+};
+$('signupForm').onsubmit = async (e) => {
+  e.preventDefault();
+  if ($('newPass').value !== $('newPass2').value) return say('รหัสผ่านทั้งสองช่องไม่ตรงกัน');
+  const email = $('newEmail').value.trim();
+  saveChoice(email);
+  const { data, error } = await auth.signUp({ email, password: $('newPass').value, options: { data: { name: $('name').value.trim() || 'ผู้เล่น' }, emailRedirectTo: location.href } });
+  if (error) return say(error.message);
+  if (data.session) return play();
+  $('email').value = email;
+  say('เปิดอีเมลเพื่อยืนยันก่อนเข้าเกม');
+};
+$('forgot').onclick = async () => say((await auth.resetPasswordForEmail($('email').value.trim(), { redirectTo: location.href })).error?.message || 'ส่งลิงก์ไปที่อีเมลแล้ว');
+$('out').onclick = async () => { await auth.signOut(); $('resume').hidden = true; say('ออกจากระบบแล้ว'); };
+</script></body></html>
