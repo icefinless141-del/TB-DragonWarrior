@@ -173,9 +173,7 @@
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1430">
 <style>
-#homeBg{position:absolute;inset:0;background:url("assets/ui/home_bg.webp") center/cover no-repeat;opacity:.45;pointer-events:none}
-#dragonLayer{position:absolute;top:12%;right:-4%;width:88%;aspect-ratio:1;opacity:.45;pointer-events:none;filter:drop-shadow(0 0 10px #f59e0b)}
-#dragonLayer svg,#dragonLayer img{width:100%;height:100%;object-fit:contain}
+#homeBg{position:absolute;inset:0;background:url("assets/ui/home_bg.png") center/cover no-repeat;opacity:1;pointer-events:none}
 .hero-aura{position:absolute;left:12%;right:12%;top:0;bottom:8%;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,rgba(254,240,138,.55),rgba(245,158,11,.25) 40%,transparent 70%);filter:blur(10px);animation:auraBeat 1.4s ease-in-out infinite;transform-origin:50% 100%;pointer-events:none}
 @keyframes auraBeat{50%{transform:scale(1.08,1.14);opacity:.7}}
 .hero-base{position:absolute;left:0;right:0;bottom:-6px;height:74px;pointer-events:none}
@@ -189,22 +187,20 @@
 .hero-card::after{bottom:-3px;right:-3px;border-left:0;border-top:0;border-radius:0 0 14px 0}
 .stat-bar{height:7px;background:#0f172a;border:1px solid #334155;border-radius:99px;overflow:hidden}
 .stat-bar>div{height:100%;width:0}
+/* โปร่งใส ให้เห็นพื้นหลัง */
+.energy-grid{display:none}
+#gameScreen>header,#gameScreen>footer{background:transparent!important}
+#gameScreen>header .bg-slate-900\/85,#gameScreen>header .bg-slate-900\/90,#gameScreen>header+div button{background:rgba(8,15,30,.4)!important;backdrop-filter:blur(4px)}
+#gameScreen>footer button:not(.battle-btn-glow){background:rgba(8,15,30,.4)!important;backdrop-filter:blur(4px)}
+.hero-card{background:rgba(8,20,40,.35);backdrop-filter:blur(4px)}
 </style>
 </head>
 <body>
 
   <div class="mobile-frame flex flex-col justify-between" id="gameScreen">
     <div class="energy-grid"></div>
-    <!-- เปลี่ยนรูปได้: วางไฟล์ assets/ui/home_bg.webp และ assets/ui/home_dragon.webp -->
+    <!-- เปลี่ยนรูปได้: วางไฟล์ assets/ui/home_bg.webp -->
     <div id="homeBg"></div>
-    <div id="dragonLayer">
-      <svg viewBox="0 0 300 300" fill="none" stroke="#fbbf24" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M95 75C160 20 275 45 255 115S120 135 105 190s85 90 150 45" stroke-width="22" opacity=".35"/>
-        <path d="M95 75C160 20 275 45 255 115S120 135 105 190s85 90 150 45" stroke-width="30" stroke-dasharray="2 9" opacity=".25"/>
-        <path d="M100 70L70 55 35 68 52 80 30 92 68 98 98 88M72 58L60 22M84 58L96 20M45 88Q15 105 20 140M62 96Q50 125 70 150M190 62l8-30 14 28M150 168l-35-18-8 18M175 265l-12 25-16-8" stroke-width="5" opacity=".6"/>
-        <circle cx="68" cy="72" r="4" fill="#fde68a"/>
-      </svg>
-    </div>
     <div class="aura-ring" id="auraRing"></div>
     <div class="magic-circle"></div>
     <div id="particlesContainer" class="absolute inset-0 pointer-events-none"></div>
@@ -999,14 +995,5 @@
 <script src="game_theme.js"></script>
 <script>cloud.start(syncFromAccount);</script>
 <script src="offline.js"></script>
-<script>
-  (function () {
-    // ถ้ามีรูปมังกรของตัวเอง จะใช้แทนลายเส้น
-    const img = new Image();
-    img.alt = '';
-    img.onload = () => document.getElementById('dragonLayer').replaceChildren(img);
-    img.src = 'assets/ui/home_dragon.webp';
-  })();
-</script>
 </body>
 </html>
