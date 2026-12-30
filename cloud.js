@@ -99,5 +99,11 @@ window.cloud = (() => {
     await first;
     try { await pull(); refresh(); } catch (e) { alert('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้: ' + e.message); }
   }
+  // ชนะด่านแล้วให้เซิร์ฟเวอร์บวกเพชร (ส่งแค่รหัสด่าน จำนวนอยู่บนเซิร์ฟเวอร์)
+  window.addEventListener('db_rpg_rewards_granted', ({ detail }) => {
+    if (!(detail?.gems > 0)) return;
+    call('claim_stage_gems', { p_stage: String(detail.stageId) })
+      .catch(e => alert('รับเพชรไม่สำเร็จ: ' + e.message));
+  });
   return { sb, call, start, sync };
 })();
