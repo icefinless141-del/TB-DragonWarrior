@@ -20,7 +20,8 @@
     const list = entries(data);
     if (!list) return console.warn('[sync] รูปแบบไม่ถูกต้อง', file);
     const has = localStorage.getItem(mainKey);
-    if (has && has !== '[]' && !confirm(`พบ${label}ใหม่ในโฟลเดอร์เกม (${file})\n\nกด "ตกลง" = ใช้ข้อมูลจากไฟล์ (แทนที่ของในเครื่องนี้)\nกด "ยกเลิก" = เก็บของในเครื่องนี้ไว้`)) {
+    const dev = ['localhost', '127.0.0.1'].includes(location.hostname); // ผู้เล่นจริงได้ข้อมูลใหม่เสมอ
+    if (dev && has && has !== '[]' && !confirm(`พบ${label}ใหม่ในโฟลเดอร์เกม (${file})\n\nกด "ตกลง" = ใช้ข้อมูลจากไฟล์ (แทนที่ของในเครื่องนี้)\nกด "ยกเลิก" = เก็บของในเครื่องนี้ไว้`)) {
       return localStorage.setItem(mark, now);
     }
     try {
