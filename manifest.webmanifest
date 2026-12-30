@@ -1,0 +1,18 @@
+{
+  "id": "/TB-DragonWarrior/",
+  "name": "TB Dragon Warrior",
+  "short_name": "TB Dragon",
+  "description": "เกมต่อสู้แบบผลัดเทิร์น สะสมนักรบและจัดทีม",
+  "lang": "th",
+  "start_url": "./account.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0b1430",
+  "theme_color": "#0b1430",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
