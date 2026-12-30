@@ -5,7 +5,8 @@
 <script src="folder_sync.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PVP Arena</title>
 <style>
-body{margin:0;min-height:100vh;background:#0b1020;color:#e2e8f0;font-family:Kanit,sans-serif;display:flex;justify-content:center;align-items:center}
+body{margin:0;min-height:100vh;background:#0b1020;color:#e2e8f0;font-family:Kanit,sans-serif;display:flex;justify-content:center;align-items:center;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:url("https://raw.githubusercontent.com/icefinless141-del/TB-DragonWarrior/main/assets/ui/pvp_bg.gif") center/cover no-repeat;opacity:.5;pointer-events:none;z-index:-1}
 main{width:min(94vw,440px);text-align:center}
 .row{display:flex;gap:8px;justify-content:center;margin:12px 0}
 .card{flex:1;background:#1e293b;border:2px solid #475569;border-radius:12px;padding:8px;font-size:12px}
