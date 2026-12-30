@@ -428,25 +428,11 @@
 
       <div class="flex items-center gap-1 flex-shrink-0">
         <button
-          onclick="loadExternalCharacterDb(true)"
-          class="px-2 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/70 text-cyan-200 text-[10px] font-bold transition"
-          title="ดึงข้อมูลล่าสุดจาก characters_db.json ทันที"
-        >
-          🔄 ซิงค์
-        </button>
-        <button
           onclick="navigateWithAccount('gacha.html')"
           class="px-2 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/70 text-amber-300 text-[10px] font-bold transition"
           title="ไปหน้าตู้กาชา"
         >
           ⚡ กาชา
-        </button>
-        <button
-          onclick="openAddCharModal()"
-          class="px-2 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/70 text-sky-200 text-[10px] font-bold transition"
-          title="สร้างตัวละครด่วน"
-        >
-          + สร้าง
         </button>
       </div>
     </header>
@@ -2665,7 +2651,6 @@
       }
 
       syncTeamNow(false);
-      // ทีมถูกบันทึกลง localStorage แล้ว ไม่ต้องส่งในลิงก์ (ลิงก์ยาวเกินเซิร์ฟเวอร์จะปฏิเสธ)
       const accParam = state.accountId ? `?accountId=${encodeURIComponent(state.accountId)}` : '';
       openModeSelect(`stage_select.html${accParam}`);
     }
