@@ -214,10 +214,27 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
   .mobile-frame>footer{flex-shrink:0;padding-bottom:calc(.875rem + env(safe-area-inset-bottom,0px))}
 }
 </style>
+<style>
+/* พื้นหลังเดียวกับหน้าแรก */
+.mobile-frame{background-color:#0a1022}
+#homeBg{position:absolute;inset:0;background:url("assets/ui/home_bg.gif") center/cover no-repeat,url("assets/ui/home_bg.png") center/cover no-repeat;opacity:.45;pointer-events:none}
+#stageSelectApp>header,#stageSelectApp>footer{background:rgba(5,10,20,.45)!important}
+#stageSelectApp>main{background:transparent!important}
+/* ปุ่มเคลือบเงา */
+#catFilterStory,#catFilterEvent{position:relative;overflow:hidden;height:68px}
+#catFilterStory::before,#catFilterEvent::before,.saga-banner::before{content:"";position:absolute;left:4px;right:4px;top:3px;height:40%;border-radius:9px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.05));pointer-events:none}
+#catFilterStory::after,#catFilterEvent::after,.saga-banner::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shine 3s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,40%{left:-60%}80%,100%{left:130%}}
+.saga-banner{position:relative;overflow:hidden;height:112px}
+.saga-banner>div{position:relative;z-index:1;text-shadow:0 2px 4px #000,0 0 6px #000}
+.saga-arrow{width:38px;flex-shrink:0;border-radius:12px;border:2px solid #7dd3fc;color:#fff;background:linear-gradient(180deg,rgba(125,211,252,.6),rgba(3,105,161,.6) 50%,rgba(12,74,110,.8));box-shadow:0 0 10px rgba(56,189,248,.6),inset 0 2px 3px rgba(255,255,255,.5)}
+.saga-arrow:active{transform:scale(.93)}
+.saga-arrow:disabled{opacity:.3}
+</style>
 </head>
 <body>
   <div class="mobile-frame flex flex-col justify-between" id="stageSelectApp">
-    <div class="energy-grid"></div>
+    <div id="homeBg"></div>
 
     <header class="relative z-20 pt-3 px-3 pb-2.5 bg-gradient-to-b from-slate-950/95 via-slate-950/75 to-transparent border-b border-slate-800/70">
       <div class="flex items-center justify-between gap-2">
@@ -279,7 +296,11 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
             <button type="button" id="catFilterEvent" onclick="window.setCategoryFilter('event')" class="w-full py-3 rounded-xl text-base font-extrabold bg-slate-800 text-slate-300 border border-slate-700">Event</button>
           </div>
         </div>
-        <div id="actButtonsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div class="flex items-stretch gap-2">
+          <button type="button" class="saga-arrow" onclick="window.stepAct(-1)" aria-label="saga ก่อนหน้า">◀</button>
+          <div id="actButtonsContainer" class="flex-1 min-w-0 flex"></div>
+          <button type="button" class="saga-arrow" onclick="window.stepAct(1)" aria-label="saga ถัดไป">▶</button>
+        </div>
       </section>
 
       <section id="stageListContainer" class="space-y-2.5" aria-label="รายการด่านภายใน Act"></section>
@@ -1349,14 +1370,22 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
             return;
           }
 
+          // ด่านใหม่ใน stages_db.json ให้เพิ่มเข้าเครื่องผู้เล่นที่มีข้อมูลเก่าอยู่แล้ว
           const existingRaw = extractStagesArray(parseJsonSafe(localStorage.getItem(RAW_STAGES_KEY)));
+          let sourceList = list;
           if (Array.isArray(existingRaw) && existingRaw.length > 0) {
-            rebuildActsCatalog();
-            renderAll();
-            return;
+            const idOf = (d) => String(d?.id || d?.stageId || '');
+            const known = new Set(existingRaw.map(idOf));
+            const added = list.filter((d) => idOf(d) && !known.has(idOf(d)));
+            if (!added.length) {
+              rebuildActsCatalog();
+              renderAll();
+              return;
+            }
+            sourceList = existingRaw.concat(added);
           }
 
-          const normalizedDocs = list.map((doc, idx) => {
+          const normalizedDocs = sourceList.map((doc, idx) => {
             if (doc?.rawConfig && doc?.compiledWaves) return doc;
             const cfg = normalizeStageDocToStageCfg(doc, idx);
             return {
@@ -2183,6 +2212,13 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
         });
       }
 
+      window.stepAct = function stepAct(dir) {
+        const acts = getFilteredActs();
+        if (acts.length < 2) return;
+        const i = Math.max(0, acts.findIndex((a) => a.actNumber === Number(appState.selectedActNumber)));
+        window.selectAct(acts[(i + dir + acts.length) % acts.length].actNumber);
+      };
+
       function renderActTabsAndHeader() {
         renderCategoryFilterButtons();
         const countEl = document.getElementById('actCountSummary');
@@ -2218,7 +2254,8 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
         }
 
         if (btnContainer) {
-          btnContainer.innerHTML = visibleActs.map((act) => {
+          document.querySelectorAll('.saga-arrow').forEach((b) => { b.disabled = visibleActs.length < 2; });
+          btnContainer.innerHTML = [activeActObj].map((act) => {
             const isSelectedAct = act.actNumber === activeActObj.actNumber;
             const stagesInside = getStagesInAct(act.actNumber);
             const clearedInside = stagesInside.filter(({ cfg }) => isStageClearedForAccount(cfg)).length;
@@ -2226,17 +2263,18 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
               ? `✓ ${stagesInside.length}/${stagesInside.length}`
               : `${stagesInside.length} ด่าน`;
             const isEvent = normalizeCategoryValue(act.category, act.isEvent) === 'event';
-            const sagaImg = act.bgImage || window.UI_IMAGES?.saga?.[act.actNumber];
-            const bgStyle = sagaImg
-              ? `style="background-image: linear-gradient(135deg, ${isEvent ? 'rgba(88,28,135,0.92) 25%, rgba(126,34,206,0.6)' : 'rgba(154,52,18,0.92) 25%, rgba(234,88,12,0.6)'} 100%), url('${sagaImg.replace(/'/g, '%27')}'); background-size: cover; background-position: center;"`
-              : '';
+            const name = `assets/stagebanner/${isEvent ? 'event' : 'saga'}_${act.actNumber}`;
+            const layers = [`${name}.png`, `${name}.jpg`, `${name}.webp`, window.UI_IMAGES?.saga?.[act.actNumber], act.bgImage, window.UI_IMAGES?.arena?.[stagesInside[0]?.cfg.stageIndex]]
+              .filter(Boolean)
+              .map((u) => `url('${u.replace(/'/g, '%27')}')`);
+            const bgStyle = `style="background-image: linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.75)), ${layers.join(', ')}; background-size: cover; background-position: center;"`;
 
             return `
               <button
                 type="button"
                 ${bgStyle}
                 onclick="window.selectAct(${act.actNumber})"
-                class="game-btn flex-shrink-0 rounded-xl border-2 px-3 py-2 text-left transition min-w-[132px] ${
+                class="saga-banner game-btn w-full rounded-xl border-2 px-3 py-2 flex flex-col justify-end items-center text-center ${
                   isEvent ? 'act-event' : 'act-story'} ${isSelectedAct ? 'act-pill-active' : 'act-pill-idle'
                 }"
               >
@@ -2618,8 +2656,14 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
     };
     put(document.body, ui.pageBg, 'rgba(5,7,14,.25)');
     put(document.getElementById('stageSelectApp'), ui.frameBg, 'rgba(5,7,14,.55)');
-    put(document.getElementById('catFilterStory'), ui.tabStory, 'rgba(0,0,0,.2)');
-    put(document.getElementById('catFilterEvent'), ui.tabEvent, 'rgba(0,0,0,.2)');
+    [['catFilterStory', 'story', ui.tabStory], ['catFilterEvent', 'event', ui.tabEvent]].forEach(([id, key, extra]) => {
+      const layers = ['png', 'jpg', 'webp'].map((x) => `assets/stagebanner/tab_${key}.${x}`).concat(extra || [])
+        .map((u) => `url("${encodeURI(u)}")`);
+      const el = document.getElementById(id);
+      el.style.setProperty('background-image', layers.join(', '), 'important');
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundPosition = 'center';
+    });
   })();
 </script>
 <script src="game_theme.js"></script>
