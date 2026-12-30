@@ -193,6 +193,9 @@
 #gameScreen>header .bg-slate-900\/85,#gameScreen>header .bg-slate-900\/90,#gameScreen>header+div button{background:rgba(8,15,30,.4)!important;backdrop-filter:blur(4px)}
 #gameScreen>footer button:not(.battle-btn-glow){background:rgba(8,15,30,.4)!important;backdrop-filter:blur(4px)}
 .hero-card{background:rgba(8,20,40,.35);backdrop-filter:blur(4px)}
+#boltAura{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);z-index:15;pointer-events:none;mix-blend-mode:screen;opacity:.85}
+#customHeroImg{z-index:12!important}
+.hero-base{z-index:0}
 </style>
 </head>
 <body>
@@ -319,6 +322,7 @@
     <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 -mt-4">
       <div class="relative w-full max-w-[300px] h-[300px] flex items-center justify-center">
         <div class="hero-aura"></div>
+        <canvas id="boltAura"></canvas>
         <div class="hero-base"><i></i><i></i><i></i></div>
         <div id="builtInHeroContainer" class="hero-float relative flex flex-col items-center justify-center w-full h-full">
           <div class="w-40 h-40 rounded-full border-2 border-dashed border-slate-600/80 bg-slate-900/50 flex flex-col items-center justify-center text-center px-3">
@@ -995,5 +999,56 @@
 <script src="game_theme.js"></script>
 <script>cloud.start(syncFromAccount);</script>
 <script src="offline.js"></script>
+<script>
+  (function () {
+    const COLOR = '#38bdf8'; // สีสายฟ้า เช่น #fde047 = เหลือง, #c084fc = ม่วง
+    const cv = document.getElementById('boltAura');
+    const g = cv.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let bolts = [], last = 0;
+
+    // เส้นสายฟ้าหยัก โค้งตามวงรีรอบตัว
+    function makeBolt(w, h) {
+      const from = Math.random() * Math.PI * 2;
+      const span = .35 + Math.random() * .6;
+      const pts = [];
+      for (let i = 0; i <= 10; i++) {
+        const a = from + span * i / 10;
+        const j = 1 + (Math.random() - .5) * .22;
+        pts.push([w / 2 + Math.cos(a) * w * .37 * j, h / 2 + Math.sin(a) * h * .43 * j]);
+      }
+      return { pts, life: 2 + Math.random() * 3 };
+    }
+
+    function stroke(pts, width, color, alpha) {
+      g.beginPath();
+      pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+      g.lineWidth = width; g.strokeStyle = color; g.globalAlpha = alpha; g.stroke();
+    }
+
+    function frame(t) {
+      if (!still) requestAnimationFrame(frame);
+      if (t - last < 80 && !still) return;
+      last = t;
+      const w = cv.clientWidth, h = cv.clientHeight;
+      if (!w) return;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      g.clearRect(0, 0, w, h);
+      g.lineJoin = g.lineCap = 'round';
+      bolts = bolts.filter((b) => --b.life > 0);
+      while (bolts.length < 7) bolts.push(makeBolt(w, h));
+      bolts.forEach(({ pts }) => {
+        const shake = pts.map(([x, y]) => [x + (Math.random() - .5) * 5, y + (Math.random() - .5) * 5]);
+        g.shadowColor = COLOR; g.shadowBlur = 16;
+        stroke(shake, 5, COLOR, .3);
+        stroke(shake, 2, COLOR, .85);
+        stroke(shake, .8, '#fff', 1);
+        const [x, y] = shake[5];
+        stroke([[x, y], [x + (Math.random() - .5) * 36, y + (Math.random() - .5) * 36]], 1, '#e0f2fe', .8);
+      });
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
 </body>
 </html>
