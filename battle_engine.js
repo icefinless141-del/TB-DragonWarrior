@@ -3308,9 +3308,11 @@ window.SkillFx = SkillFx;
     });
     return best?.p;
   };
-  if (window.PvpLive?.host) {
-    const emit = window.PvpLive.fx;
-    const relay = (fn, pack) => (...args) => { try { emit(pack(...args)); } catch {} return fn(...args); };
+  { // pvp_live.js โหลดทีหลังไฟล์นี้ จึงต้องเช็กว่าเป็น host ตอนเรียกใช้
+    const relay = (fn, pack) => (...args) => {
+      if (window.PvpLive?.host) { try { window.PvpLive.fx(pack(...args)); } catch {} }
+      return fn(...args);
+    };
     safeSetAnim = relay(safeSetAnim, (u, key, ms) => ['anim', fxRef(u), key, ms]);
     animateMove = relay(animateMove, (u, fx, fy, tx, ty, ms) => ['move', fxRef(u), fxPoint(fx, fy), fxPoint(tx, ty), ms]);
     launchProjectileEffect = relay(launchProjectileEffect, (a, t, type, scale) => ['shot', fxRef(a), fxRef(t), type, scale]);
