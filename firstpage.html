@@ -1121,7 +1121,12 @@
 .mode-gloss::before{content:"";position:absolute;left:5px;right:5px;top:4px;height:42%;border-radius:14px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05));pointer-events:none}
 .mode-gloss::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:battleShine 2.6s ease-in-out infinite;pointer-events:none}
 .mode-gloss>*{position:relative;z-index:1}
-.mode-img{width:78px;height:78px;object-fit:contain;display:block;margin:0 auto 6px;pointer-events:none}
+/* รูปเต็มกรอบ มีกระจกเคลือบทับ */
+.mode-gloss.has-img{height:150px!important;padding:0!important}
+.mode-gloss>.mode-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.mode-gloss>.mode-shade{position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75));box-shadow:inset 0 0 18px 4px var(--glow),inset 0 6px 10px rgba(0,0,0,.45)}
+.mode-gloss.has-img::before,.mode-gloss.has-img::after{z-index:2}
+.mode-gloss>.mode-label{position:absolute;left:0;right:0;bottom:8px;z-index:3;text-align:center;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #000;pointer-events:none}
 @keyframes modePulse{0%,100%{box-shadow:0 0 8px var(--glow),inset 0 0 8px rgba(255,255,255,.25)}50%{box-shadow:0 0 30px 7px var(--glow),inset 0 0 22px var(--glow)}}
 </style>
 <script>
@@ -1139,12 +1144,15 @@
       img.alt = '';
       img.className = 'mode-img';
       img.onload = () => {
-        [...el.childNodes].forEach((n) => {
-          if (letters(n.textContent)) return;
-          if (n.nodeType === 1) n.style.display = 'none';
-          else n.textContent = '';
-        });
-        el.prepend(img);
+        const label = document.createElement('span');
+        label.className = 'mode-label';
+        label.textContent = cfg.text;
+        const shade = document.createElement('span');
+        shade.className = 'mode-shade';
+        label.style.fontSize = '18px';
+        label.style.fontWeight = '800';
+        el.replaceChildren(img, shade, label);
+        el.classList.add('has-img');
       };
       img.src = cfg.img;
     }
