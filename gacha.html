@@ -600,6 +600,7 @@ button.featured-tag{border:0;cursor:pointer;font-family:inherit;font-size:12px;p
     <button class="btn-skip-cutscene-top-right" id="btnSkipCutscene" type="button">ข้ามคัตซีน ⏭</button>
     <div class="cutscene-center-stage" id="cutsceneCenterStage">
       <div class="cutscene-fallback-aura" id="cutsceneFallbackAura"></div>
+      <div id="cutsceneErrorNote" style="position:absolute;bottom:24px;left:12px;right:12px;text-align:center;color:#fde047;font-size:12px;"></div>
       <img class="cutscene-gif" id="cutsceneGifImg" alt="Summon Cutscene" style="display:none;" />
     </div>
     <div class="gold-db-zoom-stage" id="goldDbZoomStage" aria-hidden="true">
@@ -1138,17 +1139,32 @@ button.featured-tag{border:0;cursor:pointer;font-family:inherit;font-size:12px;p
       const zoomBall = document.getElementById("goldDbZoomBall");
       zoomStage.classList.remove("active"); overlay.classList.add("open");
       const gifSrc = banner.cutsceneGif || DEFAULT_CUTSCENE_GIF;
-      gifImg.style.display = "none"; aura.style.display = "block";
-      gifImg.onload = () => { gifImg.style.display = "block"; aura.style.display = "none"; };
-      gifImg.onerror = () => { gifImg.style.display = "none"; aura.style.display = "block"; };
-      gifImg.src = gifSrc;
       const hasGold = activePullSession.entries.some((e) => getRarityRankAndStyle(e.pulled.rarity).isLegendary);
       const ms = Math.max(1000, Number(banner.cutsceneDurationMs || DEFAULT_CUTSCENE_MS));
+      const session = activePullSession;
+      const errorNote = document.getElementById("cutsceneErrorNote");
+      let started = false;
+      // เริ่มจับเวลาหลัง GIF โหลดเสร็จ ไม่ใช่ตอนเริ่มโหลด
+      const startTimer = () => {
+        if (started || activePullSession !== session || !overlay.classList.contains("open")) return;
+        started = true;
+        clearTimeout(cutsceneTimerId);
+        cutsceneTimerId = setTimeout(() => {
+          if (hasGold) { gifImg.style.display = "none"; aura.style.display = "none"; zoomBall.innerHTML = createSevenStarMarkup(true); zoomStage.classList.add("active"); cutsceneTimerId = setTimeout(finishCutsceneToOrbs, 950); }
+          else { finishCutsceneToOrbs(); }
+        }, ms);
+      };
+      gifImg.style.display = "none"; aura.style.display = "block"; errorNote.textContent = "";
+      gifImg.removeAttribute("src"); // ให้ GIF เล่นใหม่ตั้งแต่เฟรมแรก
+      gifImg.onload = () => { if (started) return; gifImg.style.display = "block"; aura.style.display = "none"; startTimer(); };
+      gifImg.onerror = () => {
+        if (gifImg.getAttribute("src") !== DEFAULT_CUTSCENE_GIF) { gifImg.src = DEFAULT_CUTSCENE_GIF; return; }
+        errorNote.textContent = `โหลดคัตซีนไม่ได้: ${DEFAULT_CUTSCENE_GIF}`;
+        startTimer();
+      };
       clearTimeout(cutsceneTimerId);
-      cutsceneTimerId = setTimeout(() => {
-        if (hasGold) { gifImg.style.display = "none"; aura.style.display = "none"; zoomBall.innerHTML = createSevenStarMarkup(true); zoomStage.classList.add("active"); cutsceneTimerId = setTimeout(finishCutsceneToOrbs, 950); }
-        else { finishCutsceneToOrbs(); }
-      }, ms);
+      cutsceneTimerId = setTimeout(startTimer, 15000); // กันค้างถ้าเน็ตช้ามาก
+      gifImg.src = gifSrc;
     }
 
     function finishCutsceneToOrbs() {
@@ -1279,7 +1295,7 @@ button.featured-tag{border:0;cursor:pointer;font-family:inherit;font-size:12px;p
     window.addEventListener("storage", (e) => { if (!e.key || [STORAGE_KEYS.BANNERS, STORAGE_KEYS.BANNER_IMAGES, STORAGE_KEYS.SHARED_CUTSCENE, STORAGE_KEYS.GEMS, STORAGE_KEYS.OWNED, ROSTER_KEY].includes(e.key)) { if (machinePhase === "idle") { loadBanners(); renderUI(); } } });
     window.addEventListener("focus", () => { if (machinePhase === "idle") { loadBanners(); renderUI(); } });
 
-    (async function init() { syncAccountGemsAndRoster(); await loadGameCharacters(); loadBanners(); renderUI(); cloud.start(() => { syncAccountGemsAndRoster(); renderUI(); }); })();
+    (async function init() { syncAccountGemsAndRoster(); await loadGameCharacters(); loadBanners(); renderUI(); new Set(banners.map((b) => b.cutsceneGif || DEFAULT_CUTSCENE_GIF)).forEach((src) => { new Image().src = src; }); cloud.start(() => { syncAccountGemsAndRoster(); renderUI(); }); })();
   </script>
 <script src="game_theme.js"></script>
 <script src="tags_view.js"></script>
