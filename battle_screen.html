@@ -151,5 +151,21 @@
   <script src="./battle_engine.js"></script>
 <script src="game_theme.js"></script>
 <script src="tags_view.js"></script>
+<style>/* มือถือ: ย่อการ์ดให้ปุ่มตีไม่ตกขอบ */
+@media(max-width:480px){
+#battleDevice #partySlotsContainer{gap:4px!important}
+#battleDevice .party-slot-card{flex:0 0 auto!important;min-height:0!important}
+#battleDevice .slot-portrait-box{width:64px!important;min-width:64px!important;min-height:0!important;position:relative;overflow:hidden}
+#battleDevice .slot-portrait-box img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:top}
+#battleDevice .party-slot-card>div:last-child{padding:4px 6px!important;gap:2px!important}
+#battleDevice .buff-badges-row{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-top:0!important}
+#battleDevice .buff-badges-row>*{flex:0 0 auto;min-height:0!important;padding:1px 4px!important;white-space:nowrap}
+#battleDevice .party-slot-card .mt-auto{gap:3px!important;padding-top:2px!important}
+#battleDevice .party-slot-card .space-y-1>*+*{margin-top:2px!important}
+#battleDevice .stat-track{height:7px!important}
+#battleDevice .stat-view-btn{min-height:0!important;padding:1px 5px!important}
+#battleDevice .atk-btn{min-height:28px!important;height:28px!important;padding:0 10px!important;font-size:11px!important;line-height:1!important}
+}
+</style>
 </body>
 </html>
