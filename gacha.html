@@ -538,6 +538,17 @@ body{overflow-x:hidden}
 .knob-bar{width:42px;height:12px}
 .deck-side-hint{font-size:10px}
 }
+.banner-nav-bar{display:none}
+.stage-layout{grid-template-columns:minmax(0,1fr) 66px!important}
+button.featured-tag{border:0;cursor:pointer;font-family:inherit;font-size:12px;padding:7px 14px}
+.control-deck{display:flex!important;flex-direction:column;align-items:center;gap:0}
+.btn-proceed-cutscene{margin-top:30px}
+#rateModal .side-rate-list{display:flex;flex-direction:column;max-height:none}
+@media(max-width:640px){
+.stage-layout{display:flex!important}
+.banner-arrow-rail{display:none!important}
+.container{padding-top:4px!important}
+}
 </style>
 </head>
 <body>
@@ -558,13 +569,6 @@ body{overflow-x:hidden}
     </div>
 
     <div class="stage-layout">
-      <aside class="side-rates-panel" aria-label="เรทตัวละครในตู้">
-        <div class="side-rates-title">
-          <span>📊 เรทในตู้</span>
-          <span id="sideRateCount" class="muted">0</span>
-        </div>
-        <div class="side-rate-list" id="sideRateList"></div>
-      </aside>
 
       <div class="machine-viewport" id="machineViewport">
         <div class="machine-track" id="machineTrack"></div>
@@ -603,6 +607,16 @@ body{overflow-x:hidden}
     </div>
   </div>
   <div class="rarity-flash-layer" id="rarityFlashLayer" aria-hidden="true"></div>
+
+  <div class="modal-backdrop" id="rateModal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>📊 เรทในตู้ (<span id="sideRateCount">0</span>)</h3>
+        <button class="modal-close" id="btnCloseRate" type="button">✕ ปิด</button>
+      </div>
+      <div class="side-rate-list" id="sideRateList"></div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true">
     <div class="modal-panel">
@@ -906,7 +920,7 @@ body{overflow-x:hidden}
           <div class="machine-body">
             <div class="machine-top-cap">
               <div class="timer-pill">🔥 ${banner.badgeText || "FESTIVAL BANNER"}</div>
-              <div class="featured-tag">★ 7-STAR READY</div>
+              <button class="featured-tag btn-rate-view" type="button">📊 ดูเรท</button>
             </div>
             <div class="dome-window ${bannerImgSrc ? "has-banner-image" : ""}" id="domeWindow_${curIdx}">
               ${bannerImgSrc ? `<img class="dome-banner-img" src="${bannerImgSrc}" alt="Banner Art" onerror="this.parentElement.classList.remove('has-banner-image');this.remove();" />` : ""}
@@ -920,16 +934,11 @@ body{overflow-x:hidden}
             </div>
             <div class="showcase-strip-wrap"><div class="featured-strip"></div></div>
             <div class="control-deck">
-              <div class="deck-side-hint"><strong>ขั้นตอนการเปิด</strong>1. เลือกเปิด 1 หรือ 10 ครั้ง<br>2. กดหมุนปุ่มกลางเพื่อเข้าคัตซีน</div>
               <button class="spin-knob-btn ${isActive && machinePhase === "armed" ? "armed" : ""}" type="button" title="กดหมุนเพื่อเข้าคัตซีน" ${!(isActive && machinePhase === "armed") ? "disabled" : ""}>
                 <div class="knob-bar"></div>
                 <span class="knob-label">${!isActive ? "ตู้ถัดไป" : machinePhase === "armed" ? "กดหมุนเลย!" : machinePhase === "spinning" ? "กำลังหมุน..." : "รอเลือกเปิด"}</span>
               </button>
-              <div class="deck-side-hint" style="text-align:right;">
-                <strong>สถานะตู้</strong>
-                <span>${!isActive ? "ปัดขึ้นเพื่อดู" : machinePhase === "armed" ? "รอหมุนปุ่มกลาง" : "พร้อมใช้งาน"}</span>
-                <div><button class="btn-proceed-cutscene" type="button" style="display:${isActive && machinePhase === "armed" ? "inline-block" : "none"};">▶ เข้าคัตซีนเลย</button></div>
-              </div>
+              <button class="btn-proceed-cutscene" type="button" style="display:${isActive && machinePhase === "armed" ? "inline-block" : "none"};">▶ เข้าคัตซีนเลย</button>
             </div>
             <div class="summon-area">
               <div class="summon-btn-row">
@@ -956,6 +965,7 @@ body{overflow-x:hidden}
       });
 
       if (isActive) {
+        slide.querySelector(".btn-rate-view").onclick = () => document.getElementById("rateModal").classList.add("open");
         slide.querySelector(".btn-single-summon").onclick = () => prepareSummon(1, singleCost);
         slide.querySelector(".btn-multi-summon").onclick = () => prepareSummon(10, multiCost);
         slide.querySelector(".spin-knob-btn").onclick = spinMachineAndStartCutscene;
@@ -964,7 +974,23 @@ body{overflow-x:hidden}
       return slide;
     }
 
+    // มือถือ: ลดความสูงรูปตู้ (และย่อทั้งตู้ถ้ายังไม่พอ) ให้เห็นครบในจอเดียว
+    function fitMachinesToScreen() {
+      const viewport = document.getElementById("machineViewport");
+      const shells = Array.from(document.querySelectorAll(".machine-shell"));
+      shells.forEach((el) => { el.style.zoom = ""; el.querySelector(".dome-window").style.removeProperty("height"); });
+      if (!shells.length || !window.matchMedia("(max-width:640px)").matches) return;
+      const avail = window.innerHeight - (viewport.getBoundingClientRect().top + window.scrollY) - 8;
+      shells.forEach((el) => {
+        const dome = el.querySelector(".dome-window");
+        const over = el.offsetHeight - avail;
+        if (over > 0) dome.style.setProperty("height", `${Math.max(120, dome.offsetHeight - over)}px`, "important");
+        if (el.offsetHeight > avail) el.style.zoom = Math.max(0.65, avail / el.offsetHeight);
+      });
+    }
+
     function applyVerticalSlideTransform(curIdx) {
+      fitMachinesToScreen();
       const track = document.getElementById("machineTrack");
       const viewport = document.getElementById("machineViewport");
       const slides = Array.from(track.children);
@@ -1212,7 +1238,7 @@ body{overflow-x:hidden}
         const root = document.scrollingElement;
         // ปัดขึ้น: เลื่อนหน้าเฉพาะตอนตู้ยังล้นจอ, ปัดลง: เลื่อนหน้ากลับขึ้นบนก่อน
         const slide = document.querySelector(".machine-slide:not(.is-queued)");
-        const canScroll = dy < 0 ? Boolean(slide) && slide.getBoundingClientRect().bottom > window.innerHeight + 40 : root.scrollTop > 8;
+        const canScroll = dy < 0 ? Boolean(slide) && slide.getBoundingClientRect().bottom > window.innerHeight + 4 : root.scrollTop > 8;
         swipe.mode = Math.abs(dx) > Math.abs(dy) || canScroll ? "scroll" : "banner";
       }
       if (swipe.mode === "banner" && e.cancelable) e.preventDefault();
@@ -1237,6 +1263,8 @@ body{overflow-x:hidden}
     document.getElementById("btnCloseSummonStage").onclick = () => { document.getElementById("summonStageBox").classList.remove("active"); activePullSession = null; machinePhase = "idle"; renderUI(); };
     document.getElementById("btnPrevBanner").onclick = () => { const i = banners.findIndex((b) => b.id === activeBannerId); if (i > 0) { activeBannerId = banners[i - 1].id; renderUI(); } };
     document.getElementById("btnNextBanner").onclick = () => { const i = banners.findIndex((b) => b.id === activeBannerId); if (i < banners.length - 1) { activeBannerId = banners[i + 1].id; renderUI(); } };
+    document.getElementById("btnCloseRate").onclick = () => document.getElementById("rateModal").classList.remove("open");
+    document.getElementById("rateModal").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove("open"); });
     document.getElementById("btnOpenHistory").onclick = () => {
       const list = document.getElementById("historyList");
       list.innerHTML = history.length ? history.slice(0, 30).map((h) => `<li><span style="color:${h.rarityColor || "#fff"};">${h.name} (${h.rarity})${h.isNewFighter ? ' <span class="new-fighter-badge">New Fighter</span>' : ""}</span><span class="muted">${h.time}</span></li>`).join("") : `<li class="muted">ยังไม่มีประวัติ</li>`;
