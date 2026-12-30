@@ -486,6 +486,7 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
 
       let STAGES = [];
       let ACTS = [];
+      const SERVER_ART = {};
       let CHARACTERS_LOOKUP = {};
 
       const appState = {
@@ -1339,6 +1340,9 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
             mergeActsIntoStorage(json.acts);
           }
           const list = extractStagesArray(json);
+          // รูปจากไฟล์บนเซิร์ฟเวอร์ ใช้ได้แม้เครื่องนี้มีข้อมูลด่านเก่าค้างอยู่
+          (list || []).forEach((d) => { if (d?.id && d.cardImage) SERVER_ART[d.id] = d.cardImage; });
+          renderAll();
           if (!Array.isArray(list) || !list.length) {
             rebuildActsCatalog();
             renderAll();
@@ -2305,7 +2309,7 @@ h1>span{color:#fdba74;text-shadow:0 0 10px rgba(249,115,22,.8)}
           }`;
           card.onclick = () => window.selectStage(idx);
           const ui = window.UI_IMAGES || {};
-          const art = cfg.cardImage || cfg.actBgImage || ui.stage?.[cfg.stageNumber] || (cfg.isEvent ? ui.stageEvent : ui.stageStory);
+          const art = SERVER_ART[cfg.id] || cfg.cardImage || cfg.actBgImage || ui.stage?.[cfg.stageNumber] || (cfg.isEvent ? ui.stageEvent : ui.stageStory);
           if (art) card.style.setProperty('--art', `url("${art.replace(/"/g, '%22')}")`);
 
           const clearOverlayHtml = isCleared
