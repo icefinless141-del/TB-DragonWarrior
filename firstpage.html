@@ -172,11 +172,39 @@
 @media(max-width:479px) and (max-height:760px){.mobile-frame{zoom:.86;width:calc(100vw / .86);height:calc(100vh / .86);height:calc(100dvh / .86);max-width:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1430">
+<style>
+#homeBg{position:absolute;inset:0;background:url("assets/ui/home_bg.webp") center/cover no-repeat;opacity:.45;pointer-events:none}
+#dragonLayer{position:absolute;top:12%;right:-4%;width:88%;aspect-ratio:1;opacity:.45;pointer-events:none;filter:drop-shadow(0 0 10px #f59e0b)}
+#dragonLayer svg,#dragonLayer img{width:100%;height:100%;object-fit:contain}
+.hero-aura{position:absolute;left:12%;right:12%;top:0;bottom:8%;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,rgba(254,240,138,.55),rgba(245,158,11,.25) 40%,transparent 70%);filter:blur(10px);animation:auraBeat 1.4s ease-in-out infinite;transform-origin:50% 100%;pointer-events:none}
+@keyframes auraBeat{50%{transform:scale(1.08,1.14);opacity:.7}}
+.hero-base{position:absolute;left:0;right:0;bottom:-6px;height:74px;pointer-events:none}
+.hero-base i{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%}
+.hero-base i:nth-child(1){bottom:0;width:100%;height:70px;background:linear-gradient(#1e293b,#020617);border:2px solid #475569;box-shadow:0 8px 18px #000}
+.hero-base i:nth-child(2){bottom:14px;width:82%;height:52px;border:2px solid #fbbf24;background:radial-gradient(ellipse,rgba(254,243,199,.9),rgba(245,158,11,.4) 45%,transparent 70%);box-shadow:0 0 22px #f59e0b,inset 0 0 14px #fbbf24}
+.hero-base i:nth-child(3){bottom:24px;width:54%;height:32px;border:1px dashed #fde68a}
+.hero-card{position:relative;background:rgba(8,20,40,.62);border:1.5px solid rgba(56,189,248,.55);border-radius:14px;backdrop-filter:blur(8px);box-shadow:0 0 18px rgba(14,165,233,.35),inset 0 0 20px rgba(56,189,248,.12)}
+.hero-card::before,.hero-card::after{content:"";position:absolute;width:16px;height:16px;border:3px solid #7dd3fc;pointer-events:none}
+.hero-card::before{top:-3px;left:-3px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.hero-card::after{bottom:-3px;right:-3px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.stat-bar{height:7px;background:#0f172a;border:1px solid #334155;border-radius:99px;overflow:hidden}
+.stat-bar>div{height:100%;width:0}
+</style>
 </head>
 <body>
 
   <div class="mobile-frame flex flex-col justify-between" id="gameScreen">
     <div class="energy-grid"></div>
+    <!-- เปลี่ยนรูปได้: วางไฟล์ assets/ui/home_bg.webp และ assets/ui/home_dragon.webp -->
+    <div id="homeBg"></div>
+    <div id="dragonLayer">
+      <svg viewBox="0 0 300 300" fill="none" stroke="#fbbf24" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M95 75C160 20 275 45 255 115S120 135 105 190s85 90 150 45" stroke-width="22" opacity=".35"/>
+        <path d="M95 75C160 20 275 45 255 115S120 135 105 190s85 90 150 45" stroke-width="30" stroke-dasharray="2 9" opacity=".25"/>
+        <path d="M100 70L70 55 35 68 52 80 30 92 68 98 98 88M72 58L60 22M84 58L96 20M45 88Q15 105 20 140M62 96Q50 125 70 150M190 62l8-30 14 28M150 168l-35-18-8 18M175 265l-12 25-16-8" stroke-width="5" opacity=".6"/>
+        <circle cx="68" cy="72" r="4" fill="#fde68a"/>
+      </svg>
+    </div>
     <div class="aura-ring" id="auraRing"></div>
     <div class="magic-circle"></div>
     <div id="particlesContainer" class="absolute inset-0 pointer-events-none"></div>
@@ -294,6 +322,8 @@
 
     <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 -mt-4">
       <div class="relative w-full max-w-[300px] h-[300px] flex items-center justify-center">
+        <div class="hero-aura"></div>
+        <div class="hero-base"><i></i><i></i><i></i></div>
         <div id="builtInHeroContainer" class="hero-float relative flex flex-col items-center justify-center w-full h-full">
           <div class="w-40 h-40 rounded-full border-2 border-dashed border-slate-600/80 bg-slate-900/50 flex flex-col items-center justify-center text-center px-3">
             <span id="emptyCharIcon" class="text-2xl font-game font-black text-slate-500">0</span>
@@ -301,10 +331,10 @@
           </div>
         </div>
 
-        <img id="customHeroImg" src="" alt="Account Character" class="hidden hero-float max-h-[290px] max-w-[280px] object-contain select-none rounded-2xl" />
+        <img id="customHeroImg" src="" alt="Account Character" class="hidden hero-float relative z-10 max-h-[290px] max-w-[280px] object-contain select-none rounded-2xl" />
       </div>
 
-      <div class="w-full max-w-[360px] mt-1 bg-slate-950/80 border border-slate-700/80 rounded-2xl p-3 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.75)]">
+      <div class="hero-card w-full max-w-[360px] mt-1 p-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span id="heroRarityBadge" class="rarity-ssr skew-badge px-2.5 py-0.5 rounded text-white font-game font-black text-xs tracking-wider">
@@ -328,6 +358,11 @@
             <span class="text-[10px] font-game text-slate-400 block">POWER</span>
             <span id="heroPower" class="font-game font-extrabold text-sm text-amber-400">0</span>
           </div>
+        </div>
+        <div class="mt-2 pt-2 border-t border-cyan-400/20 flex items-center gap-2">
+          <span id="heroLvLabel" class="font-game font-extrabold text-xs text-amber-300 whitespace-nowrap">LV.0</span>
+          <div class="stat-bar flex-[2]"><div id="heroExpFill" style="background:linear-gradient(90deg,#f97316,#fde047)"></div></div>
+          <span id="heroExpText" class="font-game text-[9px] text-slate-300 whitespace-nowrap">EXP 0</span>
         </div>
       </div>
     </main>
@@ -724,6 +759,17 @@
       window.location.href = q ? `team.html?${q}` : 'team.html';
     }
 
+    function renderHeroExp(c) {
+      const lv = Number(c?.level ?? c?.lv ?? (c ? 1 : 0)) || 0;
+      const exp = Math.max(0, Number(c?.exp ?? c?.currentExp ?? 0) || 0);
+      const need = Number(c?.expToNext ?? c?.nextExp ?? c?.maxExp ?? c?.expMax ?? 0) || 0;
+      document.getElementById('heroLvLabel').textContent = `LV.${lv}`;
+      document.getElementById('heroExpFill').style.width = need ? `${Math.min(100, (exp / need) * 100)}%` : '0%';
+      document.getElementById('heroExpText').textContent = need
+        ? `${exp.toLocaleString()} / ${need.toLocaleString()}`
+        : `EXP ${exp.toLocaleString()}`;
+    }
+
     function renderCharacterShowcase(charObj) {
       const builtIn = document.getElementById('builtInHeroContainer');
       const customImg = document.getElementById('customHeroImg');
@@ -735,6 +781,8 @@
       const heroStarsEl = document.getElementById('heroStars');
 
       if (!charObj) {
+        renderHeroExp(null);
+        if (heroTypeBadge) heroTypeBadge.classList.remove('hidden');
         if (heroNameEl) heroNameEl.textContent = 'ไม่มีตัวละครในไอดี';
         if (heroTitleEl) heroTitleEl.textContent = `ไอดี: ${activeAccountName} • ตัวละคร 0 ตัว`;
         if (heroPowerEl) heroPowerEl.textContent = '0';
@@ -761,7 +809,7 @@
       const cName = charObj.name || 'Fighter';
       const cTitle = charObj.title || `ตัวละครในไอดี (${syncedChars.length} ตัว)`;
       const cRarity = charObj.rarity || 'SSR';
-      const cType = charObj.type || 'ACCOUNT SYNC';
+      const cType = charObj.type && charObj.type !== 'ACCOUNT SYNC' ? charObj.type : '';
       const cStars = Math.min(5, Math.max(1, Number(charObj.stars || charObj.star || 1)));
       const cPower = Number(charObj.power || charObj.atk || 0).toLocaleString();
       const cImg = charObj.customPortrait || charObj.portrait || charObj.customSprite || charObj.sprite || '';
@@ -769,7 +817,11 @@
       if (heroNameEl) heroNameEl.textContent = cName;
       if (heroTitleEl) heroTitleEl.textContent = cTitle;
       if (heroPowerEl) heroPowerEl.textContent = cPower;
-      if (heroTypeBadge) heroTypeBadge.textContent = cType;
+      if (heroTypeBadge) {
+        heroTypeBadge.textContent = cType;
+        heroTypeBadge.classList.toggle('hidden', !cType);
+      }
+      renderHeroExp(charObj);
 
       if (heroRarityBadge) {
         const isLr = String(cRarity).toUpperCase() === 'LR' || String(cRarity).toUpperCase() === 'LEGENDARY';
@@ -947,5 +999,14 @@
 <script src="game_theme.js"></script>
 <script>cloud.start(syncFromAccount);</script>
 <script src="offline.js"></script>
+<script>
+  (function () {
+    // ถ้ามีรูปมังกรของตัวเอง จะใช้แทนลายเส้น
+    const img = new Image();
+    img.alt = '';
+    img.onload = () => document.getElementById('dragonLayer').replaceChildren(img);
+    img.src = 'assets/ui/home_dragon.webp';
+  })();
+</script>
 </body>
 </html>
