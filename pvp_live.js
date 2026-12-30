@@ -34,6 +34,7 @@
     let end = Date.now() + TURN_MS;
     try {
     for (;;) {
+      if (cutting()) end += 200;
       deadline = end;
       if (!joined) end = Date.now() + TURN_MS; // ยังไม่เริ่มจับเวลาจนกว่าคู่แข่งจะเข้าสนาม
       const p = pending, enemy = p && s.enemies[p.slot], cfg = enemy?.attacks?.[p.tier];
@@ -49,6 +50,33 @@
     }
     } finally { waiting = false; }
   }
+
+  // ---------- คัตซีน: ต้องกดข้ามทั้งสองฝ่าย และหยุดเวลาระหว่างเล่น ----------
+  let myVote = null, peerVote = null, peerCut = false;
+  const showing = () => ['ultraCutsceneOverlay', 'postCutsceneOverlay']
+    .some((id) => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
+  const cutting = () => peerCut || showing();
+  const cutKey = () => document.getElementById('cutsceneAttackTitle')?.textContent.trim() || '';
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest?.('#cutsceneSkipBtn');
+    if (!btn || btn.dataset.go || over || !joined) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    myVote = cutKey();
+    send({ t: 'skip', key: myVote });
+  }, true);
+  setInterval(() => {
+    const btn = document.getElementById('cutsceneSkipBtn');
+    if (!btn) { myVote = null; return; }
+    const key = cutKey(), peer = peerVote?.key === key && Date.now() - peerVote.at < 8000;
+    if (myVote === key && peer) {
+      myVote = peerVote = null;
+      btn.dataset.go = '1';
+      btn.click();
+    } else if (joined && !over) {
+      btn.textContent = myVote === key ? 'รออีกฝ่าย (1/2)' : peer ? 'ข้ามฉาก (1/2)' : 'ข้ามฉาก';
+    }
+  }, 150);
 
   // ---------- เวลานับถอยหลัง ----------
   function clock(mine, left) {
@@ -105,6 +133,8 @@
   channel.on('broadcast', { event: 'm' }, ({ payload: d }) => {
     if (!E() || over) return;
     lastSeen = Date.now();
+    if (d.t === 'skip') { peerVote = { key: d.key, at: Date.now() }; return; }
+    if (d.t === 'cutting') { peerCut = d.on; return; }
     const s = E().state;
     if (live.host) {
       if (d.t === 'hello' && !joined && s.enemies.length) {
@@ -124,6 +154,7 @@
     if (!E() || over || !joined) return;
     const s = E().state;
     const mine = s.phase === 'PLAYER_TURN' && !s.busy && E().next() === 'P';
+    if (cutting() && hostDeadline) hostDeadline += 300;
     if (!mine) { hostDeadline = 0; if (!waiting) clock(false, null); else clock(false, Math.max(0, Math.ceil((deadline - Date.now()) / 1000))); return; }
     if (!hostDeadline) {
       hostDeadline = Date.now() + TURN_MS;
@@ -134,6 +165,14 @@
     clock(true, left);
     if (!left) { hostDeadline = 0; E().attack(s.party.findIndex((m) => m.hp > 0 && !m.actedThisTurn), 'normal'); }
   }, 300);
+
+  // บอกอีกเครื่องว่าเรากำลังดูคัตซีนอยู่หรือไม่
+  let wasShowing = false;
+  setInterval(() => {
+    if (!joined || over || showing() === wasShowing) return;
+    wasShowing = !wasShowing;
+    send({ t: 'cutting', on: wasShowing });
+  }, 250);
 
   const started = Date.now();
   setInterval(() => {
