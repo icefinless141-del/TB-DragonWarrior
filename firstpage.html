@@ -343,6 +343,7 @@
     <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 -mt-4">
       <div class="relative w-full max-w-[300px] h-[300px] flex items-center justify-center">
         <div class="hero-aura"></div>
+        <canvas id="goldAura"></canvas>
         <canvas id="boltAura"></canvas>
         <div class="hero-base"><i></i><i></i><i></i></div>
         <div id="builtInHeroContainer" class="hero-float relative flex flex-col items-center justify-center w-full h-full">
@@ -1170,6 +1171,69 @@
 
     new MutationObserver(scan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
     scan();
+  })();
+</script>
+<style>
+#goldAura{position:absolute;left:-10px;top:-70px;width:calc(100% + 20px);height:calc(100% + 70px);z-index:5;pointer-events:none;mix-blend-mode:screen}
+</style>
+<script>
+  (function () {
+    const STRENGTH = 1; // ความเข้มออร่า เช่น 0.6 = จางลง, 1.4 = เข้มขึ้น
+    const cv = document.getElementById('goldAura');
+    const g = cv.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const parts = [];
+
+    // เปลวพลัง (flame) และประกายเล็ก ๆ ลอยขึ้นจากฐาน
+    function spawn(w, h, spark) {
+      return {
+        spark,
+        x: w / 2 + (Math.random() - .5) * w * .5,
+        y: h - 45 - Math.random() * 20,
+        vy: spark ? 2 + Math.random() * 2.5 : 1.4 + Math.random() * 2,
+        r: spark ? 1 + Math.random() * 2 : 12 + Math.random() * 20,
+        age: 0,
+        max: 50 + Math.random() * 55
+      };
+    }
+
+    function frame() {
+      requestAnimationFrame(frame);
+      const w = cv.clientWidth, h = cv.clientHeight;
+      if (!w) return;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      g.clearRect(0, 0, w, h);
+      if (document.querySelector('.hero-card').dataset.rarity !== 'legendary') return; // เฉพาะ Legendary
+      g.globalCompositeOperation = 'lighter';
+      while (parts.length < 75) {
+        const p = spawn(w, h, parts.length % 3 === 0);
+        p.age = Math.random() * p.max;
+        p.y -= p.vy * p.age;
+        parts.push(p);
+      }
+      parts.forEach((p, i) => {
+        p.age++;
+        p.y -= p.vy;
+        p.x += (w / 2 - p.x) * .006 + Math.sin((p.age + i) / 9) * .8;
+        const k = p.age / p.max;
+        if (k >= 1) { parts[i] = spawn(w, h, p.spark); return; }
+        const a = Math.sin(Math.PI * k) * (p.spark ? .9 : .28) * STRENGTH;
+        const r = p.spark ? p.r * 2.5 : p.r * (1 - k * .6);
+        g.save();
+        g.translate(p.x, p.y);
+        g.scale(1, p.spark ? 1.6 : 2.4);
+        const grd = g.createRadialGradient(0, 0, 0, 0, 0, r);
+        grd.addColorStop(0, `rgba(255,248,200,${Math.min(1, a)})`);
+        grd.addColorStop(.45, `rgba(251,191,36,${Math.min(1, a * .7)})`);
+        grd.addColorStop(1, 'rgba(245,158,11,0)');
+        g.fillStyle = grd;
+        g.beginPath();
+        g.arc(0, 0, r, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      });
+    }
+    if (!still) frame();
   })();
 </script>
 </body>
