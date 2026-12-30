@@ -522,6 +522,23 @@ body{overflow-x:hidden}
 .side-rate-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px}
 }
 </style>
+<style>/* มือถือ: ย่อตู้ให้พอดีจอ ปุ่มเปิดอยู่เหนือปุ่มหมุน */
+.machine-viewport,.machine-track{touch-action:pan-y}
+@media(max-width:640px){
+.machine-body{display:flex;flex-direction:column;padding:8px 10px 10px}
+.machine-top-cap{padding:4px 8px;margin-bottom:6px}
+.dome-window{height:clamp(130px,24vh,230px)!important;min-height:0!important}
+.showcase-strip-wrap{margin-top:6px}
+.featured-strip .feat-card img{width:40px!important;height:40px!important}
+.summon-area{order:1;margin-top:8px;gap:4px}
+.summon-btn-row{flex-wrap:nowrap;gap:8px}
+.btn-single-summon,.btn-multi-summon{flex:1;min-width:0;min-height:46px;padding:8px 4px;font-size:13px;touch-action:manipulation}
+.control-deck{order:2;margin-top:8px;padding:8px 8px 22px}
+.spin-knob-btn{width:66px;height:66px}
+.knob-bar{width:42px;height:12px}
+.deck-side-hint{font-size:10px}
+}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -910,7 +927,7 @@ body{overflow-x:hidden}
               </button>
               <div class="deck-side-hint" style="text-align:right;">
                 <strong>สถานะตู้</strong>
-                <span>${!isActive ? "กดลูกศรลงเพื่อดู" : machinePhase === "armed" ? "รอหมุนปุ่มกลาง" : "พร้อมใช้งาน"}</span>
+                <span>${!isActive ? "ปัดขึ้นเพื่อดู" : machinePhase === "armed" ? "รอหมุนปุ่มกลาง" : "พร้อมใช้งาน"}</span>
                 <div><button class="btn-proceed-cutscene" type="button" style="display:${isActive && machinePhase === "armed" ? "inline-block" : "none"};">▶ เข้าคัตซีนเลย</button></div>
               </div>
             </div>
@@ -1179,7 +1196,34 @@ body{overflow-x:hidden}
     // Block manual wheel/touch scrolling on banner viewport & track
     const viewportEl = document.getElementById("machineViewport");
     viewportEl.addEventListener("wheel", (e) => { e.preventDefault(); }, { passive: false });
-    viewportEl.addEventListener("touchmove", (e) => { e.preventDefault(); }, { passive: false });
+    // ปัดขึ้น = ตู้ถัดไป, ปัดลง = ตู้ก่อนหน้า (ถ้าหน้ายังเลื่อนได้ จะเลื่อนหน้าก่อน)
+    let swipe = null;
+    viewportEl.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      swipe = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, mode: null, dy: 0 } : null;
+    }, { passive: true });
+    viewportEl.addEventListener("touchmove", (e) => {
+      if (!swipe) return;
+      const dx = e.touches[0].clientX - swipe.x;
+      const dy = e.touches[0].clientY - swipe.y;
+      swipe.dy = dy;
+      if (!swipe.mode) {
+        if (Math.abs(dy) < 4 && Math.abs(dx) < 4) return;
+        const root = document.scrollingElement;
+        // ปัดขึ้น: เลื่อนหน้าเฉพาะตอนตู้ยังล้นจอ, ปัดลง: เลื่อนหน้ากลับขึ้นบนก่อน
+        const slide = document.querySelector(".machine-slide:not(.is-queued)");
+        const canScroll = dy < 0 ? Boolean(slide) && slide.getBoundingClientRect().bottom > window.innerHeight + 40 : root.scrollTop > 8;
+        swipe.mode = Math.abs(dx) > Math.abs(dy) || canScroll ? "scroll" : "banner";
+      }
+      if (swipe.mode === "banner" && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    viewportEl.addEventListener("touchend", () => {
+      if (swipe && swipe.mode === "banner" && Math.abs(swipe.dy) > 50) {
+        document.getElementById(swipe.dy < 0 ? "btnNextBanner" : "btnPrevBanner").click();
+      }
+      swipe = null;
+    });
+    viewportEl.addEventListener("touchcancel", () => { swipe = null; });
     window.addEventListener("keydown", (e) => {
       const openModal = document.querySelector(".modal-backdrop.open, .skill-modal-backdrop.open");
       if (openModal) return;
