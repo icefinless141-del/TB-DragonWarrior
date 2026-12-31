@@ -635,6 +635,21 @@ body .summon-btn-row button.btn-multi-summon{background-image:url("assets/ui/gac
 .auto-art .hero.legend .gold-aura{left:-8%;right:-8%;bottom:8%;height:84%;border-radius:0;background:url("assets/ui/aura_gold.webp") center bottom/contain no-repeat,radial-gradient(ellipse 34% 40% at 50% 55%,#fde047cc,#f59e0b66 60%,transparent);transform-origin:50% 100%;animation:auraPulse .45s ease-in-out infinite alternate;pointer-events:none}
 @keyframes auraPulse{from{transform:scale(1,.98);opacity:.85}to{transform:scale(1.04,1.05);opacity:1;filter:brightness(1.15)}}
 </style>
+<style>/* มือถือ: ไม่ให้มีกรอบฟ้า/คลุมดำตอนแตะ */
+*{-webkit-tap-highlight-color:transparent}
+button,.spin-knob-btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.spin-knob-btn:focus:not(:focus-visible){outline:none}
+</style>
+<style>/* กันกดค้าง/ลากเพื่อเซฟรูป และเลือกข้อความ (ยกเว้นช่องกรอก) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+</style>
+<script>
+["contextmenu","dragstart"].forEach((type) => document.addEventListener(type, (e) => {
+  if (!e.target.closest?.("input,textarea")) e.preventDefault();
+}));
+</script>
 </head>
 <body>
   <header class="topbar">
