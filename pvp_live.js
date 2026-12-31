@@ -11,7 +11,7 @@
   const E = () => window.PvpEngine;
   const channel = cloud.sb.channel('pvp:' + live.id, { config: { broadcast: { self: false } } });
   const send = (data) => channel.send({ type: 'broadcast', event: 'm', payload: data });
-  const unit = (u, acted) => ({ atk: u.atk, def: u.def, critRatePct: u.critRatePct, dodgePct: u.dodgePct, hp: u.hp, maxHp: u.maxHp, ki: u.ki, maxKi: u.maxKi, stunTurns: u.stunTurns || 0, acted: !!acted, form: u.dbId || u.charId, tagUsed: !!u._tagUsed,
+  const unit = (u, acted) => ({ youFool: window.getYouFoolCountdown?.(u) ?? null, atk: u.atk, def: u.def, critRatePct: u.critRatePct, dodgePct: u.dodgePct, hp: u.hp, maxHp: u.maxHp, ki: u.ki, maxKi: u.maxKi, stunTurns: u.stunTurns || 0, acted: !!acted, form: u.dbId || u.charId, tagUsed: !!u._tagUsed,
     tagBack: u._tagBack ? u._tagBack.snap.baseName || u._tagBack.snap.name : '', ...buffsOf(u) });
   // ป้ายบัฟ: บัฟถาวรมีอายุเป็น Infinity ซึ่ง JSON ส่งไม่ได้ จึงแปลงเป็นเลขใหญ่
   const buffsOf = (u) => JSON.parse(JSON.stringify(
@@ -99,7 +99,8 @@
     const set = (u, v, mine) => {
       if (!u) return;
       // แปลงร่าง/สลับร่าง: เปลี่ยนภาพ ชื่อ และท่าให้ตรงกับเครื่องคำนวณ
-      const { acted, form, tagUsed, tagBack, ...state } = v;
+      const { acted, form, tagUsed, tagBack, youFool, ...state } = v;
+      u._remoteYouFool = youFool; // เครื่องรับไม่ได้คำนวณสกิล จึงใช้ตัวนับจากเครื่องคำนวณ
       u._tagUsed = tagUsed;
       u._tagBack = tagBack ? { snap: { baseName: tagBack } } : undefined;
       if (form && form !== (u.dbId || u.charId)) {
