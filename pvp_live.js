@@ -11,7 +11,7 @@
   const E = () => window.PvpEngine;
   const channel = cloud.sb.channel('pvp:' + live.id, { config: { broadcast: { self: false } } });
   const send = (data) => channel.send({ type: 'broadcast', event: 'm', payload: data });
-  const unit = (u, acted) => ({ hp: u.hp, maxHp: u.maxHp, ki: u.ki, maxKi: u.maxKi, stunTurns: u.stunTurns || 0, acted: !!acted, ...buffsOf(u) });
+  const unit = (u, acted) => ({ hp: u.hp, maxHp: u.maxHp, ki: u.ki, maxKi: u.maxKi, stunTurns: u.stunTurns || 0, acted: !!acted, form: u.dbId || u.charId, ...buffsOf(u) });
   // ป้ายบัฟ: บัฟถาวรมีอายุเป็น Infinity ซึ่ง JSON ส่งไม่ได้ จึงแปลงเป็นเลขใหญ่
   const buffsOf = (u) => JSON.parse(JSON.stringify(
     { _sk3Buffs: u._sk3Buffs || [], activeSkillEffects: u.activeSkillEffects || [] },
@@ -97,8 +97,13 @@
     const s = E().state;
     const set = (u, v, mine) => {
       if (!u) return;
-      const acted = v.acted;
-      Object.assign(u, v, { currentHp: v.hp });
+      // แปลงร่าง/สลับร่าง: เปลี่ยนภาพ ชื่อ และท่าให้ตรงกับเครื่องคำนวณ
+      const { acted, form, ...state } = v;
+      if (form && form !== (u.dbId || u.charId)) {
+        delete u._transformedFromDbId;
+        window.transformUnitToCharacter?.(u, form);
+      }
+      Object.assign(u, state, { currentHp: v.hp });
       if (mine) u.actedThisTurn = acted;
     };
     d.g.forEach((v, i) => set(s.party[i], v, true));
