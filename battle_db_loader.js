@@ -746,7 +746,7 @@ function getPartyFormationPosition(slotIndex, totalCount) {
   const threeSlotLayouts = [
     { x: 0.24, y: 0.64, bobOffset: 0 },
     { x: 0.09, y: 0.76, bobOffset: 1.8 },
-    { x: 0.36, y: 0.82, bobOffset: 3.5 }
+    { x: 0.30, y: 0.87, bobOffset: 3.5 }
   ];
   return threeSlotLayouts[slotIndex] || threeSlotLayouts[0];
 }
