@@ -2954,7 +2954,7 @@ window.SkillFx = SkillFx;
 
   function drawYouFoolCountdown(unit, x, headTopY) {
     const fn = window.getYouFoolCountdown;
-    const remain = typeof fn === 'function' ? fn(unit) : null;
+    const remain = unit._remoteYouFool !== undefined ? unit._remoteYouFool : typeof fn === 'function' ? fn(unit) : null;
     if (remain === null || remain === undefined || !ctx) return headTopY;
     const text = remain > 0 ? `YOU FOOL ⏳ ${remain}` : 'YOU FOOL ⚠';
     ctx.save();
