@@ -2827,10 +2827,12 @@
 <script>
   // มาจากหน้า PVP: แสดงปุ่มกลับ
   if (new URLSearchParams(location.search).get('from') === 'pvp') {
-    const back = document.body.appendChild(document.createElement('a'));
-    back.href = 'pvp.html';
-    back.textContent = '⚔️ กลับหน้า PVP';
-    back.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:100;padding:12px 18px;border-radius:14px;background:#dc2626;color:#fff;font-weight:800';
+    // ไม่ใช้ปุ่มลอยเพราะบังจอ: เปลี่ยนปุ่มหน้าแรกมุมซ้ายบนเป็นปุ่มกลับ PVP
+    const home = [...document.querySelectorAll('button, a')].find(el => el.textContent.includes('หน้าแรก'));
+    if (home) {
+      home.textContent = '⚔️ PVP';
+      home.onclick = (e) => { e.preventDefault(); location.href = 'pvp.html'; };
+    }
   }
 </script>
 <script src="mode_select.js"></script>
