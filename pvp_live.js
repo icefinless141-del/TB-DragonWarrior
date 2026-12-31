@@ -4,7 +4,8 @@
   try { const s = JSON.parse(localStorage.getItem('db_rpg_active_stage')); if (s?.id === 'pvp') live = s.live; } catch {}
   if (!live?.id || !window.cloud) return;
 
-  const TURN_MS = 25000, LOST_MS = 20000;
+  const TURN_MS = 25000, LOST_MS = 20000, END_REPEAT = 10;
+  let endSends = 0;
   const STATS = ['maxHp', 'hp', 'atk', 'def', 'ki', 'maxKi', 'critRatePct', 'critDmgMult', 'dodgePct'];
   let joined = false, over = false, lastSeen = Date.now(), pending = null, running = false, seq = 0, turnKey = '';
   let waiting = false, swapBusy = false, deadline = 0, hostDeadline = 0, fxQueue = [];
@@ -196,7 +197,8 @@
     if (live.host) {
       if (joined) {
         send(snapshot());
-        if (s.phase === 'ENDED') over = true;
+        // ส่งผลจบเกมซ้ำราว 7 วินาที เผื่อข้อความหายระหว่างทาง
+        if (s.phase === 'ENDED') over = ++endSends >= END_REPEAT;
         else if (!running && !s.busy && s.pvp && s.phase === 'PLAYER_TURN' && E().next() !== 'P') {
           running = true; E().enemyTurn().finally(() => { running = false; });
         }
