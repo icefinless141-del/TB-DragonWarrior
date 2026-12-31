@@ -1300,7 +1300,9 @@
     const enemyCountMatch = cond.match(/^enemy_count_(\d+)$/);
     if (enemyCountMatch) {
       const requiredCount = Number(enemyCountMatch[1]);
-      const aliveEnemiesCount = getEnemies().filter((e) => e && e.hp > 0).length;
+      // PvP: นับฝั่งตรงข้ามของเจ้าของสกิล / ด่านเนื้อเรื่อง: คงเดิม (บอทนับทีมตัวเอง เป็นกิมมิค)
+      const foesPool = window.battleState?.pvp && getEnemies().includes(unit) ? getParty() : getEnemies();
+      const aliveEnemiesCount = foesPool.filter((e) => e && e.hp > 0).length;
       if (aliveEnemiesCount !== requiredCount) return false;
     }
 
