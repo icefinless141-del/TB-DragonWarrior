@@ -604,6 +604,7 @@ body::after{background:url("assets/ui/home_bg.png") center/cover no-repeat!impor
 .dome-header-overlay{top:16px;left:20px;right:20px}
 .banner-arrow-rail{right:14px!important}
 .dome-bg{position:absolute;inset:0;background:center/cover no-repeat}
+.dome-bg.right{-webkit-mask-image:linear-gradient(90deg,transparent 42%,#000 58%);mask-image:linear-gradient(90deg,transparent 42%,#000 58%)}
 .control-deck{border:22px solid transparent!important;border-image:url("assets/ui/gacha_frame.png") 110 stretch!important;border-radius:0!important;background:#0b1830b3 padding-box!important;min-height:170px!important;padding:2px!important}
 .spin-knob-btn{width:118px!important;height:112px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:url("assets/ui/gacha_capsule.png") center/contain no-repeat!important}
 .spin-knob-btn .knob-bar{display:none!important}
@@ -964,9 +965,9 @@ body .summon-btn-row button.btn-multi-summon{background-image:url("assets/ui/gac
     }
 
     // ===== ตั้งสีพื้นหลังแบนเนอร์ตรงนี้ (ชื่อตู้ต้องตรงทุกตัวอักษร) =====
-    // hue = หมุนสี 0-360   image = ใช้รูปอื่นแทน   ตู้ที่ไม่อยู่ในรายการใช้สีเดิม
+    // left = สีฝั่งซ้าย  right = สีฝั่งขวา (หมุนสี 0-360)  hue = ทั้งภาพ  image = ใช้รูปอื่นแทน
     const BANNER_STYLE = {
-      // "Saiyan Arrival": { hue: 180 },
+      // "Saiyan Arrival": { left: 180, right: 0 },
       // "Namek Rising": { hue: 90 },
       // "Emperor of Universe": { image: "assets/ui/bg_frieza.jpg" },
     };
@@ -1035,11 +1036,15 @@ body .summon-btn-row button.btn-multi-summon{background-image:url("assets/ui/gac
       dome.prepend(art);
       // สีพื้นหลังแบนเนอร์ของตู้นี้ (ตั้งที่ BANNER_STYLE)
       const style = BANNER_STYLE[banner.title] || {};
-      const bg = document.createElement("div");
-      bg.className = "dome-bg";
-      bg.style.backgroundImage = `url("${style.image || "assets/ui/gacha_banner_bg.jpg"}")`;
-      bg.style.filter = `hue-rotate(${style.hue || 0}deg)`;
-      dome.prepend(bg);
+      // วาง 2 ชั้น: ชั้นแรกสีฝั่งซ้าย ชั้นที่สองสีฝั่งขวา (เกลี่ยกลางภาพ)
+      const layers = [style.left, style.right].map((hue, side) => {
+        const bg = document.createElement("div");
+        bg.className = side ? "dome-bg right" : "dome-bg";
+        bg.style.backgroundImage = `url("${style.image || "assets/ui/gacha_banner_bg.jpg"}")`;
+        bg.style.filter = `hue-rotate(${hue ?? style.hue ?? 0}deg)`;
+        return bg;
+      });
+      dome.prepend(...layers);
 
       const strip = slide.querySelector(".featured-strip");
       showcaseList.slice(0, 2).forEach((it) => {
