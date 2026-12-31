@@ -546,7 +546,7 @@
         <div class="flex items-center justify-between border-b border-slate-800 pb-2">
           <div class="flex items-center gap-1.5">
             <span class="text-base">📜</span>
-            <h3 class="text-sm font-extrabold text-cyan-300">สกิล & ค่าสถานะตามดาว (characters_db.json)</h3>
+            <h3 class="text-sm font-extrabold text-cyan-300">สกิล & ค่าสถานะตามดาว</h3>
           </div>
           <button onclick="closeCharDetailModal()" class="w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕</button>
         </div>
@@ -1027,6 +1027,54 @@
       if (maxTriggers > 0) parts.push(`สูงสุด ${maxTriggers} ครั้งต่อการสู้`);
 
       return parts.join(' และ ') || `สกิลพิเศษลำดับที่ ${idx + 1}`;
+    }
+
+    // แปลงรหัสเอฟเฟกต์ในคำอธิบายสกิลเป็นภาษาเกม
+    // เพิ่มรหัสใหม่ได้โดยไม่ต้องแก้หน้าเว็บ: ใส่ "effect_labels": { "รหัส": "คำไทย" } ใน characters_db.json
+    const SKILL_LABELS = {
+      damage: 'โจมตีรุนแรง', enemy_miss: 'ทำให้ศัตรูโจมตีพลาด', stun: 'สตันศัตรู', ki_drain: 'ดูด Ki ศัตรู',
+      taunt_self: 'ยั่วยุให้ศัตรูตีตัวเอง', guard_def: 'ตั้งการ์ดป้องกัน', kaioken: 'ปลดพลังไคโอเคน',
+      heal_team: 'ฮีลทั้งทีม', buff_atk_team: 'บัพ ATK ทั้งทีม', counter: 'สวนกลับ', counter_ki: 'สวนกลับด้วยพลัง Ki',
+      dodge_rate_boost: 'เพิ่มอัตราหลบหลีก', evade_boost: 'เพิ่มการหลบหลีก', lifesteal: 'ดูดเลือด',
+      buff_stats: 'บัพค่าพลัง', regen_ki_hp: 'ฟื้นฟู Ki และ HP', ki_and_crit: 'เพิ่ม Ki และคริติคอล',
+      enemy_hp_pct_dmg: 'ลดเลือดศัตรูเป็น %', name_bonus: 'โบนัสคู่หู', tag_swap: 'สลับตัว',
+      transform_character: 'กลายร่าง'
+    };
+    const SKILL_CHAR_NAMES = {};
+    fetch('characters_db.json', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((db) => {
+        Object.assign(SKILL_LABELS, db.effect_labels || {});
+        Object.entries(db.characters || db).forEach(([key, c]) => {
+          if (c && c.name) SKILL_CHAR_NAMES[c.id || key] = c.name;
+        });
+      })
+      .catch(() => {});
+
+    function skillWord(code) {
+      if (SKILL_CHAR_NAMES[code]) return SKILL_CHAR_NAMES[code];
+      const key = code.toLowerCase();
+      if (SKILL_LABELS[key]) return SKILL_LABELS[key];
+      if (/^(char|npc)_/.test(key)) return 'ร่างใหม่';
+      // รหัสใหม่ที่ยังไม่มีคำแปล: ประกอบจากคำย่อย
+      const parts = { buff: 'บัพ', debuff: 'ลด', boost: 'เพิ่ม', heal: 'ฮีล', regen: 'ฟื้นฟู', drain: 'ดูด',
+        atk: 'ATK', def: 'DEF', hp: 'HP', ki: 'Ki', crit: 'คริติคอล', dmg: 'ดาเมจ', team: 'ทั้งทีม',
+        enemy: 'ศัตรู', self: 'ตัวเอง', all: 'ทุกตัว', stun: 'สตัน', guard: 'ป้องกัน', shield: 'โล่',
+        dodge: 'หลบหลีก', evade: 'หลบหลีก', counter: 'สวนกลับ', rate: 'อัตรา' };
+      const words = key.split('_');
+      return words.every((w) => parts[w]) ? words.map((w) => parts[w]).join(' ') : 'เอฟเฟกต์พิเศษ';
+    }
+
+    function thaiSkillText(text) {
+      return String(text || '-')
+        .replace(/เอฟเฟกต์ท่าใหญ่แบบ\s*([a-z0-9_]+)\s*(?:\(([^)]*)\))?/gi, (_, code, info = '') => {
+          const main = (info.match(/ค่าหลัก\s*([\d.]+%?)/) || [])[1];
+          const extra = (info.match(/ค่าเสริม\s*([\d.]+%?)/) || [])[1];
+          const turns = (info.match(/([\d.]+)\s*เทิร์น/) || [])[1];
+          return `ท่าใหญ่: ${skillWord(code)}${main ? ` ${main}` : ''}${extra && parseFloat(extra) ? ` (เสริม ${extra})` : ''}${turns ? ` นาน ${turns} เทิร์น` : ''}`;
+        })
+        .replace(/\[?\b([a-z]+(?:_[a-z0-9]+)+)\b\]?/gi, (_, code) => skillWord(code))
+        .replace(/\s*\|\s*/g, '<br>');
     }
 
     function extractSkillArray(source) {
@@ -1667,8 +1715,7 @@
               ${sp.type}
             </span>
           </div>
-          <div class="text-[10px] text-slate-400 font-tech">Trigger: ${sp.trigger}</div>
-          <p class="text-[11px] text-slate-200 leading-relaxed">${sp.description || '-'}</p>
+          <p class="text-[11px] text-slate-200 leading-relaxed">${thaiSkillText(sp.description)}</p>
         </div>
       `).join('');
 
