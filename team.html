@@ -490,6 +490,7 @@
             0 ตัว
           </span>
         </div>
+        <button type="button" id="charFilterBtn" class="text-[11px] font-bold px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-100 whitespace-nowrap">🔍 ค้นหา</button>
         <div id="activeSlotHint" class="text-[10px] font-bold text-sky-300">
           เป้าหมาย: ช่องที่ 1
         </div>
@@ -2395,7 +2396,7 @@
     function renderOwnedRosterGrid() {
       const grid = document.getElementById('ownedRosterGrid');
       const filtered = state.roster.filter((char) =>
-        state.rarityFilter === 'All' ? true : char.rarity === state.rarityFilter
+        (state.rarityFilter === 'All' || char.rarity === state.rarityFilter) && (window.matchCharFilter?.(char) ?? true)
       );
 
       document.getElementById('rosterCountBadge').textContent = `${filtered.length} ตัว`;
@@ -2404,7 +2405,7 @@
       if (filtered.length === 0) {
         const emptyText = state.roster.length === 0
           ? 'ไอดีนี้ยังไม่มีตัวละครในคลัง (ลองเปิดกาชาหรือกดสร้าง)'
-          : `ไม่พบตัวละครระดับ ${state.rarityFilter} ในไอดีนี้`;
+          : 'ไม่พบตัวละครที่ตรงกับตัวกรอง';
         grid.innerHTML = `
           <div class="col-span-3 py-10 text-center text-xs text-slate-400 bg-slate-900/60 rounded-2xl border border-slate-800 px-3">
             ${emptyText}
@@ -2902,6 +2903,45 @@
     new MutationObserver(scan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
     scan();
   })();
+</script>
+<script>
+// ค้นหาตัวละครด้วยชื่อและแท็ก
+(() => {
+  const btn = document.getElementById('charFilterBtn');
+  const norm = t => String(t || '').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, ''); // ไม่สนพิมพ์ใหญ่เล็ก เว้นวรรค วงเล็บ
+  let name = '', tags = new Set(), db = {};
+  fetch('characters_db.json').then(r => r.json()).then(j => {
+    Object.values(j.characters || j).forEach(c => db[c.id] = c);
+  }).catch(() => {});
+  const tagsOf = c => db[c.id]?.tags || [];
+  window.matchCharFilter = c => (!name || norm(c.name).includes(norm(name))) && [...tags].every(t => tagsOf(c).includes(t));
+  function apply() {
+    const n = (name ? 1 : 0) + tags.size;
+    btn.textContent = n ? `🔍 กรองอยู่ (${n})` : '🔍 ค้นหา';
+    renderOwnedRosterGrid();
+  }
+  btn.onclick = () => {
+    const back = document.body.appendChild(document.createElement('div'));
+    back.style.cssText = 'position:fixed;inset:0;z-index:150;background:rgba(2,6,23,.85);display:flex;align-items:center;justify-content:center;padding:16px';
+    const box = back.appendChild(document.createElement('form'));
+    box.style.cssText = 'box-sizing:border-box;width:min(100%,360px);max-height:80vh;display:flex;flex-direction:column;gap:10px;background:#0f172a;border:2px solid #22d3ee;border-radius:18px;padding:14px;color:#fff;font:700 13px Kanit,sans-serif';
+    box.innerHTML = '<div style="font-size:16px">ค้นหาตัวละคร</div><input type="search" placeholder="พิมพ์ชื่อ เช่น goku" style="padding:10px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:16px"><div>แท็ก (เลือกหลายอันได้ ต้องมีครบทุกอัน)</div><div style="display:flex;flex-wrap:wrap;gap:6px;overflow:auto;min-height:60px"></div><div style="display:flex;gap:8px"><button type="button" style="flex:1;padding:10px;border:0;border-radius:10px;background:#334155;color:#fff">ล้าง</button><button type="submit" style="flex:2;padding:10px;border:0;border-radius:10px;background:#0891b2;color:#fff">ค้นหา</button></div>';
+    const input = box.querySelector('input'), list = box.children[3], clear = box.querySelector('button[type=button]');
+    input.value = name;
+    const picked = new Set(tags);
+    // แสดงเฉพาะแท็กของตัวละครที่ผู้เล่นมี
+    [...new Set(state.roster.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b, 'th')).forEach(tag => {
+      const chip = list.appendChild(document.createElement('button'));
+      chip.type = 'button'; chip.textContent = tag;
+      const paint = () => chip.style.cssText = `padding:4px 10px;border-radius:99px;border:1px solid #f59e0b;font:inherit;font-size:12px;${picked.has(tag) ? 'background:#f59e0b;color:#111827' : 'background:transparent;color:#fcd34d'}`;
+      chip.onclick = () => { picked.has(tag) ? picked.delete(tag) : picked.add(tag); paint(); };
+      paint();
+    });
+    clear.onclick = () => { name = ''; tags = new Set(); back.remove(); apply(); };
+    box.onsubmit = e => { e.preventDefault(); name = input.value.trim(); tags = picked; back.remove(); apply(); };
+    back.onclick = e => { if (e.target === back) back.remove(); };
+  };
+})();
 </script>
 </body>
 </html>
