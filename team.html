@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+<script src="skill_text.js"></script>
+<script src="folder_sync.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dragon Warrior Z - จัดทีม & ปลุกพลัง 7 ดาว</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Kanit', sans-serif;
+      background: radial-gradient(circle at 50% 15%, #1e3a8a 0%, #0b1120 58%, #04070f 100%);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .font-game {
+      font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+    }
+
+    .font-tech {
+      font-family: 'Chakra Petch', 'Kanit', sans-serif;
+    }
+
+    .mobile-shell {
+      width: 100vw;
+      height: 100vh;
+      max-width: 440px;
+      max-height: 920px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0f172a 0%, #091021 52%, #050811 100%);
+      box-shadow: 0 25px 75px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(148, 163, 184, 0.18);
+    }
+
+    @media (min-width: 480px) {
+      .mobile-shell {
+        height: 95vh;
+        border-radius: 30px;
+        border: 3px solid #334155;
+      }
+    }
+
+    .scouter-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .exp-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .exp-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #34d399 100%);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+      transition: width 0.25s ease;
+    }
+
+    .exp-fill--near-up {
+      background: linear-gradient(90deg, #fbbf24 0%, #fb7185 100%);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.55);
+    }
+
+    .rarity-border-Normal {
+      border-color: #94a3b8;
+      box-shadow: 0 0 10px rgba(148, 163, 184, 0.25);
+    }
+    .rarity-border-Rare {
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+    .rarity-border-Epic {
+      border-color: #a855f7;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.42);
+    }
+    .rarity-border-Legendary {
+      border-color: #facc15;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.52);
+    }
+
+    .star-7-glow {
+      border-color: #f43f5e !important;
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.65), 0 0 6px rgba(250, 204, 21, 0.8) !important;
+    }
+
+    @keyframes glossRimPulse {
+      0%, 100% {
+        border-color: #fde047;
+        box-shadow:
+          0 0 0 1.5px rgba(254, 249, 195, 0.85),
+          0 0 14px rgba(250, 204, 21, 0.65),
+          0 0 24px rgba(244, 63, 94, 0.35),
+          inset 0 0 12px rgba(255, 255, 255, 0.22);
+      }
+      50% {
+        border-color: #ffffff;
+        box-shadow:
+          0 0 0 2px rgba(255, 255, 255, 0.95),
+          0 0 18px rgba(253, 224, 71, 0.88),
+          0 0 28px rgba(251, 146, 60, 0.45),
+          inset 0 0 16px rgba(255, 255, 255, 0.36);
+      }
+    }
+
+    @keyframes glossSheenSweep {
+      0% {
+        transform: translateX(-165%) skewX(-24deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.95;
+      }
+      55% {
+        transform: translateX(235%) skewX(-24deg);
+        opacity: 0.95;
+      }
+      72%, 100% {
+        transform: translateX(235%) skewX(-24deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes specularGlintSpark {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.75) rotate(0deg);
+      }
+      45% {
+        opacity: 1;
+        transform: scale(1.15) rotate(45deg);
+      }
+    }
+
+    @keyframes cardSparkleRun {
+      0% {
+        left: -35%;
+        top: 14%;
+        opacity: 0;
+        transform: translate(0, 0) scale(0.55) rotate(0deg);
+      }
+      6% {
+        opacity: 0.95;
+        transform: translate(12px, -4px) scale(1.05) rotate(45deg);
+      }
+      16% {
+        opacity: 1;
+        transform: translate(48px, 6px) scale(1.25) rotate(110deg);
+      }
+      27% {
+        opacity: 0.85;
+        transform: translate(92px, -3px) scale(0.95) rotate(180deg);
+      }
+      35% {
+        left: 118%;
+        top: 18%;
+        opacity: 0;
+        transform: translate(120px, 4px) scale(0.5) rotate(225deg);
+      }
+      100% {
+        left: 118%;
+        top: 18%;
+        opacity: 0;
+        transform: translate(120px, 4px) scale(0.5) rotate(225deg);
+      }
+    }
+
+    @keyframes cardSparkleRunSecondary {
+      0%, 42% {
+        left: -30%;
+        top: 66%;
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      49% {
+        opacity: 0.9;
+        transform: translate(18px, -6px) scale(1.0) rotate(50deg);
+      }
+      60% {
+        opacity: 1;
+        transform: translate(62px, 5px) scale(1.18) rotate(125deg);
+      }
+      70% {
+        left: 118%;
+        top: 62%;
+        opacity: 0;
+        transform: translate(115px, -2px) scale(0.5) rotate(195deg);
+      }
+      100% {
+        left: 118%;
+        top: 62%;
+        opacity: 0;
+        transform: translate(115px, -2px) scale(0.5) rotate(195deg);
+      }
+    }
+
+    .star-7-shock-frame {
+      position: relative;
+      overflow: hidden !important;
+      border-color: #fde047 !important;
+      animation: glossRimPulse 2.2s infinite ease-in-out;
+    }
+
+    .star-7-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+    }
+
+    .star-7-gloss-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 34%, rgba(255, 255, 255, 0) 52%),
+        inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
+
+    .star-7-gloss-beam {
+      position: absolute;
+      top: -25%;
+      left: 0;
+      width: 52%;
+      height: 150%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.16) 28%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(254, 249, 195, 0.22) 72%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      filter: blur(1px);
+      animation: glossSheenSweep 2.6s infinite cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .star-7-gloss-glint {
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(254, 240, 138, 0.65) 38%, rgba(255, 255, 255, 0) 72%);
+      animation: specularGlintSpark 2.6s infinite ease-in-out;
+    }
+
+    .card-wink-runner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      animation: cardSparkleRun 5.8s infinite linear;
+    }
+
+    .card-wink-runner--slow {
+      width: 14px;
+      height: 14px;
+      animation: cardSparkleRunSecondary 6.6s infinite linear;
+    }
+
+    .card-wink-star {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 8px rgba(253, 224, 71, 0.85));
+    }
+
+    .all-card-wink-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 22;
+      overflow: hidden;
+    }
+
+    .all-card-wink-runner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      animation: cardSparkleRun 7.2s infinite linear;
+    }
+
+    .all-card-wink-runner .card-wink-star {
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 6px rgba(186, 230, 253, 0.75));
+    }
+
+    .rarity-badge-Normal {
+      background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+      color: #f8fafc;
+    }
+    .rarity-badge-Rare {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+    }
+    .rarity-badge-Epic {
+      background: linear-gradient(135deg, #c084fc 0%, #7e22ce 100%);
+      color: #ffffff;
+    }
+    .rarity-badge-Legendary {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 55%, #ea580c 100%);
+      color: #1e1b4b;
+    }
+
+    .team-slot-card {
+      position: relative;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      transition: transform 0.14s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      overflow: hidden;
+    }
+
+    .team-slot-card.is-target-slot {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45), 0 8px 20px rgba(2, 132, 199, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .team-slot-card:active {
+      transform: scale(0.97);
+    }
+
+    .roster-card {
+      position: relative;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(9, 13, 24, 0.96) 100%);
+      border: 2px solid rgba(100, 116, 139, 0.45);
+      transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease;
+      overflow: hidden;
+    }
+
+    .roster-card:active {
+      transform: scale(0.95);
+    }
+
+    .roster-card.in-team {
+      border-color: #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulseStarReady {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.06); filter: brightness(1.2); }
+    }
+    .star-upgrade-ready {
+      animation: pulseStarReady 1.3s infinite ease-in-out;
+    }
+    /* แถวการ์ดสูงตามเนื้อหา ไม่ถูกบีบ แล้วเลื่อนดูแทน */
+    #ownedRosterGrid {
+      grid-auto-rows: max-content;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #38bdf8 transparent;
+    }
+    #ownedRosterGrid::-webkit-scrollbar { display: block; width: 5px; }
+    #ownedRosterGrid::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 99px; }
+    .roster-card { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .roster-card img { -webkit-user-drag: none; pointer-events: none; }
+    .drag-ghost { position: fixed !important; z-index: 9999; pointer-events: none; opacity: 0.92; transform: scale(1.05) rotate(3deg) !important; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
+    .team-slot-card.drop-hover { border-color: #facc15 !important; box-shadow: 0 0 0 3px rgba(250,204,21,.6) !important; }
+  </style>
+<style>/* มือถือ */
+@supports(height:100dvh){body{min-height:100dvh}.mobile-frame{height:100dvh}@media(min-width:480px){.mobile-frame{height:94dvh}}}
+</style>
+<style>
+/* พื้นหลังเดียวกับหน้าแรก */
+.mobile-shell{background:radial-gradient(circle at 50% 42%,#1d2b64 0%,#0d1326 55%,#05070e 100%)!important}
+#homeBg{position:absolute;inset:0;background:url("assets/ui/home_bg.gif") center/cover no-repeat,url("assets/ui/home_bg.png") center/cover no-repeat;opacity:.45;pointer-events:none}
+#teamFormationApp>header,#teamFormationApp>footer{background:rgba(5,10,20,.45)!important}
+#teamFormationApp>section{background:transparent!important}
+/* ปุ่มเหมือนปุ่มออกรบหน้าแรก */
+.battle-btn-glow{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,123,0,.6),rgba(225,29,72,.55) 55%,rgba(159,18,57,.65))!important;border:1.5px solid rgba(254,205,211,.85)!important;backdrop-filter:blur(5px);animation:battlePulse 1.3s ease-in-out infinite}
+.battle-btn-glow::before{content:"";position:absolute;left:4px;right:4px;top:3px;height:42%;border-radius:12px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.06));pointer-events:none}
+.battle-btn-glow::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:battleShine 2.6s ease-in-out infinite;pointer-events:none}
+.battle-btn-glow>span{position:relative;z-index:1;text-shadow:0 1px 4px #4c0519}
+@keyframes battlePulse{0%,100%{box-shadow:0 0 8px rgba(244,63,94,.5),inset 0 0 8px rgba(255,255,255,.25)}50%{box-shadow:0 0 28px 6px rgba(255,30,60,.95),inset 0 0 20px rgba(255,80,100,.8)}}
+@keyframes battleShine{0%,40%{left:-60%}80%,100%{left:130%}}
+</style>
+</head>
+<body>
+  <div class="mobile-shell" id="teamFormationApp">
+    <div id="homeBg"></div>
+
+    <header class="relative z-20 px-3 pt-3 pb-2.5 bg-slate-950/90 border-b border-sky-500/30 backdrop-blur-md flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <button
+          onclick="navigateWithAccount('firstpage.html')"
+          class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-200 text-[11px] font-bold transition flex-shrink-0"
+          title="กลับหน้าแรก"
+        >
+          🏠 หน้าแรก
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1">
+            <h1 class="text-xs sm:text-sm font-extrabold text-white tracking-wide truncate">จัดทีม & ปลุกพลัง 7★</h1>
+            <span id="syncStatusTag" class="text-[9px] font-game font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              LIVE DB
+            </span>
+          </div>
+          <p id="idSyncSubText" class="text-[10px] text-slate-400 truncate">ไอดี: กำลังตรวจสอบข้อมูลตัวละครในไอดี...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <button
+          onclick="navigateWithAccount('gacha.html')"
+          class="px-2 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/70 text-amber-300 text-[10px] font-bold transition"
+          title="ไปหน้าตู้กาชา"
+        >
+          ⚡ กาชา
+        </button>
+      </div>
+    </header>
+
+    <section class="relative z-10 px-3.5 pt-2.5 pb-2.5 bg-gradient-to-b from-slate-900/90 to-slate-950/75 border-b border-slate-800/90">
+      <div class="mb-2.5 bg-slate-900/95 border border-amber-400/40 rounded-xl px-3 py-2 flex items-center justify-between gap-2 shadow-inner">
+        <div>
+          <div class="text-[10px] font-game font-bold text-amber-300 tracking-wider uppercase">TEAM POWER</div>
+          <div id="teamTotalPower" class="font-game font-black text-lg sm:text-xl text-white leading-tight drop-shadow-[0_0_8px_rgba(251,191,36,0.45)]">
+            0
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 text-right">
+          <div>
+            <div class="text-[10px] font-bold text-emerald-400">HP รวม</div>
+            <div id="teamTotalHp" class="font-game font-extrabold text-xs sm:text-sm text-emerald-200">0</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold text-rose-400">ATK รวม</div>
+            <div id="teamTotalAtk" class="font-game font-extrabold text-xs sm:text-sm text-rose-200">0</div>
+          </div>
+          <div class="bg-slate-800/90 border border-sky-400/40 rounded-lg px-2 py-1 text-center">
+            <div class="text-[9px] text-sky-300 font-bold">ในทีม</div>
+            <div id="teamCountLabel" class="font-game font-black text-xs text-white">0/3</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="teamSlotsGrid" class="grid grid-cols-3 gap-2"></div>
+    </section>
+
+    <section class="relative z-10 flex-1 min-h-0 flex flex-col px-3.5 pt-2.5 pb-2">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-1.5">
+          <h2 class="text-xs sm:text-sm font-extrabold text-white">ตัวละครที่มีอยู่</h2>
+          <span id="rosterCountBadge" class="text-[10px] font-game font-bold px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
+            0 ตัว
+          </span>
+        </div>
+        <button type="button" id="charFilterBtn" class="text-[11px] font-bold px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-100 whitespace-nowrap">🔍 ค้นหา</button>
+        <div id="activeSlotHint" class="text-[10px] font-bold text-sky-300">
+          เป้าหมาย: ช่องที่ 1
+        </div>
+      </div>
+
+      <div id="rarityFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
+        <button data-filter="All" onclick="setRarityFilter('All')" class="filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold border transition whitespace-nowrap">
+          ทั้งหมด
+        </button>
+        <button data-filter="Normal" onclick="setRarityFilter('Normal')" class="filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold border transition whitespace-nowrap">
+          ● Normal
+        </button>
+        <button data-filter="Rare" onclick="setRarityFilter('Rare')" class="filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold border transition whitespace-nowrap">
+          ● Rare
+        </button>
+        <button data-filter="Epic" onclick="setRarityFilter('Epic')" class="filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold border transition whitespace-nowrap">
+          ● Epic
+        </button>
+        <button data-filter="Legendary" onclick="setRarityFilter('Legendary')" class="filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold border transition whitespace-nowrap">
+          ● Legendary
+        </button>
+      </div>
+
+      <div id="ownedRosterGrid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-3 gap-2 content-start pb-2"></div>
+    </section>
+
+    <footer class="relative z-20 px-3.5 py-2.5 bg-slate-950/95 border-t border-slate-800 flex items-center gap-2">
+      <button
+        onclick="clearAllSlots()"
+        class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs transition"
+      >
+        ล้างทีม
+      </button>
+      <button
+        onclick="saveTeamOnly()"
+        class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-300/60 text-white font-extrabold text-xs shadow transition"
+      >
+        บันทึกทีม
+      </button>
+      <button
+        id="goBattleBtn"
+        onclick="saveAndGoBattle()"
+        class="battle-btn-glow flex-1 py-3 rounded-2xl text-white font-extrabold text-sm flex items-center justify-center gap-1.5"
+      >
+        <span>บันทึก & ไปหน้าสู้</span>
+        <span class="font-game text-[10px]">▶</span>
+      </button>
+    </footer>
+
+    <!-- Modal ดูสกิลและค่าสถานะแบบละเอียด -->
+    <div id="charDetailModal" class="hidden absolute inset-0 z-50 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-3.5">
+      <div class="w-full max-w-[390px] bg-slate-900 border-2 border-cyan-400/75 rounded-2xl p-4 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto no-scrollbar">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base">📜</span>
+            <h3 class="text-sm font-extrabold text-cyan-300">สกิล & ค่าสถานะตามดาว</h3>
+          </div>
+          <button onclick="closeCharDetailModal()" class="w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕</button>
+        </div>
+
+        <div id="charDetailBody" class="space-y-3 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- Modal อัปเกรดดาว 1★ - 7★ -->
+    <div id="starUpgradeModal" class="hidden absolute inset-0 z-50 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-3.5">
+      <div class="w-full max-w-[385px] bg-slate-900 border-2 border-amber-400/80 rounded-2xl p-4 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto no-scrollbar">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base">🌟</span>
+            <h3 class="text-sm font-extrabold text-amber-300">ปลุกพลังอัปเกรดดาว (สูงสุด Lv.50 • 7★)</h3>
+          </div>
+          <button onclick="closeStarUpgradeModal()" class="w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕</button>
+        </div>
+
+        <div id="starUpgradeBody" class="space-y-3 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- Modal สร้างตัวละครด่วน -->
+    <div id="addCharModal" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[360px] bg-slate-900 border-2 border-amber-400/75 rounded-2xl p-4 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h3 class="text-sm font-extrabold text-amber-300">+ เพิ่มตัวละครเข้าไอดี (Lv.1)</h3>
+          <button onclick="closeAddCharModal()" class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 text-xs font-bold">✕</button>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label class="block text-slate-400 mb-1">ชื่อตัวละคร</label>
+            <input id="customCharName" type="text" placeholder="เช่น Super Saiyan Goku" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-slate-400 mb-1">ระดับความหายาก</label>
+              <select id="customCharRarity" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-white font-semibold">
+                <option value="Normal">Normal (สีเทา)</option>
+                <option value="Rare">Rare (สีฟ้า)</option>
+                <option value="Epic">Epic (สีม่วง)</option>
+                <option value="Legendary" selected>Legendary (สีทอง)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">จำนวนดาวเริ่มต้น (1-7)</label>
+              <select id="customCharStars" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-white font-semibold">
+                <option value="1">★ (1 ดาว)</option>
+                <option value="2">★★ (2 ดาว)</option>
+                <option value="3" selected>★★★ (3 ดาว)</option>
+                <option value="4">★★★★ (4 ดาว)</option>
+                <option value="5">★★★★★ (5 ดาว)</option>
+                <option value="6">★★★★★★ (6 ดาวแดง)</option>
+                <option value="7">★★★★★★★ (7 ดาวสูงสุด)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-400 mb-1">อัปโหลดรูป PNG ตัวละคร</label>
+            <input id="customCharPngInput" type="file" accept="image/png,image/webp,image/jpeg" onchange="handleCustomCharFile(event)" class="w-full text-[11px] text-slate-300 bg-slate-800 border border-slate-700 rounded-xl p-2" />
+          </div>
+
+          <div class="flex items-center gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
+            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 overflow-hidden flex items-center justify-center flex-shrink-0">
+              <img id="customCharPreviewImg" src="" alt="Preview" class="w-full h-full object-cover hidden" />
+              <span id="customCharPreviewPlaceholder" class="text-[10px] text-slate-500">PNG</span>
+            </div>
+            <div class="text-[11px] text-slate-300">
+              ตัวละครใหม่จะบันทึกแยกไว้ในไอดีปัจจุบันและอัปดาวสูงสุด 7★ ได้ครับ
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button onclick="closeAddCharModal()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">
+            ยกเลิก
+          </button>
+          <button onclick="createCustomCharacter()" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">
+            เพิ่มเข้าไอดี
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastBanner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/95 border border-emerald-400 text-emerald-200 text-xs font-bold shadow-2xl whitespace-nowrap">
+      บันทึกทีมเรียบร้อยแล้ว
+    </div>
+  </div>
+
+  <script>
+    const CHARACTER_DB_URL = 'characters_db.json';
+    const REALTIME_POLL_MS = 2000;
+    const MAX_STAR_LEVEL = 7;
+    const MAX_CHAR_LEVEL = 50;
+    const MAX_DUPLICATE_CARDS = 100;
+
+    function getExpForNextLevel(level) {
+      const lv = Math.max(1, Math.floor(Number(level) || 1));
+      return Math.round(100 * Math.pow(lv, 1.35) + (lv - 1) * 50);
+    }
+
+    function getCharacterExpView(charObj, maxLevel = MAX_CHAR_LEVEL) {
+      const lv = Math.max(1, Math.min(maxLevel, Math.floor(Number(charObj?.lv ?? charObj?.level) || 1)));
+      const isMaxLv = lv >= maxLevel;
+
+      if (isMaxLv) {
+        return {
+          lv,
+          isMaxLv: true,
+          isNearUp: false,
+          currentExp: 0,
+          requiredExp: 1,
+          remainingExp: 0,
+          percent: 100,
+          compactLabel: 'MAX LV',
+          ratioText: 'MAX LV',
+          remainText: 'ถึงเลเวลสูงสุดแล้ว (Lv.50)'
+        };
+      }
+
+      const rawNext = Number(charObj?.nextExp ?? charObj?.maxExp);
+      const requiredExp = Math.max(1, Number.isFinite(rawNext) && rawNext > 0 ? Math.round(rawNext) : getExpForNextLevel(lv));
+      const currentExp = Math.max(0, Math.min(requiredExp, Math.floor(Number(charObj?.exp) || 0)));
+      const remainingExp = Math.max(0, requiredExp - currentExp);
+      const percent = Math.max(0, Math.min(100, Math.round((currentExp / requiredExp) * 100)));
+      const isNearUp = percent >= 85 && percent < 100;
+
+      return {
+        lv,
+        isMaxLv: false,
+        isNearUp,
+        currentExp,
+        requiredExp,
+        remainingExp,
+        percent,
+        compactLabel: `${currentExp.toLocaleString()}/${requiredExp.toLocaleString()} (${percent}%)`,
+        ratioText: `${currentExp.toLocaleString()} / ${requiredExp.toLocaleString()} (${percent}%)`,
+        remainText: isNearUp ? `ใกล้เลเวลอัป! อีก ${remainingExp.toLocaleString()} EXP` : `อีก ${remainingExp.toLocaleString()} EXP`
+      };
+    }
+
+    function pickHigherExpProgress(a, b) {
+      const lvA = Math.max(1, Math.min(MAX_CHAR_LEVEL, Math.floor(Number(a?.lv ?? a?.level) || 1)));
+      const lvB = Math.max(1, Math.min(MAX_CHAR_LEVEL, Math.floor(Number(b?.lv ?? b?.level) || 1)));
+      if (lvA !== lvB) return lvA > lvB ? a : b;
+      const expA = Math.max(0, Math.floor(Number(a?.exp) || 0));
+      const expB = Math.max(0, Math.floor(Number(b?.exp) || 0));
+      return expA >= expB ? a : b;
+    }
+
+    const BUILTIN_CHARACTER_DB = {
+      char_001: {
+        id: 'char_001',
+        name: 'Son Goku',
+        title: 'Saiyan Raised on Earth',
+        rarity: 'Epic',
+        rarity_color: '#a855f7',
+        rps_type: 'rock',
+        base_stats: { hp: 1500, atk: 3000, def: 1500, crit_rate_pct: 15, crit_dmg_mult: 1.5 },
+        sprites: { portrait: 'assets/characters/char_001/portrait.png' },
+        status: {
+          guard: { enabled: true, damage_reduction_pct: 30 },
+          hurt: { enabled: true, reaction: 'stagger', ki_gain_on_hit: 45 },
+          dodge: { enabled: true, evade_rate_pct: 20, style: 'afterimage' }
+        },
+        special_skills: [
+          {
+            name: 'Saiyan Instinct',
+            type: 'passive',
+            trigger: 'on_low_hp',
+            description: 'เมื่อ HP ≤ 40% เพิ่ม ATK +200% และ เพิ่ม Crit Rate +50%'
+          }
+        ],
+        attacks: {
+          normal: { name: 'Meteor Rush', multiplier: 1, ki_cost: 0 },
+          super: { name: 'Kamehameha', multiplier: 2.5, ki_cost: 6 },
+          ultra_super: { name: 'Spirit Bomb', multiplier: 4.8, ki_cost: 12 }
+        }
+      }
+    };
+
+    let characterDbMap = { ...BUILTIN_CHARACTER_DB };
+    let lastDbSnapshot = JSON.stringify(BUILTIN_CHARACTER_DB);
+    let isFetchingDb = false;
+
+    function normalizeDbJsonPayload(json) {
+      if (!json || typeof json !== 'object') return null;
+      if (!Array.isArray(json)) return json;
+      const map = {};
+      json.forEach((entry, idx) => {
+        if (entry && typeof entry === 'object') {
+          const key = String(entry.id || entry.charId || `char_${idx + 1}`).trim();
+          map[key] = entry;
+        }
+      });
+      return map;
+    }
+
+    async function loadExternalCharacterDb(showToastMsg = false) {
+      if (isFetchingDb) return;
+      isFetchingDb = true;
+      try {
+        const cacheBuster = `${CHARACTER_DB_URL}?t=${Date.now()}`;
+        const res = await fetch(cacheBuster, { cache: 'no-store' });
+        if (!res.ok) {
+          if (showToastMsg) showToast(`ไม่พบไฟล์ ${CHARACTER_DB_URL}`);
+          return;
+        }
+        const rawJson = await res.json();
+        const normalized = normalizeDbJsonPayload(rawJson);
+        if (!normalized) return;
+
+        const nextSnapshot = JSON.stringify(normalized);
+        const changed = nextSnapshot !== lastDbSnapshot;
+        lastDbSnapshot = nextSnapshot;
+        characterDbMap = { ...normalized };
+
+        if (changed || showToastMsg) {
+          syncFromAccountNow(false);
+          if (state.detailCharId) {
+            renderCharDetailModalContent();
+          }
+          if (state.upgradingCharId) {
+            renderStarUpgradeModalContent();
+          }
+        }
+
+        if (showToastMsg) {
+          showToast(`อัปเดตคำอธิบายจาก ${CHARACTER_DB_URL} แล้ว`);
+        }
+      } catch (_) {
+        if (showToastMsg) showToast(`ดึงข้อมูลจาก ${CHARACTER_DB_URL} ไม่สำเร็จ`);
+      } finally {
+        isFetchingDb = false;
+      }
+    }
+
+    function findDbTemplate(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const candidates = [raw.id, raw.charId, raw.characterId].filter(Boolean);
+      for (const k of candidates) {
+        if (characterDbMap[k]) return characterDbMap[k];
+      }
+      const lowerName = String(raw.name || raw.charName || '').trim().toLowerCase();
+      if (lowerName) {
+        const byName = Object.values(characterDbMap).find(
+          (item) => item && String(item.name || '').trim().toLowerCase() === lowerName
+        );
+        if (byName) return byName;
+      }
+      return null;
+    }
+
+    function formatRpsBadge(rpsType) {
+      const key = String(rpsType || '').toLowerCase();
+      if (key === 'rock') return { label: '✊ ROCK (ค้อน)', cls: 'bg-rose-500/20 text-rose-200 border-rose-400/50' };
+      if (key === 'paper') return { label: '✋ PAPER (กระดาษ)', cls: 'bg-sky-500/20 text-sky-200 border-sky-400/50' };
+      if (key === 'scissors') return { label: '✌️ SCISSORS (กรรไกร)', cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50' };
+      return null;
+    }
+
+    function clampDuplicateCount(rawCount) {
+      const n = Math.floor(Number(rawCount));
+      if (!Number.isFinite(n) || n < 1) return 1;
+      return Math.min(MAX_DUPLICATE_CARDS, n);
+    }
+
+    function getWinkStarSvg() {
+      return `
+        <svg class="card-wink-star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1.5 L14.4 9.6 L22.5 12 L14.4 14.4 L12 22.5 L9.6 14.4 L1.5 12 L9.6 9.6 Z" fill="#ffffff"/>
+          <circle cx="12" cy="12" r="2.2" fill="#fef08a"/>
+        </svg>
+      `;
+    }
+
+    function getGlossyEffectOverlayHtml() {
+      return `
+        <div class="star-7-gloss-overlay" aria-hidden="true">
+          <div class="star-7-gloss-beam"></div>
+          <div class="star-7-gloss-glint"></div>
+          <div class="card-wink-runner">${getWinkStarSvg()}</div>
+          <div class="card-wink-runner card-wink-runner--slow">${getWinkStarSvg()}</div>
+        </div>
+      `;
+    }
+
+    function getCardWinkOverlayHtml(delaySec = 0) {
+      return `
+        <div class="all-card-wink-layer" aria-hidden="true">
+          <div class="all-card-wink-runner" style="animation-delay: -${delaySec}s;">${getWinkStarSvg()}</div>
+        </div>
+      `;
+    }
+
+    const ACCOUNTS_REGISTRY_KEY = 'db_rpg_accounts_list';
+    const ACTIVE_ACCOUNT_KEY = 'db_rpg_account';
+    const ROSTER_KEY = 'db_rpg_owned_roster';
+    const TEAM_KEY = 'db_rpg_team';
+    const SAVE_KEY = 'db_rpg_save';
+    const MEDALS_KEY = 'db_rpg_char_medals';
+    const ACCOUNT_DATA_PREFIX = 'db_rpg_account_data_';
+
+    const STAR_UPGRADE_TABLE = {
+      1: {
+        reqLv: 5,
+        costDupesToNext: 1,
+        costMedalsToNext: 1,
+        statBonusPct: 0,
+        kiStartBonus: 0,
+        critRateBonus: 0,
+        critDmgBonus: 0,
+        dodgeBonus: 0,
+        ultraMultBonus: 0,
+        perkTitle: 'ฐาน 1 ดาว (1★ Base)',
+        perkDesc: 'ค่าสถานะพื้นฐาน 1 ดาว (เลเวลสูงสุด Lv.50)'
+      },
+      2: {
+        reqLv: 10,
+        costDupesToNext: 1,
+        costMedalsToNext: 2,
+        statBonusPct: 15,
+        kiStartBonus: 50,
+        critRateBonus: 3,
+        critDmgBonus: 0,
+        dodgeBonus: 0,
+        ultraMultBonus: 0,
+        perkTitle: 'ปลุกพลังขั้นที่ 2 (+15% HP/ATK/DEF)',
+        perkDesc: 'เริ่มสู้ KI +50 และ Crit Rate +3%'
+      },
+      3: {
+        reqLv: 18,
+        costDupesToNext: 2,
+        costMedalsToNext: 3,
+        statBonusPct: 32,
+        kiStartBonus: 100,
+        critRateBonus: 6,
+        critDmgBonus: 0.12,
+        dodgeBonus: 0,
+        ultraMultBonus: 0,
+        perkTitle: 'ปลุกพลังขั้นที่ 3 (+32% HP/ATK/DEF)',
+        perkDesc: 'เริ่มสู้ KI +100, Crit Rate +6%, Crit DMG +12%'
+      },
+      4: {
+        reqLv: 26,
+        costDupesToNext: 2,
+        costMedalsToNext: 5,
+        statBonusPct: 52,
+        kiStartBonus: 150,
+        critRateBonus: 9,
+        critDmgBonus: 0.18,
+        dodgeBonus: 4,
+        ultraMultBonus: 0,
+        perkTitle: 'ปลุกพลังขั้นที่ 4 (+52% HP/ATK/DEF)',
+        perkDesc: 'เริ่มสู้ KI +150, Crit Rate +9%, Crit DMG +18%, หลบหลีก +4%'
+      },
+      5: {
+        reqLv: 35,
+        costDupesToNext: 3,
+        costMedalsToNext: 8,
+        statBonusPct: 75,
+        kiStartBonus: 200,
+        critRateBonus: 12,
+        critDmgBonus: 0.25,
+        dodgeBonus: 6,
+        ultraMultBonus: 0.12,
+        perkTitle: 'ปลุกพลังขั้นที่ 5 (+75% HP/ATK/DEF)',
+        perkDesc: 'เริ่มสู้ KI +200, Crit +12%, Crit DMG +25%, ท่าใหญ่ (Ultra) +12%'
+      },
+      6: {
+        reqLv: 45,
+        costDupesToNext: 4,
+        costMedalsToNext: 12,
+        statBonusPct: 100,
+        kiStartBonus: 260,
+        critRateBonus: 16,
+        critDmgBonus: 0.38,
+        dodgeBonus: 8,
+        ultraMultBonus: 0.22,
+        perkTitle: 'ซูเปอร์ปลุกพลัง 6★ แดง (+100% HP/ATK/DEF)',
+        perkDesc: 'เริ่มสู้ KI +260, Crit +16%, Crit DMG +38%, หลบ +8%, ท่าใหญ่ +22%'
+      },
+      7: {
+        reqLv: 50,
+        costDupesToNext: 0,
+        costMedalsToNext: 0,
+        statBonusPct: 130,
+        kiStartBonus: 320,
+        critRateBonus: 22,
+        critDmgBonus: 0.55,
+        dodgeBonus: 12,
+        ultraMultBonus: 0.35,
+        perkTitle: 'ขีดสุดแห่งพลัง 7★ รุ้ง (+130% HP/ATK/DEF)',
+        perkDesc: 'ปลดล็อกขั้นสูงสุด! เริ่มสู้ KI +320, Crit +22%, Crit DMG +55%, หลบ +12%, ท่าใหญ่ +35%'
+      }
+    };
+
+    function getStarTierInfo(stars) {
+      const s = Math.min(MAX_STAR_LEVEL, Math.max(1, Math.floor(Number(stars) || 1)));
+      return STAR_UPGRADE_TABLE[s] || STAR_UPGRADE_TABLE[1];
+    }
+
+    function formatStarVisual(stars) {
+      const s = Math.min(MAX_STAR_LEVEL, Math.max(1, Math.floor(Number(stars) || 1)));
+      if (s === 7) return `<span class="text-rose-400 font-black drop-shadow-[0_0_4px_rgba(251,191,36,0.9)]">★7 MAX</span>`;
+      if (s === 6) return `<span class="text-orange-400 font-extrabold">★6</span>`;
+      return `<span class="text-amber-300 font-bold">${'★'.repeat(s)}</span>`;
+    }
+
+    const RARITY_META = {
+      Normal: { label: 'Normal', color: '#94a3b8', mult: 1.0, badgeClass: 'rarity-badge-Normal', borderClass: 'rarity-border-Normal', pillActive: 'bg-slate-600 text-white border-slate-300', pillIdle: 'bg-slate-900/80 text-slate-300 border-slate-700' },
+      Rare: { label: 'Rare', color: '#38bdf8', mult: 1.0, badgeClass: 'rarity-badge-Rare', borderClass: 'rarity-border-Rare', pillActive: 'bg-sky-600 text-white border-sky-200', pillIdle: 'bg-slate-900/80 text-sky-300 border-sky-800/70' },
+      Epic: { label: 'Epic', color: '#a855f7', mult: 1.0, badgeClass: 'rarity-badge-Epic', borderClass: 'rarity-border-Epic', pillActive: 'bg-purple-600 text-white border-purple-200', pillIdle: 'bg-slate-900/80 text-purple-300 border-purple-800/70' },
+      Legendary: { label: 'Legendary', color: '#f59e0b', mult: 1.0, badgeClass: 'rarity-badge-Legendary', borderClass: 'rarity-border-Legendary', pillActive: 'bg-amber-400 text-slate-950 border-amber-100', pillIdle: 'bg-slate-900/80 text-amber-300 border-amber-800/70' }
+    };
+
+    function formatSpecialSkillSummary(sp, idx = 0) {
+      const fx = sp?.effects && typeof sp.effects === 'object' ? sp.effects : {};
+      const explicitDesc = String(
+        sp?.description ?? sp?.desc ?? sp?.effect ?? sp?.detail ?? fx.description ?? ''
+      ).trim();
+
+      if (explicitDesc) {
+        return explicitDesc;
+      }
+
+      const trigger = String(sp?.trigger || fx.trigger || 'none').trim();
+      const effectType = String(sp?.effect_type || fx.effect_type || '').trim();
+      const targetName = String(sp?.target_char_name || sp?.condition_char_name || fx.target_char_name || '').trim();
+      const delayTurns = Math.max(0, Number(sp?.delay_turns ?? fx.delay_turns ?? 0));
+      const durationTurns = Math.max(0, Number(sp?.duration_turns ?? sp?.effect_duration_turns ?? fx.duration_turns ?? fx.effect_duration_turns ?? 0));
+      const hpThreshold = Number(sp?.hp_threshold_pct ?? fx.hp_threshold_pct ?? 40);
+      const valuePct = Number(sp?.value_pct ?? fx.atk_boost_pct ?? fx.value_pct ?? 0);
+      const healHpPct = Number(sp?.heal_hp_pct ?? fx.heal_hp_pct ?? 0);
+      const critBonusPct = Number(sp?.crit_bonus_pct ?? fx.crit_rate_bonus_pct ?? fx.crit_bonus_pct ?? 0);
+      const critDmgBonus = Number(sp?.crit_dmg_bonus ?? fx.crit_dmg_bonus ?? 0);
+      const kiGain = Number(sp?.ki_gain ?? fx.ki_gain ?? 0);
+      const enemyHpDmgPct = Number(sp?.enemy_hp_dmg_pct ?? fx.enemy_hp_dmg_pct ?? 0);
+      const transformToId = String(sp?.transform_to_id ?? fx.transform_to_id ?? '').trim();
+      const maxTriggers = Math.max(0, Number(sp?.max_triggers ?? fx.max_triggers ?? 0));
+
+      const triggerMap = {
+        on_turn_start: 'เมื่อเริ่มต้นเทิร์น',
+        on_low_hp: `เมื่อ HP ≤ ${hpThreshold}%`,
+        on_hit: 'เมื่อถูกโจมตี',
+        on_attack: 'เมื่อโจมตี',
+        on_super_attack: 'เมื่อใช้ท่าไม้ตาย',
+        on_dodge: 'เมื่อหลบหลีกสำเร็จ',
+        on_ko: 'เมื่อ HP หมด',
+        on_ally_name_in_team: `เมื่อมี "${targetName || 'พวกพ้อง'}" ในทีม`,
+        on_ally_name_ko: `เมื่อ "${targetName || 'พวกพ้อง'}" ในทีมถูก KO`,
+        on_last_ally_alive: delayTurns > 0 ? `เมื่อเหลือคนสุดท้ายครบ ${delayTurns} เทิร์น` : 'เมื่อเหลือคนสุดท้าย',
+        on_first_attacker: 'เมื่อโจมตีเป็นคนแรก',
+        on_last_attacker: 'เมื่อโจมตีเป็นคนสุดท้าย',
+        on_enemy_count_1: 'เมื่อเหลือศัตรู 1 คน',
+        on_enemy_count_2: 'เมื่อเหลือศัตรู 2 คน',
+        on_enemy_count_3: 'เมื่อเหลือศัตรู 3 คน'
+      };
+
+      const parts = [];
+      if (triggerMap[trigger]) parts.push(triggerMap[trigger]);
+      if (valuePct > 0) {
+        if (effectType === 'dodge_rate_boost') parts.push(`เพิ่มอัตราการหลบหลีก +${valuePct}%`);
+        else if (effectType === 'counter_ki') parts.push(`ลดดาเมจที่ได้รับ ${valuePct}%`);
+        else parts.push(`เพิ่ม ATK +${valuePct}%`);
+      }
+      if (critBonusPct > 0) parts.push(`เพิ่ม Crit Rate +${critBonusPct}%`);
+      if (critDmgBonus > 0) parts.push(`เพิ่ม Crit DMG +${critDmgBonus}x`);
+      if (healHpPct > 0) parts.push(`ฟื้นฟู HP +${healHpPct}%`);
+      if (kiGain > 0) parts.push(`ฟื้นฟู Ki +${kiGain}`);
+      if (enemyHpDmgPct > 0) parts.push(`ลดเลือดศัตรู ${enemyHpDmgPct}%`);
+      if (transformToId) parts.push(`กลายร่างเป็น ${transformToId}`);
+      if (durationTurns > 0) parts.push(`เป็นเวลา ${durationTurns} เทิร์น`);
+      if (maxTriggers > 0) parts.push(`สูงสุด ${maxTriggers} ครั้งต่อการสู้`);
+
+      return parts.join(' และ ') || `สกิลพิเศษลำดับที่ ${idx + 1}`;
+    }
+
+    function extractSkillArray(source) {
+      if (!source || typeof source !== 'object') return [];
+      const keys = ['special_skills', 'specialSkills', 'skills', 'passives', 'active_skills', 'activeSkills'];
+      const collected = [];
+      for (const k of keys) {
+        if (Array.isArray(source[k])) {
+          source[k].forEach((item) => {
+            if (item && typeof item === 'object') collected.push(item);
+          });
+        }
+      }
+      return collected;
+    }
+
+    function buildCharacterAttacksAndSpecials(raw, dbSpec, charObj) {
+      const atkSource = dbSpec?.attacks && Object.keys(dbSpec.attacks).length > 0
+        ? dbSpec.attacks
+        : (raw?.attacks || {});
+
+      const ultraBonusMult = Number(charObj?.starUltraMultBonus || 0);
+      const atkVal = Number(charObj?.atk || 1000);
+
+      const attackDefs = [
+        {
+          key: 'normal',
+          tag: 'NORMAL',
+          badgeStyle: 'bg-sky-500/20 text-sky-300 border-sky-400/40',
+          fallbackName: 'Meteor Rush',
+          fallbackMult: 1,
+          fallbackKi: 0,
+          roleLabel: 'ท่าโจมตีปกติ'
+        },
+        {
+          key: 'super',
+          tag: 'SUPER',
+          badgeStyle: 'bg-purple-500/20 text-purple-300 border-purple-400/40',
+          fallbackName: 'Super Attack',
+          fallbackMult: 2.5,
+          fallbackKi: 6,
+          roleLabel: 'ท่าไม้ตายซูเปอร์'
+        },
+        {
+          key: 'ultra_super',
+          tag: 'ULTRA',
+          badgeStyle: 'bg-amber-500/25 text-amber-200 border-amber-400/50',
+          fallbackName: 'Ultra Super',
+          fallbackMult: 4.8,
+          fallbackKi: 12,
+          roleLabel: 'ท่าใหญ่สุดยอด'
+        }
+      ];
+
+      const attackMoves = attackDefs.map((def) => {
+        const entry = atkSource?.[def.key] || {};
+        const baseMult = Number(entry.multiplier ?? entry.powerMult ?? entry.mult ?? def.fallbackMult);
+        const mult = def.key === 'ultra_super' ? Number((baseMult + ultraBonusMult).toFixed(2)) : baseMult;
+        const kiCost = Number(entry.ki_cost ?? entry.kiCost ?? def.fallbackKi);
+        const moveName = String(entry.name || def.fallbackName).trim();
+
+        // คำอธิบายท่าชาร์จบนการ์ด
+        const charge = dbSpec?.attacks?.super || {};
+        const pct = Number(charge.charge_pct) || 0, max = Number(charge.charge_max || 3);
+        let note = '';
+        if (pct > 0 && def.key === 'super') {
+          note = `⚡ ท่าชาร์จ: ไม่สร้างดาเมจ แต่สะสม 1 สแต็ค (ท่าใหญ่แรงขึ้น ${pct}% ต่อสแต็ค) และป้องกันตัวระหว่างชาร์จ`;
+        } else if (pct > 0 && def.key === 'ultra_super') {
+          note = `⚡ ใช้สแต็คที่สะสมทั้งหมด ครบ ${max} สแต็ค: มีคัตซีน FULL POWER`
+            + (dbSpec?.id === 'char_025' ? ' โจมตีโดน 100% และศัตรูสวนกลับไม่ได้' : '');
+        }
+
+        return {
+          note,
+          isCharge: pct > 0 && def.key === 'super',
+          key: def.key,
+          tag: def.tag,
+          badgeStyle: def.badgeStyle,
+          roleLabel: def.roleLabel,
+          name: moveName,
+          kiCost,
+          multiplier: mult,
+          estDmg: Math.round(atkVal * mult),
+          hasUltraStarBonus: def.key === 'ultra_super' && ultraBonusMult > 0,
+          ultraStarBonusPct: Math.round(ultraBonusMult * 100)
+        };
+      });
+
+      const dbSkills = extractSkillArray(dbSpec);
+      const rawSkills = extractSkillArray(raw);
+      const mergedRawSkills = [];
+      const seenNames = new Set();
+
+      const candidateList = dbSkills.length > 0 ? dbSkills : rawSkills;
+      candidateList.forEach((sp, idx) => {
+        const normName = String(sp.name || sp.skillName || `สกิลพิเศษ ${idx + 1}`).trim().toLowerCase();
+        if (seenNames.has(normName)) return;
+        seenNames.add(normName);
+        mergedRawSkills.push(sp);
+      });
+
+      const specialSkills = mergedRawSkills.map((sp, idx) => ({
+        name: String(sp.name || sp.skillName || `สกิลพิเศษ ${idx + 1}`).trim(),
+        type: String(sp.type || 'passive').toUpperCase(),
+        trigger: String(sp.trigger || 'none'),
+        description: formatSpecialSkillSummary(sp, idx)
+          + (Number(sp.ext?.teamMaxHp) > 0 ? ` • เพิ่มหลอดเลือดสูงสุดทั้งทีม +${Number(sp.ext.teamMaxHp)}%` : '')
+      }));
+
+      return { attackMoves, specialSkills };
+    }
+
+    function normalizeRarityForTeam(rawRarity) {
+      if (!rawRarity) return 'Rare';
+      if (RARITY_META[rawRarity]) return rawRarity;
+      const key = String(rawRarity).trim().toLowerCase();
+      if (key === 'ur' || key === 'legendary' || key === 'lr') return 'Legendary';
+      if (key === 'ssr' || key === 'epic' || key === 'sr') return 'Epic';
+      if (key === 'rare' || key === 'r') return 'Rare';
+      if (key === 'normal' || key === 'n' || key === 'common') return 'Normal';
+      return 'Rare';
+    }
+
+    function parseJsonSafe(raw) {
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch (_) { return null; }
+    }
+
+    function getAccountStorageKey(accountId) {
+      if (!accountId) return null;
+      return `${ACCOUNT_DATA_PREFIX}${encodeURIComponent(String(accountId).trim())}`;
+    }
+
+    function resolveActiveAccountId() {
+      const params = new URLSearchParams(window.location.search);
+      const qAcc = params.get('accountId') || params.get('uid') || params.get('userId');
+      if (qAcc && String(qAcc).trim()) return String(qAcc).trim();
+
+      const active = parseJsonSafe(localStorage.getItem(ACTIVE_ACCOUNT_KEY));
+      if (active && typeof active === 'object') {
+        const idVal = active.accountId || active.uid || active.userId || active.id;
+        if (idVal && String(idVal).trim()) return String(idVal).trim();
+      }
+
+      const save = parseJsonSafe(localStorage.getItem(SAVE_KEY));
+      if (save && typeof save === 'object' && save.accountId) {
+        return String(save.accountId).trim();
+      }
+
+      return null;
+    }
+
+    function navigateWithAccount(targetPage) {
+      if (!state.accountId) {
+        window.location.href = targetPage;
+        return;
+      }
+      const sep = targetPage.includes('?') ? '&' : '?';
+      window.location.href = `${targetPage}${sep}accountId=${encodeURIComponent(state.accountId)}`;
+    }
+
+    function buildDefaultPortraitDataUrl(charId, rarity, name) {
+      const cleanId = String(charId || '').toLowerCase();
+      const colorMap = {
+        char_001: { bg: '#1e3a8a', skin: '#fed7aa', suit: '#f97316' },
+        char_002: { bg: '#064e3b', skin: '#4ade80', suit: '#7e22ce' },
+        char_003: { bg: '#7c2d12', skin: '#fed7aa', suit: '#ea580c' },
+        char_004: { bg: '#172554', skin: '#fed7aa', suit: '#1d4ed8' },
+        char_006: { bg: '#450a0a', skin: '#fed7aa', suit: '#991b1b' },
+        npc_1: { bg: '#14532d', skin: '#86efac', suit: '#15803d' }
+      };
+      const pal = colorMap[cleanId] || { bg: '#1e293b', skin: '#fed7aa', suit: '#f97316' };
+      const rim = (RARITY_META[rarity] || RARITY_META.Rare).color;
+      const initial = String(name || '?').trim().slice(0, 1).toUpperCase();
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+          <rect width="96" height="96" fill="${pal.bg}"/>
+          <circle cx="48" cy="48" r="36" fill="${rim}" opacity="0.22"/>
+          <path d="M22 92 C24 68, 72 68, 74 92 Z" fill="${pal.suit}"/>
+          <rect x="41" y="56" width="14" height="12" rx="4" fill="${pal.skin}"/>
+          <circle cx="48" cy="42" r="18" fill="${pal.skin}"/>
+          <text x="48" y="84" text-anchor="middle" font-size="14" font-weight="bold" fill="#f8fafc">${initial}</text>
+        </svg>
+      `.trim();
+
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    function computeTeamCharacterPower(char) {
+      const rarityMult = 1;
+      const stars = Math.min(MAX_STAR_LEVEL, Math.max(1, Number(char.stars || 1)));
+      const tierInfo = getStarTierInfo(stars);
+      const starBonus = 1 + (tierInfo.statBonusPct / 100);
+      const lv = Math.max(1, Math.min(MAX_CHAR_LEVEL, Number(char.lv ?? char.level ?? 1)));
+      const lvBonus = 1 + (lv - 1) * 0.08;
+
+      const oneStarHp = Number(char.baseOneStarHp ?? char.baseHp ?? 1500);
+      const oneStarAtk = Number(char.baseOneStarAtk ?? char.baseAtk ?? 1500);
+      const oneStarDef = Number(char.baseOneStarDef ?? char.baseDef ?? 1200);
+
+      const hp = Math.round(oneStarHp * starBonus * lvBonus);
+      const atk = Math.round(oneStarAtk * starBonus * lvBonus);
+      const def = Math.round(oneStarDef * starBonus * lvBonus);
+      const power = Math.round(
+        hp * 1.45 +
+        atk * 5.2 +
+        def * 2.1 +
+        (char.maxKi || 600) * 1.1 +
+        tierInfo.critRateBonus * 45 +
+        tierInfo.ultraMultBonus * 1200
+      );
+      return { hp, atk, def, power, tierInfo, rarityMult, lvBonus, oneStarHp, oneStarAtk, oneStarDef };
+    }
+
+    function enrichCharacter(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const dbSpec = findDbTemplate(raw);
+      const rarity = normalizeRarityForTeam(dbSpec?.rarity || raw.rarity);
+      const defaultStars = rarity === 'Legendary' ? 3 : rarity === 'Epic' ? 2 : 1;
+      const stars = Math.min(MAX_STAR_LEVEL, Math.max(1, Number(raw.stars || raw.star || defaultStars)));
+      const rawLv = Number(raw.lv ?? raw.level ?? 1);
+      const lv = Number.isNaN(rawLv) || rawLv < 1 ? 1 : Math.min(MAX_CHAR_LEVEL, Math.floor(rawLv));
+      const nextExp = Math.max(1, Number.isFinite(Number(raw.nextExp ?? raw.maxExp)) && Number(raw.nextExp ?? raw.maxExp) > 0
+        ? Math.round(Number(raw.nextExp ?? raw.maxExp))
+        : getExpForNextLevel(lv));
+      const exp = Math.max(0, Math.min(nextExp, Math.floor(Number(raw.exp ?? 0))));
+
+      const oneStarStats = dbSpec?.base_stats || raw.base_stats || raw.baseStats || {};
+      const baseOneStarHp = Number(oneStarStats.hp ?? raw.baseOneStarHp ?? raw.baseHp ?? 1500);
+      const baseOneStarAtk = Number(oneStarStats.atk ?? raw.baseOneStarAtk ?? raw.baseAtk ?? 1500);
+      const baseOneStarDef = Number(oneStarStats.def ?? raw.baseOneStarDef ?? raw.baseDef ?? 1200);
+      const maxKi = Number(dbSpec?.maxKi || raw.maxKi || raw.max_ki || 750);
+
+      const stats = computeTeamCharacterPower({
+        ...raw,
+        rarity,
+        stars,
+        lv,
+        baseOneStarHp,
+        baseOneStarAtk,
+        baseOneStarDef,
+        maxKi
+      });
+
+      const charId = String(dbSpec?.id || raw.id || raw.charId || raw.characterId || `char_${Math.random().toString(36).slice(2, 7)}`).trim();
+      const charName = String(dbSpec?.name || raw.name || raw.charName || charId).trim();
+      const charTitle = String(dbSpec?.title ?? raw.title ?? '').trim();
+      const rpsType = String(dbSpec?.rps_type || raw.rps_type || raw.rpsType || '').trim();
+      const statusObj = dbSpec?.status || raw.status || {};
+
+      const fallbackArt = buildDefaultPortraitDataUrl(charId, rarity, charName);
+      const portrait = raw.customPortrait || raw.portrait || raw.icon || dbSpec?.sprites?.portrait || fallbackArt;
+      const sprite = raw.customSprite || raw.sprite || portrait;
+
+      const baseCritRate = Number(oneStarStats.crit_rate_pct ?? 8);
+      const baseCritDmgMult = Number(oneStarStats.crit_dmg_mult ?? 1.5);
+      const startKi = Math.min(maxKi, Math.round(maxKi * 0.65) + stats.tierInfo.kiStartBonus);
+      const totalCritRate = baseCritRate + stats.tierInfo.critRateBonus;
+      const totalCritDmgMult = Number((baseCritDmgMult + stats.tierInfo.critDmgBonus).toFixed(2));
+      const totalCritDmgPct = Math.round(totalCritDmgMult * 100);
+
+      const guardReductionPct = statusObj?.guard?.enabled !== false ? Number(statusObj?.guard?.damage_reduction_pct ?? 0) : 0;
+      const dodgeRatePct = statusObj?.dodge?.enabled !== false ? Number(statusObj?.dodge?.evade_rate_pct ?? 0) + (stats.tierInfo.dodgeBonus || 0) : (stats.tierInfo.dodgeBonus || 0);
+      const dodgeStyle = String(statusObj?.dodge?.style || '-');
+      const kiGainOnHit = Number(statusObj?.hurt?.ki_gain_on_hit ?? 0);
+
+      const enrichedBase = {
+        id: charId,
+        charId,
+        name: charName,
+        title: charTitle,
+        rpsType,
+        lv,
+        level: lv,
+        exp,
+        nextExp,
+        maxExp: nextExp,
+        stars,
+        rarity,
+        rarityMult: stats.rarityMult,
+        lvBonusPct: Math.round((stats.lvBonus - 1) * 100),
+        count: clampDuplicateCount(raw.count || 1),
+        baseOneStarHp: stats.oneStarHp,
+        baseOneStarAtk: stats.oneStarAtk,
+        baseOneStarDef: stats.oneStarDef,
+        baseHp: stats.oneStarHp,
+        baseAtk: stats.oneStarAtk,
+        baseDef: stats.oneStarDef,
+        maxHp: stats.hp,
+        atk: stats.atk,
+        def: stats.def,
+        power: stats.power,
+        starBonusPct: stats.tierInfo.statBonusPct,
+        starKiBonus: stats.tierInfo.kiStartBonus,
+        startKi,
+        baseCritRate,
+        critRate: totalCritRate,
+        critDmgMult: totalCritDmgMult,
+        critDmgPct: totalCritDmgPct,
+        guardReductionPct,
+        dodgeRatePct,
+        dodgeStyle,
+        kiGainOnHit,
+        starCritRateBonus: stats.tierInfo.critRateBonus,
+        starCritDmgBonus: stats.tierInfo.critDmgBonus,
+        starDodgeBonus: stats.tierInfo.dodgeBonus,
+        starUltraMultBonus: stats.tierInfo.ultraMultBonus,
+        maxKi,
+        portrait,
+        sprite
+      };
+
+      const { attackMoves, specialSkills } = buildCharacterAttacksAndSpecials(raw, dbSpec, enrichedBase);
+
+      return {
+        ...enrichedBase,
+        attackMoves,
+        specialSkills
+      };
+    }
+
+    const state = {
+      accountId: null,
+      accountName: null,
+      accountLv: 0,
+      roster: [],
+      medals: {},
+      teamSlots: [null, null, null],
+      selectedSlotIndex: 0,
+      rarityFilter: 'All',
+      pendingCustomPng: null,
+      upgradingCharId: null,
+      detailCharId: null
+    };
+
+    function readAccountBundle() {
+      const accountId = resolveActiveAccountId();
+      const activeObj = parseJsonSafe(localStorage.getItem(ACTIVE_ACCOUNT_KEY)) || {};
+      const saveObj = parseJsonSafe(localStorage.getItem(SAVE_KEY)) || {};
+      const registryList = parseJsonSafe(localStorage.getItem(ACCOUNTS_REGISTRY_KEY));
+      const regObj = Array.isArray(registryList) && accountId
+        ? (registryList.find((x) => x && x.accountId === accountId) || {})
+        : {};
+
+      const perAccKey = getAccountStorageKey(accountId);
+      const perAccObj = perAccKey ? (parseJsonSafe(localStorage.getItem(perAccKey)) || {}) : {};
+
+      const matchesActive = accountId && activeObj.accountId && String(activeObj.accountId) === String(accountId);
+      const matchesSave = accountId && saveObj.accountId && String(saveObj.accountId) === String(accountId);
+
+      const merged = {
+        ...regObj,
+        ...(matchesSave ? saveObj : {}),
+        ...(matchesActive ? activeObj : (!accountId ? activeObj : {})),
+        ...perAccObj
+      };
+
+      const accountName = merged.name || merged.accountName || merged.playerName || (accountId ? `ID: ${accountId}` : 'ไอดีใหม่');
+      const accountLv = Math.max(0, Number(merged.lv ?? merged.level ?? 0) || 0);
+
+      const globalMedals = parseJsonSafe(localStorage.getItem(MEDALS_KEY)) || {};
+      const medalsMap = {
+        ...(typeof globalMedals === 'object' && globalMedals ? globalMedals : {}),
+        ...(typeof merged.medals === 'object' && merged.medals ? merged.medals : {})
+      };
+
+      let rawChars = [];
+      if (perAccKey && Object.keys(perAccObj).length > 0) {
+        rawChars = Array.isArray(perAccObj.characters)
+          ? perAccObj.characters
+          : Array.isArray(perAccObj.ownedCharacters)
+            ? perAccObj.ownedCharacters
+            : [];
+      } else if (Array.isArray(merged.characters)) {
+        rawChars = merged.characters;
+      } else if (Array.isArray(merged.ownedCharacters)) {
+        rawChars = merged.ownedCharacters;
+      } else if (matchesActive || !accountId) {
+        const directRoster = parseJsonSafe(localStorage.getItem(ROSTER_KEY));
+        if (Array.isArray(directRoster)) rawChars = directRoster;
+      }
+
+      const directRosterFallback = parseJsonSafe(localStorage.getItem(ROSTER_KEY));
+      if (Array.isArray(directRosterFallback) && directRosterFallback.length > 0) {
+        rawChars = [...rawChars, ...directRosterFallback];
+      }
+
+      let rawTeam = [null, null, null];
+      if (perAccKey && Object.keys(perAccObj).length > 0) {
+        rawTeam = Array.isArray(perAccObj.team) ? perAccObj.team.slice(0, 3) : [null, null, null];
+      } else if (Array.isArray(merged.team)) {
+        rawTeam = merged.team.slice(0, 3);
+      } else if (matchesActive || !accountId) {
+        const directTeam = parseJsonSafe(localStorage.getItem(TEAM_KEY));
+        if (Array.isArray(directTeam)) rawTeam = directTeam.slice(0, 3);
+      }
+
+      const hasAccountTeam = (perAccKey && Array.isArray(perAccObj.team)) || Array.isArray(merged.team);
+      const directTeamFallback = parseJsonSafe(localStorage.getItem(TEAM_KEY));
+      if (Array.isArray(directTeamFallback) && (matchesActive || !accountId)) {
+        const idOf = (m) => String(typeof m === 'string' ? m : (m?.id || m?.charId || m?.characterId || ''));
+        for (let i = 0; i < 3; i++) {
+          const other = directTeamFallback[i];
+          if (!other) continue;
+          if (rawTeam[i]) {
+            if (idOf(rawTeam[i]) === idOf(other)) rawTeam[i] = pickHigherExpProgress(rawTeam[i], other);
+          } else if (!hasAccountTeam) {
+            rawTeam[i] = other;
+          }
+        }
+      }
+
+      const dedupMap = new Map();
+      (Array.isArray(rawChars) ? rawChars : []).forEach((rawItem) => {
+        const enriched = enrichCharacter(rawItem);
+        if (!enriched) return;
+        if (dedupMap.has(enriched.id)) {
+          const prev = dedupMap.get(enriched.id);
+          const bestProg = pickHigherExpProgress(prev, enriched);
+          const mergedLv = Math.min(MAX_CHAR_LEVEL, Math.max(prev.lv || 1, enriched.lv || 1));
+          const mergedNextExp = Math.max(bestProg.nextExp || getExpForNextLevel(mergedLv), getExpForNextLevel(mergedLv));
+          const mergedExp = Math.min(mergedNextExp, Math.max(0, Number(bestProg.exp) || 0));
+          dedupMap.set(enriched.id, enrichCharacter({
+            ...prev,
+            ...bestProg,
+            lv: mergedLv,
+            level: mergedLv,
+            exp: mergedExp,
+            nextExp: mergedNextExp,
+            stars: Math.min(MAX_STAR_LEVEL, Math.max(prev.stars || 1, enriched.stars || 1)),
+            count: Math.max(prev.count || 1, enriched.count || 1)
+          }));
+        } else {
+          dedupMap.set(enriched.id, enriched);
+        }
+      });
+
+      const roster = Array.from(dedupMap.values());
+      const teamSlots = [null, null, null];
+      (Array.isArray(rawTeam) ? rawTeam : []).slice(0, 3).forEach((item, idx) => {
+        if (!item) return;
+        const idKey = typeof item === 'string' ? item : (item.id || item.charId || item.characterId);
+        const found = roster.find((c) => c.id === idKey || (item.name && c.name === item.name));
+        if (found) {
+          const bestProg = typeof item === 'object' ? pickHigherExpProgress(found, item) : found;
+          const itemStars = typeof item === 'object' && item.stars ? Number(item.stars) : found.stars;
+          const resolvedStars = Math.min(MAX_STAR_LEVEL, Math.max(1, Math.max(found.stars || 1, itemStars || 1)));
+          const itemLv = Math.min(MAX_CHAR_LEVEL, Math.max(found.lv || 1, Number(bestProg?.lv ?? bestProg?.level ?? 1) || 1));
+          const itemNextExp = Math.max(found.nextExp || getExpForNextLevel(itemLv), Number(bestProg?.nextExp ?? bestProg?.maxExp) || getExpForNextLevel(itemLv));
+          const itemExp = Math.min(itemNextExp, Math.max(0, Number(bestProg?.exp) || 0));
+          teamSlots[idx] = enrichCharacter({ ...found, stars: resolvedStars, lv: itemLv, level: itemLv, exp: itemExp, nextExp: itemNextExp });
+        }
+      });
+
+      return { accountId, accountName, accountLv, roster, medals: medalsMap, teamSlots };
+    }
+
+    function persistCurrentAccountData(serializedTeam = null) {
+      const teamPayload = Array.isArray(serializedTeam) ? serializedTeam.slice(0, 3) : buildSerializedTeamPayload();
+
+      try {
+        localStorage.setItem(ROSTER_KEY, JSON.stringify(state.roster));
+        localStorage.setItem(TEAM_KEY, JSON.stringify(teamPayload));
+        localStorage.setItem(MEDALS_KEY, JSON.stringify(state.medals || {}));
+      } catch (_) {}
+
+      try {
+        const activeObj = parseJsonSafe(localStorage.getItem(ACTIVE_ACCOUNT_KEY)) || {};
+        localStorage.setItem(ACTIVE_ACCOUNT_KEY, JSON.stringify({
+          ...activeObj,
+          accountId: state.accountId || activeObj.accountId || null,
+          name: state.accountName || activeObj.name || 'ไอดีใหม่',
+          lv: state.accountLv || activeObj.lv || 0,
+          level: state.accountLv || activeObj.level || 0,
+          characters: state.roster,
+          ownedCharacters: state.roster,
+          medals: state.medals || {},
+          team: teamPayload
+        }));
+      } catch (_) {}
+
+      try {
+        const saveObj = parseJsonSafe(localStorage.getItem(SAVE_KEY)) || {};
+        localStorage.setItem(SAVE_KEY, JSON.stringify({
+          ...saveObj,
+          accountId: state.accountId || saveObj.accountId || null,
+          accountName: state.accountName || saveObj.accountName || 'ไอดีใหม่',
+          ownedCharacters: state.roster,
+          characters: state.roster,
+          medals: state.medals || {},
+          team: teamPayload
+        }));
+      } catch (_) {}
+
+      const perAccKey = getAccountStorageKey(state.accountId);
+      if (perAccKey) {
+        try {
+          const prevPerAcc = parseJsonSafe(localStorage.getItem(perAccKey)) || {};
+          localStorage.setItem(perAccKey, JSON.stringify({
+            ...prevPerAcc,
+            accountId: state.accountId,
+            name: state.accountName,
+            lv: state.accountLv,
+            level: state.accountLv,
+            characters: state.roster,
+            ownedCharacters: state.roster,
+            medals: state.medals || {},
+            team: teamPayload
+          }));
+        } catch (_) {}
+      }
+
+      if (state.accountId) {
+        try {
+          const list = parseJsonSafe(localStorage.getItem(ACCOUNTS_REGISTRY_KEY));
+          if (Array.isArray(list)) {
+            const idx = list.findIndex((x) => x && x.accountId === state.accountId);
+            if (idx >= 0) {
+              list[idx] = {
+                ...list[idx],
+                accountId: state.accountId,
+                name: state.accountName || list[idx].name,
+                characters: state.roster,
+                ownedCharacters: state.roster,
+                medals: state.medals || {},
+                team: teamPayload
+              };
+              localStorage.setItem(ACCOUNTS_REGISTRY_KEY, JSON.stringify(list));
+            }
+          }
+        } catch (_) {}
+      }
+    }
+
+    function reconcileTeamWithAccountRoster() {
+      state.teamSlots = state.teamSlots.map((member) => {
+        if (!member) return null;
+        const owned = state.roster.find((c) => c.id === member.id || c.name === member.name);
+        if (!owned) return null;
+        const bestProg = pickHigherExpProgress(owned, member);
+        return enrichCharacter({
+          ...owned,
+          lv: bestProg.lv,
+          level: bestProg.lv,
+          exp: bestProg.exp,
+          nextExp: bestProg.nextExp
+        });
+      });
+    }
+
+    function syncFromAccountNow(showToastMsg = false) {
+      const bundle = readAccountBundle();
+      state.accountId = bundle.accountId;
+      state.accountName = bundle.accountName;
+      state.accountLv = bundle.accountLv;
+      state.roster = bundle.roster;
+      state.medals = bundle.medals || {};
+      state.teamSlots = bundle.teamSlots;
+      reconcileTeamWithAccountRoster();
+      renderAll();
+      if (state.upgradingCharId) {
+        renderStarUpgradeModalContent();
+      }
+      if (showToastMsg) {
+        if (state.roster.length === 0) {
+          showToast('ไอดีนี้ยังไม่มีตัวละครในคลัง');
+        } else {
+          showToast(`ซิงค์ตัวละครของไอดีแล้ว (${state.roster.length} ตัว)`);
+        }
+      }
+    }
+
+    function openCharDetailModal(charId, event) {
+      if (event) event.stopPropagation();
+      const fromRoster = state.roster.find((c) => c.id === charId);
+      const fromTeam = state.teamSlots.find((c) => c && c.id === charId);
+      const charObj = fromRoster || fromTeam;
+      if (!charObj) return;
+
+      state.detailCharId = charId;
+      renderCharDetailModalContent();
+      document.getElementById('charDetailModal').classList.remove('hidden');
+      loadExternalCharacterDb(false);
+    }
+
+    function closeCharDetailModal() {
+      state.detailCharId = null;
+      document.getElementById('charDetailModal').classList.add('hidden');
+    }
+
+    function renderCharDetailModalContent() {
+      const body = document.getElementById('charDetailBody');
+      if (!body || !state.detailCharId) return;
+
+      const fromRoster = state.roster.find((c) => c.id === state.detailCharId);
+      const fromTeam = state.teamSlots.find((c) => c && c.id === state.detailCharId);
+      const charObj = fromRoster || fromTeam;
+      if (!charObj) {
+        closeCharDetailModal();
+        return;
+      }
+
+      const rarityMeta = RARITY_META[charObj.rarity] || RARITY_META.Rare;
+      const tierInfo = getStarTierInfo(charObj.stars || 1);
+      const rpsBadge = formatRpsBadge(charObj.rpsType);
+      const expView = getCharacterExpView(charObj);
+
+      const attacksHtml = (charObj.attackMoves || []).map((mv) => `
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-game text-[9px] font-extrabold px-1.5 py-0.5 rounded border ${mv.badgeStyle}">${mv.tag}</span>
+              <span class="text-xs font-extrabold text-white truncate">${mv.name}</span>
+            </div>
+            <span class="font-game text-[10px] font-bold text-amber-300 flex-shrink-0">
+              KI ${mv.kiCost}
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-cyan-300 font-tech">
+            <span>${mv.roleLabel}${mv.isCharge ? '' : ` • ตัวคูณ x${mv.multiplier}`}</span>
+            <span>${mv.isCharge ? 'ไม่สร้างดาเมจ' : `ดาเมจโดยประมาณ: ~${Number(mv.estDmg || 0).toLocaleString()}`}</span>
+          </div>
+          ${mv.note ? `<div class="text-[10px] leading-relaxed text-red-300">${mv.note}</div>` : ''}
+          ${
+            mv.hasUltraStarBonus
+              ? `<div class="text-[10px] text-amber-200">✨ รวมโบนัสขั้นดาว +${mv.ultraStarBonusPct}% แล้ว</div>`
+              : ''
+          }
+        </div>
+      `).join('');
+
+      const specialsHtml = (charObj.specialSkills || []).map((sp) => `
+        <div class="bg-slate-950/90 border border-amber-500/30 rounded-xl p-2.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-amber-200">${sp.name}</span>
+            <span class="font-game text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
+              ${sp.type}
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-200 leading-relaxed">${thaiSkillText(sp.description)}</p>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="flex items-center gap-3 bg-slate-950/85 border ${Number(charObj.stars) >= 7 ? 'star-7-glow' : rarityMeta.borderClass} rounded-xl p-2.5">
+          <img src="${charObj.portrait}" alt="${charObj.name}" class="w-14 h-14 rounded-xl object-cover border border-slate-700 bg-slate-900 flex-shrink-0" onerror="this.src='${buildDefaultPortraitDataUrl(charObj.id, charObj.rarity, charObj.name)}'" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-game text-[9px] font-extrabold px-1.5 py-0.5 rounded ${rarityMeta.badgeClass}">${charObj.rarity}</span>
+              ${rpsBadge ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${rpsBadge.cls}">${rpsBadge.label}</span>` : ''}
+              <span class="text-[10px] font-tech font-bold text-amber-300 bg-slate-900 px-1.5 py-0.5 rounded border border-amber-400/40">LV.${expView.lv}/${MAX_CHAR_LEVEL}</span>
+            </div>
+            <div class="text-sm font-extrabold text-white truncate mt-0.5">${charObj.name}</div>
+            ${charObj.title ? `<div class="text-[10px] text-amber-200/90 truncate">"${charObj.title}"</div>` : ''}
+            <div class="text-[11px] mt-0.5">${formatStarVisual(charObj.stars || 1)} <span class="text-slate-400">(${charObj.stars || 1}/7) • เหรียญ ${getMedalCount(charObj.id)}</span></div>
+            <div class="mt-1.5 space-y-1">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-tech text-cyan-300 font-bold">EXP: ${expView.ratioText}</span>
+                <span class="text-[9px] ${expView.isNearUp ? 'text-amber-300 font-bold' : 'text-slate-400'}">${expView.remainText}</span>
+              </div>
+              <div class="exp-track">
+                <div class="exp-fill ${expView.isNearUp ? 'exp-fill--near-up' : ''}" style="width: ${expView.percent}%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-extrabold text-amber-300 flex items-center justify-between">
+            <span>⚔️ ท่าโจมตีของตัวละคร (Attacks)</span>
+            <span class="text-[10px] text-slate-400 font-normal">ATK ตามดาว ${charObj.atk.toLocaleString()}</span>
+          </div>
+          <div class="space-y-2">${attacksHtml}</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-extrabold text-rose-300 flex items-center justify-between">
+            <span>✨ สกิลพิเศษประจำตัว (Special Skills)</span>
+            <span class="text-[10px] text-slate-400 font-normal">มี ${(charObj.specialSkills || []).length} สกิล</span>
+          </div>
+          <div class="space-y-2">${specialsHtml || '<div class="text-[11px] text-slate-400 bg-slate-950/80 rounded-xl p-2.5 border border-slate-800">ไม่มีสกิลพิเศษ</div>'}</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-extrabold text-emerald-300">📊 ค่าสถานะและค่าพลังตามดาว (ยึดจากหน้า Team)</div>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 text-[11px]">
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">พลังรบ (PWR)</span>
+              <span class="font-game font-extrabold text-amber-300">${charObj.power.toLocaleString()}</span>
+            </div>
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">พลังชีวิต (HP)</span>
+              <span class="font-game font-bold text-emerald-300">${charObj.maxHp.toLocaleString()}</span>
+            </div>
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">โจมตี (ATK)</span>
+              <span class="font-game font-bold text-rose-300">${charObj.atk.toLocaleString()}</span>
+            </div>
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">ป้องกัน (DEF)</span>
+              <span class="font-game font-bold text-sky-300">${charObj.def.toLocaleString()}</span>
+            </div>
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">Crit Rate</span>
+              <span class="font-game font-bold text-purple-300">${charObj.critRate}%</span>
+            </div>
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">Crit DMG</span>
+              <span class="font-game font-bold text-fuchsia-300">x${charObj.critDmgMult} (${charObj.critDmgPct}%)</span>
+            </div>
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">Guard ลดดาเมจ</span>
+              <span class="font-game font-bold text-cyan-300">${charObj.guardReductionPct}%</span>
+            </div>
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">หลบหลีก (Dodge)</span>
+              <span class="font-game font-bold text-teal-300">${charObj.dodgeRatePct}%</span>
+            </div>
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">KI เมื่อโดนตี</span>
+              <span class="font-game font-bold text-indigo-300">+${charObj.kiGainOnHit}</span>
+            </div>
+            <div class="flex justify-between bg-slate-900/90 rounded-lg px-2 py-1.5 border border-slate-800/80">
+              <span class="text-slate-400">โบนัสดาว ★${charObj.stars || 1}</span>
+              <span class="font-game font-bold text-amber-200">+${charObj.starBonusPct || 0}%</span>
+            </div>
+          </div>
+          <div class="bg-slate-950/75 border border-slate-800/80 rounded-xl px-2.5 py-2 text-[10px] text-slate-400 flex flex-wrap justify-between gap-1">
+            <span>ฐาน 1★ (JSON) HP/ATK/DEF: ${charObj.baseOneStarHp}/${charObj.baseOneStarAtk}/${charObj.baseOneStarDef}</span>
+            <span>เลเวล +${charObj.lvBonusPct}%</span>
+          </div>
+          <div class="text-[10px] text-amber-200/90 bg-amber-950/25 border border-amber-500/30 rounded-xl px-2.5 py-2">
+            ✨ โบนัสขั้น ★${charObj.stars || 1}: <strong class="text-amber-300">${tierInfo.perkTitle}</strong> — ${tierInfo.perkDesc}
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button
+            onclick="closeCharDetailModal(); openStarUpgradeModal('${charObj.id}');"
+            class="flex-1 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/70 text-amber-200 font-extrabold text-xs transition"
+          >
+            🌟 หน้าต่างปลุกพลังดาว
+          </button>
+          <button
+            onclick="closeCharDetailModal()"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition"
+          >
+            ปิด
+          </button>
+        </div>
+      `;
+    }
+
+    function getAvailableDupes(charObj) {
+      return Math.max(0, Number(charObj?.count || 1) - 1);
+    }
+
+    function getMedalCount(charId) {
+      if (!charId) return 0;
+      return Math.max(0, Math.floor(Number(state.medals?.[charId]) || 0));
+    }
+
+    function getStarUpgradeRequirements(charObj) {
+      const curStars = Math.min(MAX_STAR_LEVEL, Math.max(1, Number(charObj?.stars || 1)));
+      const curLv = Math.min(MAX_CHAR_LEVEL, Math.max(1, Number(charObj?.lv ?? charObj?.level ?? 1)));
+      const isMaxStar = curStars >= MAX_STAR_LEVEL;
+      const tier = getStarTierInfo(curStars);
+
+      const reqLv = Math.min(MAX_CHAR_LEVEL, Math.max(1, Number(tier.reqLv || 1)));
+      const reqDupes = isMaxStar ? 0 : Math.max(0, Number(tier.costDupesToNext || 0));
+      const reqMedals = isMaxStar ? 0 : Math.max(0, Number(tier.costMedalsToNext || 0));
+
+      const availDupes = getAvailableDupes(charObj);
+      const availMedals = getMedalCount(charObj?.id);
+
+      const lvOk = curLv >= reqLv;
+      const dupesOk = availDupes >= reqDupes;
+      const medalsOk = availMedals >= reqMedals;
+
+      return {
+        isMaxStar,
+        curStars,
+        nextStars: isMaxStar ? MAX_STAR_LEVEL : curStars + 1,
+        curLv,
+        reqLv,
+        lvOk,
+        availDupes,
+        reqDupes,
+        dupesOk,
+        availMedals,
+        reqMedals,
+        medalsOk,
+        canUpgrade: !isMaxStar && lvOk && dupesOk && medalsOk
+      };
+    }
+
+    function renderCharacterMedalHtml(charObj, sizePx = 44) {
+      const fallback = buildDefaultPortraitDataUrl(charObj.id, charObj.rarity, charObj.name);
+      const imgSrc = charObj.portrait || fallback;
+      const stars = Number(charObj.stars || 1);
+      const rimColor = stars >= 7 ? '#fb7185' : stars >= 5 ? '#facc15' : '#38bdf8';
+      const safeUid = `${String(charObj.id).replace(/[^a-zA-Z0-9_-]/g, '_')}_${sizePx}`;
+
+      return `
+        <div class="relative inline-flex items-center justify-center flex-shrink-0" style="width:${sizePx}px;height:${sizePx}px;">
+          <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-[0_0_8px_rgba(250,204,21,0.45)]" aria-hidden="true">
+            <defs>
+              <linearGradient id="medalRim_${safeUid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="50%" stop-color="${rimColor}"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+              <clipPath id="medalClip_${safeUid}">
+                <circle cx="32" cy="32" r="22"/>
+              </clipPath>
+            </defs>
+            <circle cx="32" cy="32" r="29" fill="url(#medalRim_${safeUid})" stroke="#fffbeb" stroke-width="2"/>
+            <circle cx="32" cy="32" r="24" fill="#0f172a"/>
+            <image href="${imgSrc}" x="10" y="10" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#medalClip_${safeUid})"/>
+            <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function canUpgradeStar(charObj) {
+      return getStarUpgradeRequirements(charObj).canUpgrade;
+    }
+
+    function openStarUpgradeModal(charId, event) {
+      if (event) event.stopPropagation();
+      const charObj = state.roster.find((c) => c.id === charId);
+      if (!charObj) return;
+      state.upgradingCharId = charId;
+      renderStarUpgradeModalContent();
+      document.getElementById('starUpgradeModal').classList.remove('hidden');
+    }
+
+    function closeStarUpgradeModal() {
+      state.upgradingCharId = null;
+      document.getElementById('starUpgradeModal').classList.add('hidden');
+    }
+
+    function renderStarUpgradeModalContent() {
+      const body = document.getElementById('starUpgradeBody');
+      if (!body || !state.upgradingCharId) return;
+      const charObj = state.roster.find((c) => c.id === state.upgradingCharId);
+      if (!charObj) {
+        closeStarUpgradeModal();
+        return;
+      }
+
+      const req = getStarUpgradeRequirements(charObj);
+      const curStars = req.curStars;
+      const isMax = req.isMaxStar;
+      const curTier = getStarTierInfo(curStars);
+      const nextStars = req.nextStars;
+      const nextTier = getStarTierInfo(nextStars);
+      const expView = getCharacterExpView(charObj);
+
+      const previewNextChar = isMax ? charObj : enrichCharacter({ ...charObj, stars: nextStars });
+      const rarityMeta = RARITY_META[charObj.rarity] || RARITY_META.Rare;
+
+      const starBarHtml = Array.from({ length: MAX_STAR_LEVEL }, (_, i) => {
+        const starNum = i + 1;
+        const active = starNum <= curStars;
+        const isNextTarget = !isMax && starNum === nextStars;
+        return `
+          <span class="px-1.5 py-0.5 rounded text-[11px] font-extrabold border ${
+            active
+              ? (starNum === 7 ? 'bg-rose-500/30 border-rose-400 text-amber-200' : 'bg-amber-400/25 border-amber-400 text-amber-300')
+              : isNextTarget
+                ? 'bg-sky-500/20 border-sky-400/70 text-sky-300 animate-pulse'
+                : 'bg-slate-950 border-slate-800 text-slate-600'
+          }">
+            ★${starNum}
+          </span>
+        `;
+      }).join('');
+
+      let buttonLabel = `🌟 ปลุกพลังเป็น ★${nextStars}`;
+      if (isMax) {
+        buttonLabel = '👑 บรรลุขั้นสูงสุด 7 ดาวแล้ว';
+      } else if (!req.canUpgrade) {
+        const missing = [];
+        if (!req.dupesOk) missing.push(`ตัวซ้ำอีก ${req.reqDupes - req.availDupes}`);
+        if (!req.lvOk) missing.push(`Lv.${req.reqLv}`);
+        if (!req.medalsOk) missing.push(`เหรียญอีก ${req.reqMedals - req.availMedals}`);
+        buttonLabel = `ขาด: ${missing.join(' • ')}`;
+      }
+
+      body.innerHTML = `
+        <div class="flex items-center gap-3 bg-slate-950/85 border ${curStars === 7 ? 'star-7-glow' : rarityMeta.borderClass} rounded-xl p-2.5">
+          <img src="${charObj.portrait}" alt="${charObj.name}" class="w-14 h-14 rounded-xl object-cover border border-slate-700 bg-slate-900 flex-shrink-0" onerror="this.src='${buildDefaultPortraitDataUrl(charObj.id, charObj.rarity, charObj.name)}'" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-game text-[9px] font-extrabold px-1.5 py-0.5 rounded ${rarityMeta.badgeClass}">${charObj.rarity}</span>
+              <span class="text-[10px] font-tech text-cyan-300">LV.${expView.lv}/${MAX_CHAR_LEVEL} • ${expView.compactLabel}</span>
+            </div>
+            <div class="text-sm font-extrabold text-white truncate mt-0.5">${charObj.name}</div>
+            <div class="text-[11px] mt-0.5">ระดับดาวปัจจุบัน: ${formatStarVisual(curStars)} (${curStars}/7)</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1 justify-center">${starBarHtml}</div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 space-y-2">
+          <div class="text-[11px] font-extrabold text-amber-300">📋 เงื่อนไขการอัปดาว (1. ตัวซ้ำ • 2. เลเวล • 3. เหรียญประจำตัว)</div>
+
+          <div class="flex items-center justify-between text-[11px] bg-slate-900/80 rounded-lg px-2.5 py-1.5 border ${req.dupesOk || isMax ? 'border-emerald-500/30' : 'border-rose-500/40'}">
+            <span class="text-slate-300">1. ตัวซ้ำในคลัง (Dupes):</span>
+            <span class="font-game font-extrabold ${req.dupesOk || isMax ? 'text-emerald-300' : 'text-rose-300'}">
+              ${isMax ? `มี ${req.availDupes} ตัว` : `${req.availDupes}/${req.reqDupes} ตัว ${req.dupesOk ? '✓' : '✕'}`}
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] bg-slate-900/80 rounded-lg px-2.5 py-1.5 border ${req.lvOk || isMax ? 'border-emerald-500/30' : 'border-rose-500/40'}">
+            <span class="text-slate-300">2. เลเวลตัวละคร (สูงสุด Lv.${MAX_CHAR_LEVEL}):</span>
+            <span class="font-game font-extrabold ${req.lvOk || isMax ? 'text-emerald-300' : 'text-rose-300'}">
+              ${isMax ? `Lv.${req.curLv}` : `Lv.${req.curLv} / ขั้นต่ำ Lv.${req.reqLv} ${req.lvOk ? '✓' : '✕'}`}
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-slate-900/90 rounded-lg px-2.5 py-2 border ${req.medalsOk || isMax ? 'border-emerald-500/40' : 'border-slate-700/80'}">
+            <div class="flex items-center gap-2 min-w-0">
+              ${renderCharacterMedalHtml(charObj, 42)}
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-amber-200 truncate">3. เหรียญ ${charObj.name}</div>
+                <div class="font-game text-xs font-extrabold ${
+                  isMax
+                    ? 'text-emerald-300'
+                    : (req.medalsOk ? 'text-emerald-300' : 'text-slate-400')
+                }">
+                  ${isMax ? `${req.availMedals} / 0` : `${req.availMedals} / ${req.reqMedals}`}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        ${
+          isMax
+            ? `
+              <div class="bg-gradient-to-r from-rose-950/70 via-amber-950/60 to-rose-950/70 border border-amber-400/60 rounded-xl p-3 text-center space-y-1">
+                <div class="text-xs font-extrabold text-amber-300">👑 บรรลุขีดสุด 7 ดาว (7★ MAX) เรียบร้อยแล้ว!</div>
+                <div class="text-[11px] text-rose-200">${curTier.perkTitle}</div>
+                <div class="text-[10px] text-slate-300">${curTier.perkDesc}</div>
+              </div>
+            `
+            : `
+              <div class="grid grid-cols-2 gap-2">
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2">
+                  <div class="text-[10px] text-slate-400 font-bold mb-1">ปัจจุบัน (★${curStars})</div>
+                  <div class="text-[11px] text-slate-200">PWR: <span class="font-game font-bold text-amber-300">${charObj.power.toLocaleString()}</span></div>
+                  <div class="text-[10px] text-emerald-300">HP: ${charObj.maxHp.toLocaleString()}</div>
+                  <div class="text-[10px] text-rose-300">ATK: ${charObj.atk.toLocaleString()}</div>
+                  <div class="text-[10px] text-sky-300">KI เริ่ม: +${curTier.kiStartBonus}</div>
+                  <div class="text-[10px] text-purple-300">Crit: +${curTier.critRateBonus}%</div>
+                </div>
+                <div class="bg-amber-950/25 border border-amber-400/60 rounded-xl p-2">
+                  <div class="text-[10px] text-amber-300 font-extrabold mb-1">ขั้นถัดไป (★${nextStars}) ⬆</div>
+                  <div class="text-[11px] text-white">PWR: <span class="font-game font-extrabold text-amber-300">${previewNextChar.power.toLocaleString()}</span></div>
+                  <div class="text-[10px] text-emerald-300 font-bold">HP: ${previewNextChar.maxHp.toLocaleString()}</div>
+                  <div class="text-[10px] text-rose-300 font-bold">ATK: ${previewNextChar.atk.toLocaleString()}</div>
+                  <div class="text-[10px] text-sky-300 font-bold">KI เริ่ม: +${nextTier.kiStartBonus}</div>
+                  <div class="text-[10px] text-purple-300 font-bold">Crit: +${nextTier.critRateBonus}%</div>
+                </div>
+              </div>
+
+              <div class="bg-sky-950/35 border border-sky-400/40 rounded-xl p-2.5">
+                <div class="text-[11px] font-extrabold text-sky-300">✨ ความสามารถปลดล็อกที่ ★${nextStars}:</div>
+                <div class="text-[11px] font-bold text-amber-200 mt-0.5">${nextTier.perkTitle}</div>
+                <div class="text-[10px] text-slate-300 mt-0.5">${nextTier.perkDesc}</div>
+              </div>
+
+              <button
+                onclick="executeStarUpgrade('${charObj.id}')"
+                ${req.canUpgrade ? '' : 'disabled'}
+                class="w-full py-2.5 rounded-xl font-extrabold text-xs transition flex items-center justify-center gap-1.5 ${
+                  req.canUpgrade
+                    ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 shadow-[0_4px_15px_rgba(245,158,11,0.45)] hover:brightness-110 cursor-pointer'
+                    : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
+                }"
+              >
+                <span>${buttonLabel}</span>
+              </button>
+            `
+        }
+      `;
+    }
+
+    function executeStarUpgrade(charId) {
+      const idx = state.roster.findIndex((c) => c.id === charId);
+      if (idx === -1) return;
+      const target = state.roster[idx];
+      const req = getStarUpgradeRequirements(target);
+
+      if (req.isMaxStar) return;
+      if (!req.dupesOk) {
+        showToast(`ตัวซ้ำไม่พอ (ต้องการ ${req.reqDupes} ตัว)`);
+        return;
+      }
+      if (!req.lvOk) {
+        showToast(`เลเวลตัวละครยังไม่ถึง Lv.${req.reqLv}`);
+        return;
+      }
+      if (!req.medalsOk) {
+        showToast(`เหรียญประจำตัวไม่พอ (ต้องการ ${req.reqMedals} เหรียญ)`);
+        return;
+      }
+
+      const remainingCount = clampDuplicateCount(Number(target.count || 1) - req.reqDupes);
+      state.medals = {
+        ...(state.medals || {}),
+        [charId]: Math.max(0, req.availMedals - req.reqMedals)
+      };
+
+      const upgraded = enrichCharacter({
+        ...target,
+        stars: req.nextStars,
+        count: remainingCount
+      });
+
+      state.roster[idx] = upgraded;
+      reconcileTeamWithAccountRoster();
+      syncTeamNow(false);
+      renderAll();
+      renderStarUpgradeModalContent();
+      showToast(`🌟 ปลุกพลัง ${upgraded.name} เป็น ★${req.nextStars} สำเร็จ!`);
+    }
+
+    function selectTeamSlot(slotIdx) {
+      state.selectedSlotIndex = slotIdx;
+      renderAll();
+    }
+
+    function removeFromSlot(slotIdx, event) {
+      if (event) event.stopPropagation();
+      state.teamSlots[slotIdx] = null;
+      state.selectedSlotIndex = slotIdx;
+      persistCurrentAccountData();
+      renderAll();
+    }
+
+    function clearAllSlots() {
+      state.teamSlots = [null, null, null];
+      state.selectedSlotIndex = 0;
+      persistCurrentAccountData([null, null, null]);
+      renderAll();
+      showToast('ล้างช่องทีมของไอดีนี้แล้ว');
+    }
+
+    function onRosterCardClick(charId) {
+      const charObj = state.roster.find((c) => c.id === charId);
+      if (!charObj) return;
+
+      const existingSlotIdx = state.teamSlots.findIndex((m) => m && m.id === charId);
+      const targetIdx = state.selectedSlotIndex;
+
+      if (existingSlotIdx === targetIdx) {
+        state.teamSlots[targetIdx] = null;
+        persistCurrentAccountData();
+        renderAll();
+        return;
+      }
+
+      if (existingSlotIdx !== -1) {
+        const temp = state.teamSlots[targetIdx];
+        state.teamSlots[targetIdx] = { ...charObj };
+        state.teamSlots[existingSlotIdx] = temp ? { ...temp } : null;
+        advanceSelectedSlotAfterAssign(targetIdx);
+        persistCurrentAccountData();
+        renderAll();
+        return;
+      }
+
+      state.teamSlots[targetIdx] = { ...charObj };
+      advanceSelectedSlotAfterAssign(targetIdx);
+      persistCurrentAccountData();
+      renderAll();
+    }
+
+    function advanceSelectedSlotAfterAssign(justAssignedIdx) {
+      const nextEmpty = state.teamSlots.findIndex((m, i) => i > justAssignedIdx && m === null);
+      if (nextEmpty !== -1) {
+        state.selectedSlotIndex = nextEmpty;
+        return;
+      }
+      const anyEmpty = state.teamSlots.findIndex((m) => m === null);
+      if (anyEmpty !== -1) {
+        state.selectedSlotIndex = anyEmpty;
+      }
+    }
+
+    function setRarityFilter(filterName) {
+      state.rarityFilter = filterName;
+      renderFilterPills();
+      renderOwnedRosterGrid();
+    }
+
+    function hasAnyCharacterInRoster() {
+      return Array.isArray(state.roster) && state.roster.length > 0;
+    }
+
+    function hasAnyCharacterInTeam() {
+      return Array.isArray(state.teamSlots) && state.teamSlots.some((m) => Boolean(m && (m.id || m.name)));
+    }
+
+    function canEnterBattle() {
+      return hasAnyCharacterInRoster() && hasAnyCharacterInTeam();
+    }
+
+    function updateBattleButtonState() {
+      const btn = document.getElementById('goBattleBtn');
+      if (!btn) return;
+      const allowed = canEnterBattle();
+
+      btn.setAttribute('aria-disabled', String(!allowed));
+      if (!allowed) {
+        btn.className = 'flex-1 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-extrabold text-xs sm:text-sm opacity-60 cursor-not-allowed transition flex items-center justify-center gap-1.5';
+        btn.title = !hasAnyCharacterInRoster()
+          ? 'ไม่มีตัวละครในไอดี ไม่สามารถไปหน้าต่อสู้ได้'
+          : 'กรุณาจัดตัวละครลงทีมอย่างน้อย 1 ตัวก่อนไปหน้าต่อสู้';
+      } else {
+        btn.className = 'flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 hover:brightness-110 border border-amber-200/70 text-white font-extrabold text-xs sm:text-sm shadow-[0_4px_18px_rgba(244,63,94,0.45)] cursor-pointer transition flex items-center justify-center gap-1.5';
+        btn.title = 'บันทึกทีมและไปหน้าต่อสู้';
+      }
+    }
+
+    function renderAll() {
+      renderAccountSyncHeader();
+      renderTeamSummary();
+      renderTeamSlots();
+      renderFilterPills();
+      renderOwnedRosterGrid();
+      updateBattleButtonState();
+    }
+
+    function renderAccountSyncHeader() {
+      const subEl = document.getElementById('idSyncSubText');
+      if (!subEl) return;
+      const accPrefix = state.accountName
+        ? `${state.accountName}${state.accountId ? ` [${state.accountId}]` : ''}`
+        : state.accountId
+          ? `ไอดี: ${state.accountId}`
+          : 'ไอดีปัจจุบัน';
+
+      if (state.roster.length === 0) {
+        subEl.textContent = `${accPrefix} • ตัวละคร 0 ตัว`;
+      } else {
+        subEl.textContent = `${accPrefix} • ตัวละคร ${state.roster.length} ตัว`;
+      }
+    }
+
+    function renderTeamSummary() {
+      const activeMembers = state.teamSlots.filter(Boolean);
+      const totalPower = activeMembers.reduce((sum, c) => sum + (c.power || 0), 0);
+      const totalHp = activeMembers.reduce((sum, c) => sum + (c.maxHp || 0), 0);
+      const totalAtk = activeMembers.reduce((sum, c) => sum + (c.atk || 0), 0);
+
+      document.getElementById('teamTotalPower').textContent = totalPower.toLocaleString();
+      document.getElementById('teamTotalHp').textContent = totalHp.toLocaleString();
+      document.getElementById('teamTotalAtk').textContent = totalAtk.toLocaleString();
+      document.getElementById('teamCountLabel').textContent = `${activeMembers.length}/3`;
+      document.getElementById('activeSlotHint').textContent = `เป้าหมาย: ช่องที่ ${state.selectedSlotIndex + 1}`;
+    }
+
+    function openGearPicker(member) {
+      const box = document.body.appendChild(document.createElement('div'));
+      box.style.cssText = 'position:fixed;inset:0;z-index:200;background:rgba(2,6,23,.85);display:flex;align-items:center;justify-content:center;padding:16px';
+      const panel = box.appendChild(document.createElement('div'));
+      panel.style.cssText = 'width:min(100%,340px);max-height:90vh;overflow:auto;background:#0f172a;border:2px solid #facc15;border-radius:16px;padding:12px;color:#e2e8f0;font-size:12px';
+      panel.appendChild(document.createElement('b')).textContent = `ไอเทมของ ${member.name}`;
+      const add = (label, id, disabled) => {
+        const b = panel.appendChild(document.createElement('button'));
+        b.type = 'button';
+        b.textContent = label;
+        b.disabled = disabled;
+        b.style.cssText = `display:block;width:100%;text-align:left;margin-top:8px;padding:8px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;opacity:${disabled ? 0.4 : 1}`;
+        b.onclick = () => { if (id !== null) Items.equip(member.id, id); box.remove(); renderTeamSlots(); };
+      };
+      Items.EQUIPS.forEach((x) => {
+        const have = Items.inv()[x.id] || 0;
+        add(`${x.icon} ${x.name} — ${x.desc} (มี ${have})`, x.id, have < 1);
+      });
+      add('ถอดไอเทม', '', false);
+      add('ปิด', null, false);
+    }
+
+    function startSlotDrag(e, from) {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      e.preventDefault();
+      const grid = document.getElementById('teamSlotsGrid');
+      const card = grid.children[from];
+      const sx = e.clientX, sy = e.clientY;
+      let moved = false;
+      const slotAt = (x, y) => Array.from(grid.children).findIndex((c, n) => {
+        if (n === from) return false; // ข้ามการ์ดที่กำลังลาก
+        const r = c.getBoundingClientRect();
+        return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      });
+      const move = (ev) => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) < 6) return;
+        moved = true;
+        Object.assign(card.style, { transform: `translate(${dx}px, ${dy}px)`, zIndex: 50, opacity: 0.85, cursor: 'grabbing', transition: 'none' });
+        const over = slotAt(ev.clientX, ev.clientY);
+        Array.from(grid.children).forEach((c, n) => { c.style.outline = n === over && n !== from ? '3px dashed #facc15' : ''; });
+      };
+      const up = (ev) => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        if (!moved) return; // คลิกธรรมดา = เลือกช่อง
+        const to = ev.type === 'pointerup' ? slotAt(ev.clientX, ev.clientY) : -1;
+        if (to === -1 || to === from) return renderTeamSlots();
+        [state.teamSlots[to], state.teamSlots[from]] = [state.teamSlots[from], state.teamSlots[to]];
+        state.selectedSlotIndex = to;
+        renderAll();
+        syncTeamNow(false);
+        showToast('สลับตำแหน่งและบันทึกแล้ว');
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    }
+
+    function renderTeamSlots() {
+      const grid = document.getElementById('teamSlotsGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < 3; i++) {
+        const member = state.teamSlots[i];
+        const isTarget = state.selectedSlotIndex === i;
+        const rarityMeta = member ? (RARITY_META[member.rarity] || RARITY_META.Rare) : null;
+        const isSevenStar = member && Number(member.stars) >= 7;
+
+        const slotCard = document.createElement('div');
+        slotCard.className = `team-slot-card flex flex-col justify-between min-h-[172px] cursor-pointer ${
+          isSevenStar ? 'star-7-shock-frame' : isTarget ? 'is-target-slot' : member ? rarityMeta.borderClass : ''
+        }`;
+        slotCard.onclick = () => selectTeamSlot(i);
+        // ช่องใส่ไอเทม ตัวละ 1 ชิ้น
+        if (member && window.Items?.EQUIP_ON) {
+          const gear = Items.EQUIPS.find((x) => x.id === Items.equipped()[member.id]);
+          const gearBtn = document.createElement('button');
+          gearBtn.type = 'button';
+          gearBtn.textContent = gear ? `${gear.icon} ${gear.name}` : '➕ ใส่ไอเทม';
+          gearBtn.title = gear ? gear.desc : 'ช่องไอเทม';
+          gearBtn.style.cssText = 'margin-top:4px;padding:4px;border-radius:8px;border:1px dashed #facc15;font-size:10px;font-weight:700;color:#fde68a;background:rgba(250,204,21,.1)';
+          gearBtn.onclick = (e) => { e.stopPropagation(); openGearPicker(member); };
+          // ใส่หลังจากการ์ดวาดเนื้อหาเสร็จ
+          queueMicrotask(() => slotCard.appendChild(gearBtn));
+        }
+        // ลากสลับตำแหน่ง 1-2-3
+        if (member) {
+          slotCard.title = 'ลากเพื่อสลับตำแหน่ง';
+          slotCard.style.cursor = 'grab';
+          slotCard.style.touchAction = 'none';
+          slotCard.onpointerdown = (e) => startSlotDrag(e, i);
+        }
+
+        if (!member) {
+          slotCard.innerHTML = `
+            <div class="p-2 flex flex-col justify-between flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-game text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
+                  isTarget ? 'bg-sky-400 text-slate-950' : 'bg-slate-800 text-slate-400'
+                }">SLOT ${i + 1}</span>
+                ${isTarget ? '<span class="text-[9px] font-bold text-sky-300">เลือกอยู่</span>' : ''}
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-center text-center py-2">
+                <div class="w-11 h-11 rounded-full border-2 border-dashed ${
+                  isTarget ? 'border-sky-400 text-sky-300' : 'border-slate-600 text-slate-500'
+                } flex items-center justify-center text-lg font-bold mb-1">
+                  +
+                </div>
+                <span class="text-[11px] font-semibold ${isTarget ? 'text-sky-200' : 'text-slate-400'}">
+                  ช่องว่าง
+                </span>
+                <span class="text-[9px] text-slate-500">${state.roster.length ? 'แตะตัวด้านล่าง' : 'ไอดีไม่มีตัวละคร'}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          const starsHtml = formatStarVisual(member.stars || 1);
+          const readyUp = canUpgradeStar(member);
+          const expView = getCharacterExpView(member);
+          slotCard.innerHTML = `
+            ${isSevenStar ? getGlossyEffectOverlayHtml() : getCardWinkOverlayHtml((i * 2.1) % 7.2)}
+            <div class="star-7-card-inner p-2 flex flex-col justify-between flex-1">
+              <div class="flex items-center justify-between gap-1 z-10">
+                <span class="font-game text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-slate-950/90 text-amber-300 border border-amber-400/50">
+                  LV.${expView.lv}
+                </span>
+                <div class="flex items-center gap-1">
+                  <button
+                    onclick="openStarUpgradeModal('${member.id}', event)"
+                    class="px-1.5 py-0.5 rounded border text-[9px] font-extrabold transition ${readyUp
+                      ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 border-amber-200 star-upgrade-ready'
+                      : 'bg-amber-500/25 hover:bg-amber-400 hover:text-slate-950 border-amber-400/70 text-amber-200'}"
+                    title="อัปเกรดดาว (1★-7★)"
+                  >
+                    ${readyUp ? 'อัป★!' : '★+'}
+                  </button>
+                  <button
+                    onclick="removeFromSlot(${i}, event)"
+                    class="w-5 h-5 rounded-full bg-rose-950/90 hover:bg-rose-600 border border-rose-400/60 text-rose-200 hover:text-white text-[10px] font-black flex items-center justify-center transition"
+                    title="ถอดออกจากทีม"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              <div class="my-1 flex flex-col items-center">
+                <div class="w-11 h-11 rounded-xl bg-slate-900/90 border ${isSevenStar ? 'star-7-glow' : rarityMeta.borderClass} overflow-hidden flex items-center justify-center shadow">
+                  <img src="${member.portrait}" alt="${member.name}" class="w-full h-full object-cover" onerror="this.src='${buildDefaultPortraitDataUrl(member.id, member.rarity, member.name)}'" />
+                </div>
+                <div class="text-[11px] font-extrabold text-white truncate max-w-full mt-1 leading-tight">${member.name}</div>
+                <div class="text-[9px] leading-none mt-0.5">${starsHtml}</div>
+              </div>
+
+              <div class="space-y-1 z-10">
+                <div class="space-y-0.5">
+                  <div class="flex items-center justify-between text-[8px] leading-none">
+                    <span class="font-tech font-bold ${expView.isNearUp ? 'text-amber-300' : 'text-cyan-300'}">EXP</span>
+                    <span class="font-tech text-slate-200 truncate">${expView.compactLabel}</span>
+                  </div>
+                  <div class="exp-track" title="${expView.remainText}">
+                    <div class="exp-fill ${expView.isNearUp ? 'exp-fill--near-up' : ''}" style="width: ${expView.percent}%;"></div>
+                  </div>
+                </div>
+
+                <div class="bg-slate-950/85 rounded-lg px-1.5 py-0.5 flex items-center justify-between text-[9px] border border-slate-800/90">
+                  <span class="text-slate-400 font-game">PWR</span>
+                  <span class="font-game font-extrabold text-amber-300">${(member.power || 0).toLocaleString()}</span>
+                </div>
+                <button
+                  onclick="openCharDetailModal('${member.id}', event)"
+                  class="w-full py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-200 text-[9px] font-extrabold transition"
+                  title="เปิดดูสกิลและค่าสถานะละเอียด"
+                >
+                  📜 สกิล & ค่า
+                </button>
+              </div>
+              ${isTarget ? '<div class="text-[8px] text-center font-bold text-sky-300 mt-0.5">กำลังเลือกช่องนี้</div>' : ''}
+            </div>
+          `;
+        }
+
+        grid.appendChild(slotCard);
+      }
+    }
+
+    function renderFilterPills() {
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        const filterKey = btn.getAttribute('data-filter');
+        const active = state.rarityFilter === filterKey;
+        if (filterKey === 'All') {
+          btn.className = `filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold border transition whitespace-nowrap ${
+            active
+              ? 'bg-cyan-500 text-slate-950 border-cyan-200 shadow'
+              : 'bg-slate-900/80 text-cyan-200 border-slate-700'
+          }`;
+        } else {
+          const meta = RARITY_META[filterKey];
+          btn.className = `filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold border transition whitespace-nowrap ${
+            active ? `${meta.pillActive} shadow` : meta.pillIdle
+          }`;
+        }
+      });
+    }
+
+    function renderOwnedRosterGrid() {
+      const grid = document.getElementById('ownedRosterGrid');
+      const filtered = state.roster.filter((char) =>
+        (state.rarityFilter === 'All' || char.rarity === state.rarityFilter) && (window.matchCharFilter?.(char) ?? true)
+      );
+
+      document.getElementById('rosterCountBadge').textContent = `${filtered.length} ตัว`;
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const emptyText = state.roster.length === 0
+          ? 'ไอดีนี้ยังไม่มีตัวละครในคลัง (ลองเปิดกาชาหรือกดสร้าง)'
+          : 'ไม่พบตัวละครที่ตรงกับตัวกรอง';
+        grid.innerHTML = `
+          <div class="col-span-3 py-10 text-center text-xs text-slate-400 bg-slate-900/60 rounded-2xl border border-slate-800 px-3">
+            ${emptyText}
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((char) => {
+        const rarityMeta = RARITY_META[char.rarity] || RARITY_META.Rare;
+        const equippedIdx = state.teamSlots.findIndex((m) => m && m.id === char.id);
+        const isEquipped = equippedIdx !== -1;
+        const isSevenStar = Number(char.stars) >= 7;
+        const dupes = getAvailableDupes(char);
+        const medals = getMedalCount(char.id);
+        const readyUp = canUpgradeStar(char);
+        const expView = getCharacterExpView(char);
+
+        const card = document.createElement('div');
+        card.className = `roster-card flex flex-col justify-between cursor-pointer ${
+          isSevenStar ? 'star-7-shock-frame' : isEquipped ? 'in-team' : rarityMeta.borderClass
+        }`;
+        card.onclick = () => onRosterCardClick(char.id);
+        card.dataset.charId = char.id;
+
+        card.innerHTML = `
+          ${isSevenStar ? getGlossyEffectOverlayHtml() : getCardWinkOverlayHtml((Array.from(char.id).reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 70) / 10)}
+          <div class="star-7-card-inner p-2 flex flex-col justify-between flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-game text-[8px] font-extrabold px-1.5 py-0.5 rounded bg-slate-950/90 text-amber-300 border border-amber-400/40">
+                LV.${expView.lv}
+              </span>
+              <div class="flex items-center gap-1">
+                ${medals > 0 ? `<span class="text-[8px] font-game font-bold px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40" title="เหรียญประจำตัว">🪙${medals}</span>` : ''}
+                ${dupes > 0 ? `<span class="text-[8px] font-game font-bold px-1 py-0.2 rounded bg-amber-500/25 text-amber-200 border border-amber-400/50" title="เศษตัวซ้ำ">+${dupes}</span>` : ''}
+                ${
+                  isEquipped
+                    ? `<span class="text-[8px] font-game font-black px-1.5 py-0.2 rounded bg-emerald-400 text-slate-950">S${equippedIdx + 1}</span>`
+                    : `<span class="font-game text-[8px] font-extrabold px-1 py-0.2 rounded ${rarityMeta.badgeClass}">${char.rarity.slice(0, 3).toUpperCase()}</span>`
+                }
+              </div>
+            </div>
+
+            <div class="my-1 flex flex-col items-center">
+              <div class="w-11 h-11 rounded-xl bg-slate-900 border ${isSevenStar ? 'star-7-glow' : rarityMeta.borderClass} overflow-hidden flex items-center justify-center">
+                <img src="${char.portrait}" alt="${char.name}" class="w-full h-full object-cover" onerror="this.src='${buildDefaultPortraitDataUrl(char.id, char.rarity, char.name)}'" />
+              </div>
+              <div class="text-[11px] font-extrabold text-white truncate max-w-full mt-1 leading-tight">${char.name}</div>
+              <div class="text-[9px] leading-none mt-0.5">${formatStarVisual(char.stars || 1)}</div>
+            </div>
+
+            <div class="space-y-1 z-10">
+              <div class="space-y-0.5">
+                <div class="flex items-center justify-between text-[8px] leading-none">
+                  <span class="font-tech ${expView.isNearUp ? 'text-amber-300 font-bold' : 'text-cyan-300'}">${expView.isMaxLv ? 'MAX LV' : `${expView.percent}%`}</span>
+                  <span class="font-tech text-slate-300 truncate">${expView.isMaxLv ? 'สูงสุด' : `${expView.currentExp}/${expView.requiredExp}`}</span>
+                </div>
+                <div class="exp-track" title="${expView.remainText}">
+                  <div class="exp-fill ${expView.isNearUp ? 'exp-fill--near-up' : ''}" style="width: ${expView.percent}%;"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <div class="flex-1 text-center bg-slate-950/80 rounded py-0.5 text-[9px] font-game font-bold text-amber-200 border border-slate-800 truncate">
+                  ${(char.power || 0).toLocaleString()}
+                </div>
+                <button
+                  onclick="openStarUpgradeModal('${char.id}', event)"
+                  class="px-1.5 py-0.5 rounded text-[9px] font-extrabold border transition ${
+                    readyUp
+                      ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 border-amber-200 star-upgrade-ready'
+                      : isSevenStar
+                        ? 'bg-rose-950/80 text-amber-300 border-rose-500/50'
+                        : 'bg-slate-800 hover:bg-slate-700 text-amber-300 border-amber-500/40'
+                  }"
+                  title="เปิดหน้าต่างอัปเกรดดาว (สูงสุด 7★)"
+                >
+                  ${isSevenStar ? 'MAX' : readyUp ? 'อัป★!' : '★+'}
+                </button>
+              </div>
+              <button
+                onclick="openCharDetailModal('${char.id}', event)"
+                class="w-full py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-[9px] font-extrabold transition"
+                title="ดูสกิลและค่าสถานะละเอียด"
+              >
+                สกิล/ค่า
+              </button>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openAddCharModal() {
+      state.pendingCustomPng = null;
+      document.getElementById('customCharName').value = '';
+      document.getElementById('customCharRarity').value = 'Legendary';
+      document.getElementById('customCharStars').value = '3';
+      document.getElementById('customCharPngInput').value = '';
+      document.getElementById('customCharPreviewImg').src = '';
+      document.getElementById('customCharPreviewImg').classList.add('hidden');
+      document.getElementById('customCharPreviewPlaceholder').classList.remove('hidden');
+      document.getElementById('addCharModal').classList.remove('hidden');
+    }
+
+    function closeAddCharModal() {
+      document.getElementById('addCharModal').classList.add('hidden');
+    }
+
+    function handleCustomCharFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        state.pendingCustomPng = e.target.result;
+        const img = document.getElementById('customCharPreviewImg');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('customCharPreviewPlaceholder').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function createCustomCharacter() {
+      const nameInput = document.getElementById('customCharName').value.trim();
+      const rarity = normalizeRarityForTeam(document.getElementById('customCharRarity').value || 'Legendary');
+      const stars = Math.min(MAX_STAR_LEVEL, Math.max(1, Number(document.getElementById('customCharStars').value || 3)));
+      const name = nameInput || `Warrior #${state.roster.length + 1}`;
+      const id = `custom_${Date.now().toString().slice(-6)}`;
+
+      const newChar = enrichCharacter({
+        id,
+        name,
+        lv: 1,
+        level: 1,
+        exp: 0,
+        nextExp: getExpForNextLevel(1),
+        stars,
+        rarity,
+        count: clampDuplicateCount(1),
+        baseOneStarHp: 2800,
+        baseOneStarAtk: 1020,
+        baseOneStarDef: 720,
+        maxKi: 800,
+        customPortrait: state.pendingCustomPng || null,
+        customSprite: state.pendingCustomPng || null
+      });
+
+      state.roster.unshift(newChar);
+      const targetSlot = state.selectedSlotIndex;
+      state.teamSlots[targetSlot] = { ...newChar };
+      advanceSelectedSlotAfterAssign(targetSlot);
+      persistCurrentAccountData();
+
+      closeAddCharModal();
+      renderAll();
+      showToast(`เพิ่ม ${newChar.name} ในไอดีปัจจุบันแล้ว`);
+    }
+
+    function buildSerializedTeamPayload() {
+      return state.teamSlots.map((member, slotIdx) => {
+        if (!member) return null;
+        const stars = Math.min(MAX_STAR_LEVEL, Math.max(1, Number(member.stars || 1)));
+        const tierInfo = getStarTierInfo(stars);
+        const baseStartKi = Math.round(member.maxKi * 0.65);
+        const boostedStartKi = Math.min(member.maxKi, baseStartKi + tierInfo.kiStartBonus);
+        const expView = getCharacterExpView(member);
+
+        return {
+          id: member.id,
+          charId: member.id,
+          slot: slotIdx + 1,
+          name: member.name,
+          title: member.title || '',
+          rps_type: member.rpsType || '',
+          lv: expView.lv,
+          level: expView.lv,
+          exp: expView.currentExp,
+          nextExp: expView.requiredExp,
+          maxExp: expView.requiredExp,
+          stars,
+          starBonusPct: tierInfo.statBonusPct,
+          starKiBonus: tierInfo.kiStartBonus,
+          starCritRateBonus: tierInfo.critRateBonus,
+          starCritDmgBonus: tierInfo.critDmgBonus,
+          starDodgeBonus: tierInfo.dodgeBonus,
+          starUltraMultBonus: tierInfo.ultraMultBonus,
+          rarity: member.rarity,
+          rarityColor: (RARITY_META[member.rarity] || RARITY_META.Rare).color,
+          baseOneStarHp: member.baseOneStarHp,
+          baseOneStarAtk: member.baseOneStarAtk,
+          baseOneStarDef: member.baseOneStarDef,
+          maxHp: member.maxHp,
+          hp: member.maxHp,
+          statsIncludeStars: true,
+          critRatePct: member.critRate,
+          critDmgMult: member.critDmgMult,
+          dodgePct: member.dodgeRatePct,
+          maxKi: member.maxKi,
+          ki: boostedStartKi,
+          atk: member.atk,
+          def: member.def || 650,
+          power: member.power,
+          attackMoves: member.attackMoves || [],
+          specialSkills: member.specialSkills || [],
+          customPortrait: member.portrait,
+          customSprite: member.sprite
+        };
+      });
+    }
+
+    function syncTeamNow(showFeedback = true) {
+      const serialized = buildSerializedTeamPayload();
+      const nonEmptyTeam = serialized.filter(Boolean);
+      persistCurrentAccountData(serialized);
+
+      const msg = {
+        type: 'SYNC_TEAM',
+        accountId: state.accountId,
+        team: serialized,
+        activeTeam: nonEmptyTeam,
+        ownedCharacters: state.roster,
+        medals: state.medals || {},
+        timestamp: Date.now()
+      };
+
+      try {
+        if (window.opener && !window.opener.closed) window.opener.postMessage(msg, '*');
+      } catch (_) {}
+
+      try {
+        if (window.parent && window.parent !== window) window.parent.postMessage(msg, '*');
+      } catch (_) {}
+
+      const syncTag = document.getElementById('syncStatusTag');
+      if (syncTag) syncTag.textContent = 'LIVE DB';
+
+      if (showFeedback) showToast('บันทึกทีมและคลังของไอดีนี้เรียบร้อยแล้ว');
+      return serialized;
+    }
+
+    function saveTeamOnly() {
+      syncTeamNow(true);
+    }
+
+    let savingTeam = false;
+
+    async function saveAndGoBattle() {
+      if (savingTeam) return;
+      if (!hasAnyCharacterInRoster()) {
+        updateBattleButtonState();
+        showToast('ไม่มีตัวละครในไอดี ไม่สามารถไปหน้าต่อสู้ได้');
+        return;
+      }
+
+      const serialized = buildSerializedTeamPayload();
+      const nonEmptyTeam = serialized.filter(Boolean);
+      if (nonEmptyTeam.length === 0) {
+        updateBattleButtonState();
+        showToast('กรุณาจัดตัวละครลงทีมอย่างน้อย 1 ตัวก่อนไปหน้าต่อสู้');
+        return;
+      }
+
+      syncTeamNow(false);
+      savingTeam = true;
+      showToast('กำลังบันทึกทีม...');
+      // รอไม่เกิน 6 วินาที ถ้าเน็ตช้าทีมยังอยู่ในเครื่องและจะส่งต่อในหน้าถัดไป
+      const replaced = await Promise.race([
+        Promise.resolve(window.cloud?.flush?.()),
+        new Promise((done) => setTimeout(done, 6000))
+      ]);
+      savingTeam = false;
+      if (replaced) {
+        alert('มีข้อมูลใหม่กว่าจากเครื่องหรือแท็บอื่น กรุณาตรวจทีมแล้วบันทึกอีกครั้ง');
+        location.reload();
+        return;
+      }
+      const accParam = state.accountId ? `?accountId=${encodeURIComponent(state.accountId)}` : '';
+      openModeSelect(`stage_select.html${accParam}`);
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2200);
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (!event.key) return;
+      if (
+        event.key === ACTIVE_ACCOUNT_KEY ||
+        event.key === ROSTER_KEY ||
+        event.key === TEAM_KEY ||
+        event.key === MEDALS_KEY ||
+        event.key === SAVE_KEY ||
+        event.key === ACCOUNTS_REGISTRY_KEY ||
+        event.key === 'db_rpg_last_battle_result' ||
+        event.key.startsWith(ACCOUNT_DATA_PREFIX)
+      ) {
+        syncFromAccountNow(false);
+      }
+    });
+
+    window.addEventListener('db_rpg_exp_updated', () => {
+      syncFromAccountNow(false);
+    });
+
+    window.addEventListener('db_rpg_medals_updated', () => {
+      syncFromAccountNow(false);
+    });
+
+    window.addEventListener('pageshow', () => {
+      syncFromAccountNow(false);
+      loadExternalCharacterDb(false);
+    });
+
+    window.addEventListener('focus', () => {
+      syncFromAccountNow(false);
+      loadExternalCharacterDb(false);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        syncFromAccountNow(false);
+        loadExternalCharacterDb(false);
+      }
+    });
+
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'CHARACTER_DB_UPDATED') {
+        loadExternalCharacterDb(false);
+        return;
+      }
+      if (
+        data.type === 'SYNC_ACCOUNT' ||
+        data.type === 'ACCOUNT_UPDATED' ||
+        data.type === 'SYNC_TEAM' ||
+        data.type === 'TEAM_UPDATED' ||
+        data.type === 'DB_RPG_EXP_UPDATED' ||
+        data.type === 'DB_RPG_MEDALS_UPDATED'
+      ) {
+        syncFromAccountNow(false);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncFromAccountNow(false);
+      loadExternalCharacterDb(false);
+      setInterval(() => {
+        if (!document.hidden) {
+          loadExternalCharacterDb(false);
+        }
+      }, REALTIME_POLL_MS);
+    });
+    /* ===== ลากตัวละครไปใส่ช่องทีม (เมาส์: กดแล้วลาก / มือถือ: กดค้างแล้วลาก) ===== */
+    (function setupRosterDrag() {
+      const grid = document.getElementById('ownedRosterGrid');
+      let drag = null;
+      let blockClick = false;
+
+      const slotAt = (x, y) => document.elementFromPoint(x, y)?.closest('#teamSlotsGrid > *') || null;
+      const clearHover = () => document.querySelectorAll('.drop-hover').forEach((el) => el.classList.remove('drop-hover'));
+
+      function moveGhost(x, y) {
+        drag.ghost.style.left = `${x - drag.ghost.offsetWidth / 2}px`;
+        drag.ghost.style.top = `${y - drag.ghost.offsetHeight / 2}px`;
+        clearHover();
+        slotAt(x, y)?.classList.add('drop-hover');
+      }
+
+      function begin() {
+        drag.ghost = drag.card.cloneNode(true);
+        drag.ghost.classList.add('drag-ghost');
+        drag.ghost.style.width = `${drag.card.offsetWidth}px`;
+        drag.ghost.style.height = `${drag.card.offsetHeight}px`;
+        document.body.appendChild(drag.ghost);
+        moveGhost(drag.x, drag.y);
+      }
+
+      function end(drop) {
+        if (!drag) return;
+        clearTimeout(drag.timer);
+        const { ghost, charId, x, y } = drag;
+        drag = null;
+        if (!ghost) return;
+        ghost.remove();
+        clearHover();
+        blockClick = true;
+        setTimeout(() => { blockClick = false; }, 50);
+        const slot = drop && slotAt(x, y);
+        if (!slot) return;
+        const idx = Array.from(slot.parentNode.children).indexOf(slot);
+        state.selectedSlotIndex = idx;
+        if (state.teamSlots[idx]?.id === charId) renderAll();
+        else onRosterCardClick(charId);
+      }
+
+      grid.addEventListener('pointerdown', (e) => {
+        const card = e.target.closest('.roster-card');
+        if (!card || e.target.closest('button') || e.button !== 0) return;
+        end(false);
+        drag = { card, charId: card.dataset.charId, x: e.clientX, y: e.clientY, pid: e.pointerId, touch: e.pointerType === 'touch', ghost: null };
+        if (drag.touch) drag.timer = setTimeout(begin, 250);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.pid) return;
+        const moved = Math.hypot(e.clientX - drag.x, e.clientY - drag.y);
+        if (!drag.ghost) {
+          if (drag.touch) { if (moved > 10) end(false); return; }
+          if (moved < 6) return;
+          begin();
+        }
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        moveGhost(drag.x, drag.y);
+      });
+
+      window.addEventListener('pointerup', (e) => { if (drag && e.pointerId === drag.pid) end(true); });
+      window.addEventListener('pointercancel', () => end(false));
+      document.addEventListener('touchmove', (e) => { if (drag?.ghost) e.preventDefault(); }, { passive: false });
+      grid.addEventListener('contextmenu', (e) => e.preventDefault());
+      grid.addEventListener('dragstart', (e) => e.preventDefault());
+      grid.addEventListener('click', (e) => { if (blockClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+    })();
+  </script>
+<script>
+  // มาจากหน้า PVP: แสดงปุ่มกลับ
+  if (new URLSearchParams(location.search).get('from') === 'pvp') {
+    // ไม่ใช้ปุ่มลอยเพราะบังจอ: เปลี่ยนปุ่มหน้าแรกมุมซ้ายบนเป็นปุ่มกลับ PVP
+    const home = [...document.querySelectorAll('button, a')].find(el => el.textContent.includes('หน้าแรก'));
+    if (home) {
+      home.textContent = '⚔️ PVP';
+      home.onclick = (e) => { e.preventDefault(); location.href = 'pvp.html'; };
+    }
+  }
+</script>
+<script src="mode_select.js"></script>
+<script src="items.js"></script>
+<script>renderTeamSlots();</script>
+<script src="game_theme.js"></script>
+<script src="tags_view.js"></script>
+<script src="tag_rules.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
+<style>
+/* ปุ่มเลือกโหมด: ใส เคลือบเงา แสงวูบวาบ */
+.mode-gloss{position:relative!important;overflow:hidden!important;backdrop-filter:blur(5px);animation:modePulse 1.4s ease-in-out infinite}
+.mode-mission{--glow:#3b82f6;background:linear-gradient(180deg,rgba(59,130,246,.65),rgba(37,99,235,.55) 55%,rgba(30,64,175,.7))!important;border:1.5px solid #bfdbfe!important}
+.mode-battle{--glow:#f97316;background:linear-gradient(180deg,rgba(249,115,22,.65),rgba(234,88,12,.55) 55%,rgba(154,52,18,.7))!important;border:1.5px solid #fed7aa!important}
+.mode-gloss::before{content:"";position:absolute;left:5px;right:5px;top:4px;height:42%;border-radius:14px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05));pointer-events:none}
+.mode-gloss::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:battleShine 2.6s ease-in-out infinite;pointer-events:none}
+.mode-gloss>*{position:relative;z-index:1}
+/* รูปเต็มกรอบ มีกระจกเคลือบทับ */
+.mode-gloss.has-img{height:150px!important;padding:0!important}
+.mode-gloss>.mode-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.mode-gloss>.mode-shade{position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75));box-shadow:inset 0 0 18px 4px var(--glow),inset 0 6px 10px rgba(0,0,0,.45)}
+.mode-gloss.has-img::before,.mode-gloss.has-img::after{z-index:2}
+.mode-gloss>.mode-label{position:absolute;left:0;right:0;bottom:8px;z-index:3;text-align:center;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #000;pointer-events:none}
+@keyframes modePulse{0%,100%{box-shadow:0 0 8px var(--glow),inset 0 0 8px rgba(255,255,255,.25)}50%{box-shadow:0 0 30px 7px var(--glow),inset 0 0 22px var(--glow)}}
+</style>
+<script>
+  (function () {
+    // รูปในปุ่ม ถ้าไม่มีไฟล์จะใช้ไอคอนเดิม
+    const BUTTONS = [
+      { text: 'ภารกิจ', cls: 'mode-mission', img: 'assets/ui/mode_mission.png' },
+      { text: 'Battle', cls: 'mode-battle', img: 'assets/ui/mode_battle.png' }
+    ];
+    const letters = (v) => String(v || '').replace(/[^\u0E00-\u0E7FA-Za-z]/g, '');
+
+    function decorate(el, cfg) {
+      el.classList.add('mode-gloss', cfg.cls);
+      const img = new Image();
+      img.alt = '';
+      img.className = 'mode-img';
+      img.onload = () => {
+        const label = document.createElement('span');
+        label.className = 'mode-label';
+        label.textContent = cfg.text;
+        const shade = document.createElement('span');
+        shade.className = 'mode-shade';
+        label.style.fontSize = '18px';
+        label.style.fontWeight = '800';
+        el.replaceChildren(img, shade, label);
+        el.classList.add('has-img');
+      };
+      img.src = cfg.img;
+    }
+
+    function scan() {
+      if (!document.body.textContent.includes('เลือกโหมด')) return;
+      document.querySelectorAll('body div, body button, body a, body span').forEach((node) => {
+        const cfg = BUTTONS.find((b) => letters(node.textContent) === b.text);
+        if (!cfg || node.closest('.mode-gloss, footer')) return;
+        let el = node;
+        while (el.parentElement && letters(el.parentElement.textContent) === cfg.text) el = el.parentElement;
+        if (!el.classList.contains('mode-gloss') && !el.querySelector('.mode-gloss')) decorate(el, cfg);
+      });
+    }
+
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+    scan();
+  })();
+</script>
+<script>
+// ค้นหาตัวละครด้วยชื่อและแท็ก
+(() => {
+  const btn = document.getElementById('charFilterBtn');
+  const norm = t => String(t || '').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, ''); // ไม่สนพิมพ์ใหญ่เล็ก เว้นวรรค วงเล็บ
+  let name = '', tags = new Set(), db = {};
+  fetch('characters_db.json').then(r => r.json()).then(j => {
+    Object.values(j.characters || j).forEach(c => db[c.id] = c);
+  }).catch(() => {});
+  const tagsOf = c => db[c.id]?.tags || [];
+  window.matchCharFilter = c => (!name || norm(c.name).includes(norm(name))) && [...tags].every(t => tagsOf(c).includes(t));
+  function apply() {
+    const n = (name ? 1 : 0) + tags.size;
+    btn.textContent = n ? `🔍 กรองอยู่ (${n})` : '🔍 ค้นหา';
+    renderOwnedRosterGrid();
+  }
+  btn.onclick = () => {
+    const back = document.body.appendChild(document.createElement('div'));
+    back.style.cssText = 'position:fixed;inset:0;z-index:150;background:rgba(2,6,23,.85);display:flex;align-items:center;justify-content:center;padding:16px';
+    const box = back.appendChild(document.createElement('form'));
+    box.style.cssText = 'box-sizing:border-box;width:min(100%,360px);max-height:80vh;display:flex;flex-direction:column;gap:10px;background:#0f172a;border:2px solid #22d3ee;border-radius:18px;padding:14px;color:#fff;font:700 13px Kanit,sans-serif';
+    box.innerHTML = '<div style="font-size:16px">ค้นหาตัวละคร</div><input type="search" placeholder="พิมพ์ชื่อ เช่น goku" style="padding:10px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:16px"><div>แท็ก (เลือกหลายอันได้ ต้องมีครบทุกอัน)</div><div style="display:flex;flex-wrap:wrap;gap:6px;overflow:auto;min-height:60px"></div><div style="display:flex;gap:8px"><button type="button" style="flex:1;padding:10px;border:0;border-radius:10px;background:#334155;color:#fff">ล้าง</button><button type="submit" style="flex:2;padding:10px;border:0;border-radius:10px;background:#0891b2;color:#fff">ค้นหา</button></div>';
+    const input = box.querySelector('input'), list = box.children[3], clear = box.querySelector('button[type=button]');
+    input.value = name;
+    const picked = new Set(tags);
+    // แสดงเฉพาะแท็กของตัวละครที่ผู้เล่นมี
+    [...new Set(state.roster.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b, 'th')).forEach(tag => {
+      const chip = list.appendChild(document.createElement('button'));
+      chip.type = 'button'; chip.textContent = tag;
+      const paint = () => chip.style.cssText = `padding:4px 10px;border-radius:99px;border:1px solid #f59e0b;font:inherit;font-size:12px;${picked.has(tag) ? 'background:#f59e0b;color:#111827' : 'background:transparent;color:#fcd34d'}`;
+      chip.onclick = () => { picked.has(tag) ? picked.delete(tag) : picked.add(tag); paint(); };
+      paint();
+    });
+    clear.onclick = () => { name = ''; tags = new Set(); back.remove(); apply(); };
+    box.onsubmit = e => { e.preventDefault(); name = input.value.trim(); tags = picked; back.remove(); apply(); };
+    back.onclick = e => { if (e.target === back) back.remove(); };
+  };
+})();
+</script>
+</body>
+</html>
