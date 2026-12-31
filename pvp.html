@@ -49,6 +49,12 @@ body #fight{background:linear-gradient(#ef4444d9,#7f1d1dd9)!important;border:2px
 a.team{background:linear-gradient(#3b82f6a6,#1e3a8acc);border:2px solid #93c5fd;box-shadow:0 0 12px #2563eb99,inset 0 -6px 14px #60a5fa66}
 @keyframes redflash{0%,100%{box-shadow:0 0 8px #ef4444aa,inset 0 -6px 14px #f8717166;filter:brightness(1)}50%{box-shadow:0 0 30px 6px #ff1f1f,inset 0 -6px 18px #fecaca88;filter:brightness(1.3)}}
 @keyframes shine{55%,100%{left:120%}}
+/* การ์ดคู่แข่ง */
+#vs{display:flex;align-items:center;gap:14px;text-align:left;margin:10px 0;padding:12px;border-radius:16px;border:2px solid #ef4444;background:linear-gradient(135deg,#3f0d17ee,#0f172aee);box-shadow:0 0 18px #ef444488;animation:pop .45s backwards}
+#vs[hidden]{display:none}#vs .face{width:76px;height:76px;flex:none;padding:4px;border-radius:14px}
+#vs .face div{width:100%;height:100%;border-radius:10px;background:#0f172a;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:36px;color:#fbbf24}
+#vs .face img{width:100%;height:100%;object-fit:cover;object-position:top}
+#vs b{display:block;font-size:20px;overflow-wrap:anywhere}#vs span{display:flex;align-items:center;gap:6px;color:#fcd34d;font-weight:700}#vs span img{width:36px;height:36px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -58,6 +64,7 @@ a.team{background:linear-gradient(#3b82f6a6,#1e3a8acc);border:2px solid #93c5fd;
   <div id="rank"></div>
   <div id="spin" hidden></div>
   <h3 id="rival"></h3>
+  <div id="vs" hidden></div>
   <div class="row" id="foes"></div>
   <button id="fight">🔍 ค้นหาคู่ต่อสู้</button>
   <button id="cancel" hidden style="width:100%;margin-bottom:12px">✕ ยกเลิกการค้นหา</button>
@@ -122,6 +129,27 @@ function showRank() {
     <div style="text-align:left">${r.pts} แต้ม</div>
     <div class="stats">ชนะ ${r.w} • แพ้ <em>${r.l}</em> • ชนะติดกัน ${r.streak}</div>`;
 }
+const FRAMES = {gold:'#f59e0b', blue:'#38bdf8', red:'#ef4444', purple:'#a855f7', green:'#22c55e'};
+const myPts = () => Number(read(rankKey()).pts) || 0;
+// โปรไฟล์ที่ส่งให้อีกฝั่ง (เลือกไว้จากหน้าแรก)
+const myProfile = () => { const p = read('GAME_profile'); return {avatar: p.avatar || '', frame: p.frame || 'gold', pts: myPts()}; };
+function showRival(p) {
+  const i = TIERS.findIndex(x => (Number(p.pts) || 0) >= x[0]), at = i < 0 ? TIERS.length - 1 : i;
+  const face = document.createElement('div'); face.className = 'face';
+  face.style.background = FRAMES[p.frame] || FRAMES.gold;
+  const inner = face.appendChild(document.createElement('div')); inner.textContent = '★';
+  // รับเฉพาะรูปในเกม กันลิงก์ภายนอกจากอีกฝั่ง
+  if (typeof p.avatar === 'string' && p.avatar.startsWith('assets/')) {
+    const img = document.createElement('img'); img.src = p.avatar; img.alt = ''; img.onerror = () => inner.textContent = '★'; inner.replaceChildren(img);
+  }
+  const info = document.createElement('div');
+  info.appendChild(document.createElement('b')).textContent = rival;
+  const rank = info.appendChild(document.createElement('span'));
+  const icon = rank.appendChild(document.createElement('img')); icon.src = `assets/ranks/${TIERS.length - at}R.png`; icon.alt = '';
+  rank.append(TIERS[at][1].split(' ')[1]);
+  $('vs').replaceChildren(face, info);
+  $('vs').hidden = false; $('rank').hidden = $('emblem').hidden = true;
+}
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 const SEARCH_SECONDS = 30;
 let cancelled = false;
@@ -159,10 +187,12 @@ async function search() {
   busy = true; cancelled = false;
   $('fight').hidden = true; $('cancel').hidden = false; $('foes').replaceChildren(); $('spin').hidden = false;
   $('rival').textContent = 'กำลังค้นหาผู้เล่น...';
+  $('vs').hidden = true; $('rank').hidden = $('emblem').hidden = false;
   let match = null, note = 'ไม่พบผู้เล่น สู้กับบอทแทน';
   try {
     const mine = myTeam();
     if (!mine.length) throw new Error('อ่านข้อมูลทีมไม่ได้');
+    mine[0].profile = myProfile(); // ฝากไปกับทีม ไม่ต้องแก้เซิร์ฟเวอร์
     match = await findPlayer(mine);
   } catch (e) { note = 'ออนไลน์ไม่ได้ (' + e.message + ') สู้กับบอทแทน'; }
   $('cancel').hidden = true;
@@ -171,21 +201,26 @@ async function search() {
     busy = false; $('spin').hidden = true; $('fight').hidden = false; $('rival').textContent = '';
     return;
   }
-  let foes = [];
+  let foes = [], profile = {};
   if (match) {
     foes = match.team.filter(f => pool.some(c => c.id === f.id));
     team = foes.map(f => pool.find(c => c.id === f.id));
     rival = match.name;
+    profile = match.team.find(f => f.profile)?.profile || {};
   }
   if (!foes.length) {
     match = null;
     roll();
     foes = team.map(c => ({id: c.id, name: c.name, lv: high(20, 50), star: high(2, 7)}));
     rival = '[บอท] ' + rival;
+    const any = pool[Math.floor(Math.random() * pool.length)];
+    profile = {avatar: any.sprites?.portrait || any.portrait, frame: Object.keys(FRAMES)[Math.floor(Math.random() * 5)],
+      pts: Math.max(0, myPts() + Math.floor(Math.random() * 101) - 50)};
     $('rival').textContent = note;
     await wait(1500);
   }
-  foes = foes.map((f, i) => ({...f, name: team[i].name}));
+  foes = foes.map(({profile: _, ...f}, i) => ({...f, name: team[i].name}));
+  showRival(profile);
   $('spin').hidden = true;
   $('foes').replaceChildren(...team.map((c, i) => {
     const d = document.createElement('div'); d.className = 'card'; d.style.animationDelay = `${i * .25}s`;
@@ -195,7 +230,7 @@ async function search() {
     d.append(`LV ${foes[i].lv} ★${foes[i].star}`);
     return d;
   }));
-  for (let n = 3; n > 0; n--) { $('rival').textContent = `พบ ${rival}! เข้าสนามใน ${n}`; await wait(1000); }
+  for (let n = 3; n > 0; n--) { $('rival').textContent = `เข้าสนามใน ${n}`; await wait(1000); }
   enter(foes, match && {id: match.id, host: match.host});
 }
 function enter(foes, live) {
