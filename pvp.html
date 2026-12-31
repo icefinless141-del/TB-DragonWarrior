@@ -60,6 +60,18 @@ a.team{background:linear-gradient(#3b82f6a6,#1e3a8acc);border:2px solid #93c5fd;
 #vs .ember{bottom:8%;width:9px;height:22px;animation-name:rise-sm}
 #vs .aura{filter:blur(10px)}
 @keyframes rise-sm{20%{opacity:.95}to{transform:translateY(-92px) scale(.2);opacity:0}}
+/* การ์ดตามระดับ */
+.row .card{position:relative;text-shadow:0 1px 3px #000,0 0 4px #000}
+.row .card>*:not(.shock){position:relative;z-index:1}.row .card span,.row .card button{text-shadow:none}
+.card.r-Normal{background:linear-gradient(160deg,#9ca3af,#374151);border-color:#d1d5db}
+.card.r-Rare{background:linear-gradient(160deg,#38bdf8,#075985);border-color:#7dd3fc;box-shadow:0 0 10px #38bdf877}
+.card.r-Epic{background:linear-gradient(160deg,#c084fc,#581c87);border-color:#d8b4fe;box-shadow:0 0 12px #a855f788}
+.card.r-Legendary{background:linear-gradient(110deg,#92600a 20%,#fbbf24 40%,#fff7c2 50%,#fbbf24 60%,#92600a 80%);background-size:250% 100%;border-color:#fde68a;box-shadow:0 0 16px #fbbf24aa;animation:pop .45s backwards,gleam 2.2s linear infinite}
+@keyframes gleam{from{background-position:100% 0}to{background-position:-50% 0}}
+.shock{position:absolute;left:-7px;top:-7px;width:calc(100% + 14px);height:calc(100% + 14px);z-index:2;pointer-events:none;fill:none;stroke:#e0f2fe;stroke-width:2;filter:drop-shadow(0 0 4px #38bdf8) drop-shadow(0 0 7px #2563eb)}
+.shock polygon{vector-effect:non-scaling-stroke;animation:shock .36s steps(1) infinite;opacity:0}
+.shock polygon:nth-child(2){animation-delay:.12s}.shock polygon:nth-child(3){animation-delay:.24s}
+@keyframes shock{0%,33%{opacity:1}34%,100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -176,6 +188,18 @@ function myTeam() {
   }).filter(f => pool.some(c => c.id === f.id));
 }
 
+// สายฟ้าหยึกหยักรอบกรอบ 3 แบบ สลับกันให้ดูช็อต
+function shockBorder() {
+  const path = () => {
+    const pts = [], j = () => 1 + Math.random() * 6;
+    for (let x = 0; x < 100; x += 10) pts.push(`${x},${j()}`);
+    for (let y = 0; y < 100; y += 8) pts.push(`${100 - j()},${y}`);
+    for (let x = 100; x > 0; x -= 10) pts.push(`${x},${100 - j()}`);
+    for (let y = 100; y > 0; y -= 8) pts.push(`${j()},${y}`);
+    return `<polygon points="${pts.join(' ')}"/>`;
+  };
+  return `<svg class="shock" viewBox="0 0 100 100" preserveAspectRatio="none">${path()}${path()}${path()}</svg>`;
+}
 // รอผู้เล่นจริง คืน null ถ้าไม่เจอ
 async function findPlayer(team) {
   const end = Date.now() + SEARCH_SECONDS * 1000;
@@ -232,11 +256,12 @@ async function search() {
   showRival(profile);
   $('spin').hidden = true;
   $('foes').replaceChildren(...team.map((c, i) => {
-    const d = document.createElement('div'); d.className = 'card'; d.style.animationDelay = `${i * .25}s`;
+    const d = document.createElement('div'); d.className = `card r-${RANK[c.rarity] ? c.rarity : 'Normal'}`; d.style.animationDelay = `${i * .25}s, 0s`;
     const img = d.appendChild(document.createElement('img'));
     img.src = c.sprites?.portrait || c.portrait || ''; img.alt = '';
     d.appendChild(document.createElement('div')).textContent = c.name;
     d.append(`LV ${foes[i].lv} ★${foes[i].star}`);
+    if (foes[i].star >= 7) d.insertAdjacentHTML('beforeend', shockBorder());
     return d;
   }));
   for (let n = 3; n > 0; n--) { $('rival').textContent = `เข้าสนามใน ${n}`; await wait(1000); }
