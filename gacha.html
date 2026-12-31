@@ -605,6 +605,20 @@ body::after{background:url("assets/ui/home_bg.png") center/cover no-repeat!impor
 .banner-arrow-rail{right:14px!important}
 .dome-bg{position:absolute;inset:0;background:center/cover no-repeat}
 .dome-bg.right{-webkit-mask-image:linear-gradient(90deg,transparent 42%,#000 58%);mask-image:linear-gradient(90deg,transparent 42%,#000 58%)}
+/* ออร่าทองหลังตัว Legendary */
+.auto-art .hero.legend img{z-index:2;filter:drop-shadow(0 0 6px #fff7c2) drop-shadow(0 0 16px #fbbf24) drop-shadow(0 4px 6px #000)}
+.auto-art .hero.legend .hero-name{z-index:3}
+.gold-aura{position:absolute;left:2%;right:2%;bottom:6%;height:86%;border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 58%,#fff 0,#fff7ae 24%,#fde047 40%,#f59e0bdd 54%,transparent 71%);z-index:1;box-shadow:none;animation:goldFlare .8s ease-in-out infinite alternate}
+@keyframes goldFlare{from{transform:scale(.94,.96);opacity:.75}to{transform:scale(1.08,1.12) translateY(-4%);opacity:1}}
+.spark{position:absolute;bottom:14%;z-index:1;width:7px;height:26px;border-radius:50%;background:linear-gradient(transparent,#fbbf24,#fffbe0);filter:blur(1.5px);opacity:0;animation:goldRise 1.6s ease-out infinite}
+@keyframes goldRise{15%{opacity:1}to{transform:translateY(-170px) scale(.3);opacity:0}}
+.gold-aura::after{content:"";position:absolute;inset:-12%;border-radius:50%;background:repeating-conic-gradient(#fff7aecc 0 5deg,transparent 5deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);animation:goldSpin 9s linear infinite}@keyframes goldSpin{to{rotate:360deg}}
+.auto-art .hero.legend::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,transparent 45%,#1a0b00aa 70%,transparent 100%)}.auto-art .hero.legend{overflow:visible}
+.gold-aura::after{filter:drop-shadow(0 0 4px #fbbf24)}
+/* ไม่ใช้ป้ายใต้แคปซูล */
+.spin-knob-btn .knob-label{display:none!important}
+.spin-knob-btn.armed{animation:capShake .5s infinite,capFlash .7s ease-in-out infinite alternate!important}
+@keyframes capFlash{from{filter:brightness(1) drop-shadow(0 0 6px #fbbf24)}to{filter:brightness(1.6) drop-shadow(0 0 18px #fff7c2) drop-shadow(0 0 36px #f59e0b)}}
 .control-deck{border:22px solid transparent!important;border-image:url("assets/ui/gacha_frame.png") 110 stretch!important;border-radius:0!important;background:#0b1830b3 padding-box!important;min-height:170px!important;padding:2px!important}
 .spin-knob-btn{width:118px!important;height:112px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:url("assets/ui/gacha_capsule.png") center/contain no-repeat!important}
 .spin-knob-btn .knob-bar{display:none!important}
@@ -1032,7 +1046,7 @@ body .summon-btn-row button.btn-multi-summon{background-image:url("assets/ui/gac
       dome.querySelector(".dome-banner-img")?.remove();
       const art = document.createElement("div");
       art.className = "auto-art";
-      art.innerHTML = showcaseList.slice(0, 2).map((i) => `<div class="hero" style="--rc:${rc(i)}">${i.portrait ? `<img src="${i.portrait}" alt="">` : ""}<div class="hero-name"><b>[${i.rarity}]</b>${i.name}</div></div>`).join("");
+      art.innerHTML = showcaseList.slice(0, 2).map((i) => `<div class="hero ${i.rarity === "Legendary" ? "legend" : ""}" style="--rc:${rc(i)}">${i.rarity === "Legendary" ? `<span class="gold-aura"></span>${Array.from({ length: 14 }, (_, n) => `<span class="spark" style="left:${8 + (n * 37) % 84}%;animation-delay:${((n * 0.19) % 1.6).toFixed(2)}s"></span>`).join("")}` : ""}${i.portrait ? `<img src="${i.portrait}" alt="">` : ""}<div class="hero-name"><b>[${i.rarity}]</b>${i.name}</div></div>`).join("");
       dome.prepend(art);
       // สีพื้นหลังแบนเนอร์ของตู้นี้ (ตั้งที่ BANNER_STYLE)
       const style = BANNER_STYLE[banner.title] || {};
