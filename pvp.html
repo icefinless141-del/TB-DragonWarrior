@@ -26,8 +26,8 @@ h2::after{content:"";display:block;width:80%;height:2px;margin:6px auto 0;backgr
 .ember{position:absolute;bottom:18%;width:14px;height:34px;border-radius:50%;background:linear-gradient(transparent,var(--c),#fff8);filter:blur(4px);opacity:0;z-index:1;animation:rise 1.4s ease-out infinite}
 @keyframes flare{from{transform:scale(.95);opacity:.65}to{transform:scale(1.12) translateY(-5%);opacity:1}}
 @keyframes rise{20%{opacity:.95}to{transform:translateY(-190px) scale(.2);opacity:0}}
-#emblem.aurafx img{filter:drop-shadow(0 0 10px var(--c))}
-#emblem.master .aura{inset:-8%;filter:blur(18px);animation-duration:.7s}
+.emblem.aurafx img{filter:drop-shadow(0 0 10px var(--c))}
+.emblem.master .aura{inset:-8%;filter:blur(18px);animation-duration:.7s}
 .bolts{position:absolute;inset:-6%;width:112%;height:112%;z-index:3;pointer-events:none;fill:none;stroke:#fff;stroke-width:1.2;filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 8px #60a5fa)}
 .bolts polyline{opacity:0;animation:zap 2.2s steps(1) infinite}.bolts polyline:nth-child(2){animation-delay:.7s}.bolts polyline:nth-child(3){animation-delay:1.4s}
 @keyframes zap{0%,6%{opacity:1}3%,9%{opacity:0}}
@@ -54,7 +54,12 @@ a.team{background:linear-gradient(#3b82f6a6,#1e3a8acc);border:2px solid #93c5fd;
 #vs[hidden]{display:none}#vs .face{width:76px;height:76px;flex:none;padding:4px;border-radius:14px}
 #vs .face div{width:100%;height:100%;border-radius:10px;background:#0f172a;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:36px;color:#fbbf24}
 #vs .face img{width:100%;height:100%;object-fit:cover;object-position:top}
-#vs b{display:block;font-size:20px;overflow-wrap:anywhere}#vs span{display:flex;align-items:center;gap:6px;color:#fcd34d;font-weight:700}#vs span img{width:36px;height:36px;object-fit:contain}
+#vs b{display:block;font-size:20px;overflow-wrap:anywhere}#vs span{display:flex;align-items:center;gap:6px;color:#fcd34d;font-weight:700}#vs{overflow:hidden}#vs>div:nth-child(2){flex:1;min-width:0}
+#vs .emblem{position:relative;width:112px;height:112px;flex:none;margin:-6px -4px -6px 0}
+#vs .emblem img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain}
+#vs .ember{bottom:8%;width:9px;height:22px;animation-name:rise-sm}
+#vs .aura{filter:blur(10px)}
+@keyframes rise-sm{20%{opacity:.95}to{transform:translateY(-92px) scale(.2);opacity:0}}
 </style>
 </head>
 <body>
@@ -115,14 +120,7 @@ function showRank() {
   }
   const i = TIERS.findIndex(x => r.pts >= x[0]), next = TIERS[i - 1];
   const level = TIERS.length - i; // Bronze = 1 ... Master = 6
-  const color = {4:'#a855f7', 5:'#22d3ee', 6:'#ff3b1f'}[level];
-  const e = $('emblem'), master = level === 6;
-  e.className = color ? (master ? 'aurafx master' : 'aurafx') : '';
-  e.style.setProperty('--c', color || 'transparent');
-  const embers = color ? Array.from({length: master ? 18 : 7}, (_, n) =>
-    `<b class="ember" style="left:${12 + (n * 37) % 72}%;animation-delay:${(n * .23) % 1.4}s"></b>`).join('') : '';
-  const bolts = master ? `<svg class="bolts" viewBox="0 0 100 100"><polyline points="14,20 24,34 18,38 30,54"/><polyline points="88,28 76,42 84,46 70,66"/><polyline points="30,88 40,76 36,72 48,62"/></svg>` : '';
-  e.innerHTML = `${color ? '<div class="aura"></div>' : ''}${embers}<img src="assets/ranks/${level}R.png" alt="${TIERS[i][1]}">${bolts}`;
+  paintEmblem($('emblem'), level, TIERS[i][1]);
   const from = TIERS[i][0], pct = next ? Math.min(100, (r.pts - from) / (next[0] - from) * 100) : 100;
   $('rank').innerHTML = `<div class="tier"><img src="assets/ranks/${level}R.png" alt="">${TIERS[i][1].split(' ')[1]}</div>
     <div class="track"><div class="bar"><i style="width:${pct}%"></i><span>${next ? `${r.pts} / ${next[0]}` : 'MAX'}</span></div>${next ? `<img src="assets/ranks/${level + 1}R.png" alt="${next[1]}">` : ''}</div>
@@ -145,10 +143,21 @@ function showRival(p) {
   const info = document.createElement('div');
   info.appendChild(document.createElement('b')).textContent = rival;
   const rank = info.appendChild(document.createElement('span'));
-  const icon = rank.appendChild(document.createElement('img')); icon.src = `assets/ranks/${TIERS.length - at}R.png`; icon.alt = '';
+  const badge = document.createElement('div');
+  paintEmblem(badge, TIERS.length - at, TIERS[at][1]);
   rank.append(TIERS[at][1].split(' ')[1]);
-  $('vs').replaceChildren(face, info);
+  $('vs').replaceChildren(face, info, badge);
   $('vs').hidden = false; $('rank').hidden = $('emblem').hidden = true;
+}
+function paintEmblem(e, level, title) {
+  const color = {4:'#a855f7', 5:'#22d3ee', 6:'#ff3b1f'}[level];
+  const master = level === 6;
+  e.className = 'emblem' + (color ? (master ? ' aurafx master' : ' aurafx') : '');
+  e.style.setProperty('--c', color || 'transparent');
+  const embers = color ? Array.from({length: master ? 18 : 7}, (_, n) =>
+    `<b class="ember" style="left:${12 + (n * 37) % 72}%;animation-delay:${(n * .23) % 1.4}s"></b>`).join('') : '';
+  const bolts = master ? `<svg class="bolts" viewBox="0 0 100 100"><polyline points="14,20 24,34 18,38 30,54"/><polyline points="88,28 76,42 84,46 70,66"/><polyline points="30,88 40,76 36,72 48,62"/></svg>` : '';
+  e.innerHTML = `${color ? '<div class="aura"></div>' : ''}${embers}<img src="assets/ranks/${level}R.png" alt="${title}">${bolts}`;
 }
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 const SEARCH_SECONDS = 30;
