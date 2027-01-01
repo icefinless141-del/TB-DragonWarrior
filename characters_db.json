@@ -7780,7 +7780,7 @@
       "post_banner": {
         "enabled": true,
         "source": "post_gallery",
-        "duration_ms": 15000,
+        "duration_ms": 8400,
         "caption": "",
         "images": [
           "assets/characters/char_029/cutscene_after/01.mp4"
