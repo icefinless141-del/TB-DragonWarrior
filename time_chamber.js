@@ -1,7 +1,7 @@
 // ห้องกาลเวลา (หน้าแรก): ฝากตัวละครรับ EXP เวลานับบนเซิร์ฟเวอร์ ส่วนเลเวลและ Zeni เก็บในเซฟของเกมเหมือนเดิม
 (() => {
-  const FEE = 5000;          // Zeni ต่อการเข้า 1 ครั้ง (เอาออกก่อนเวลาไม่คืน)
-  const RATE = 2000;         // EXP ต่อชั่วโมง (ต้องตรงกับ time_chamber.sql)
+  const FEE = 15000;          // Zeni ต่อการเข้า 1 ครั้ง (เอาออกก่อนเวลาไม่คืน)
+  const RATE = 3500;         // EXP ต่อชั่วโมง (ต้องตรงกับ time_chamber.sql)
   const MAX_SEC = 8 * 3600;
   const MAX_LV = 50;
   const LOCK_KEY = 'GAME_TRAINING';
@@ -76,10 +76,23 @@
   }
   const refreshPage = () => { window.cloud.start(window.syncFromAccount || (() => {})); };
 
+  let dbCache = null;
   async function characters() {
-    const j = await (await fetch('characters_db.json', { cache: 'no-store' })).json();
-    return Object.fromEntries(Object.values(j.characters || j).map((c) => [c.id, c]));
+    if (!dbCache) {
+      const j = await (await fetch('characters_db.json', { cache: 'no-store' })).json();
+      dbCache = Object.fromEntries(Object.values(j.characters || j).map((c) => [c.id, c]));
+    }
+    return dbCache;
   }
+  // อัปเดตรายการในเครื่องทันที แล้วค่อยเซฟขึ้นเซิร์ฟเวอร์เบื้องหลัง
+  function keep(next) {
+    slots = next.sort((a, b) => a.slot - b.slot);
+    slotsAt = Date.now();
+    setLocked(slots.map((t) => t.char));
+    badge();
+  }
+  const current = () => slots.map((t) => ({ ...t, seconds: Math.min(MAX_SEC, t.seconds + Math.floor((Date.now() - slotsAt) / 1000)) }));
+  const saveLater = () => cloud.flush().then((newer) => (newer ? location.reload() : refreshPage()));
   // ตัวเลขบนปุ่ม: จำนวนตัวที่ฝึกครบเวลาแล้ว
   let slots = [], slotsAt = 0;
   function badge() {
@@ -155,7 +168,12 @@
     };
 
     async function draw() {
-      const [list, db] = await Promise.all([load(), characters()]);
+      const [, db] = await Promise.all([load(), characters()]);
+      render(db);
+    }
+
+    function render(db) {
+      const list = current();
       const fetched = Date.now();
       ticks = [];
       title.textContent = 'ห้องกาลเวลา';
@@ -190,17 +208,16 @@
           const s = seconds();
           const lines = [`ได้ประมาณ ${Math.floor((s * RATE) / 3600).toLocaleString()} EXP`];
           if (s < MAX_SEC) lines.push(`ยังไม่ครบเวลา (เหลือ ${clock(MAX_SEC - s)})`);
+          const fresh = cloud.flush(); // เช็คเซฟระหว่างที่รอผู้เล่นกดยืนยัน
           if (!await popup(c, { title: 'เอาออกจากห้อง?', lines, ok: 'ยืนยัน', cancel: 'ยกเลิก' })) return;
-          if (await cloud.flush()) { location.reload(); return; } // มีเซฟใหม่กว่า: โหลดก่อนค่อยรับ EXP
+          title.textContent = 'กำลังเอาออก...';
+          if (await fresh) { location.reload(); return; } // มีเซฟใหม่กว่า: โหลดก่อนค่อยรับ EXP
           const r = await cloud.call('end_training', { p_slot: slot });
-          slots = slots.filter((x) => x.slot !== slot);
-          badge();
           const { from, to } = grantExp(r.char, r.exp);
-          setLocked(list.filter((x) => x.slot !== slot).map((x) => x.char));
-          await cloud.flush();
-          refreshPage();
+          keep(current().filter((x) => x.slot !== slot));
+          render(db);
+          saveLater();
           await popup(c, { title: 'ฝึกเสร็จแล้ว!', lines: [`+${r.exp.toLocaleString()} EXP`, `LV ${from.lv} → ${to.lv}`], ok: 'ตกลง' });
-          await draw();
         });
         return row;
       }));
@@ -227,14 +244,15 @@
         card.onclick = () => run(async () => {
           if (wallet() < FEE) throw new Error(`Zeni ไม่พอ (ต้องใช้ ${FEE.toLocaleString()})`);
           const lines = [`LV ${lv} • ค่าเข้า ${FEE.toLocaleString()} Zeni`, 'ระหว่างฝึกจะถูกเอาออกจากทีม'];
+          const fresh = cloud.flush();
           if (!await popup(c, { title: 'ส่งเข้าห้องกาลเวลา?', lines, ok: 'ยืนยัน', cancel: 'ยกเลิก' })) return;
-          if (await cloud.flush()) { location.reload(); return; }
-          await cloud.call('start_training', { p_slot: slot, p_char: id });
+          title.textContent = 'กำลังส่งเข้าห้อง...';
+          if (await fresh) { location.reload(); return; }
+          try { await cloud.call('start_training', { p_slot: slot, p_char: id }); } catch (e) { await draw(); throw e; }
           addZeni(-FEE);
-          setLocked([...inside, id]);
-          await cloud.flush();
-          refreshPage();
-          await draw();
+          keep([...current(), { slot, char: id, seconds: 0 }]);
+          render(db);
+          saveLater();
         });
       }
       if (!own.length) grid.appendChild(el('div', 'grid-column:1/-1;opacity:.6;text-align:center;padding:20px', 'ไม่มีตัวละครที่ส่งเข้าได้'));
