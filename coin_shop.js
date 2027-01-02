@@ -17,8 +17,30 @@
     const j = await (await fetch('characters_db.json', { cache: 'no-store' })).json();
     return Object.fromEntries(Object.values(j.characters || j).map((c) => [c.id, c]));
   }
+  // popup กลางจอ: มีรูปกับชื่อตัวละคร คืน true เมื่อกดปุ่มหลัก
+  function popup(c, { title, name, note, ok, cancel }) {
+    return new Promise((done) => {
+      const back = document.body.appendChild(el('div', 'position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.75);color:#fff;font:700 14px Kanit,sans-serif;text-align:center'));
+      back.id = 'coinPopup';
+      const card = back.appendChild(el('div', 'width:min(100%,300px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;border-radius:18px;border:2px solid #facc15;background:#0f172a;box-shadow:0 0 24px #facc1588'));
+      card.appendChild(el('div', 'font-size:17px;color:#fde047', title));
+      const img = card.appendChild(el('img', 'width:150px;height:150px;object-fit:contain;border-radius:16px;border:2px solid #f59e0b;background:#1e293b'));
+      img.src = c.sprites?.portrait || c.portrait || '';
+      img.alt = '';
+      card.appendChild(el('div', 'font-size:20px', name));
+      if (note) card.appendChild(note);
+      const row = card.appendChild(el('div', 'display:flex;gap:10px;width:100%'));
+      const button = (text, bg, color, value) => {
+        const b = row.appendChild(el('button', `flex:1;padding:10px;border-radius:12px;font:800 15px Kanit,sans-serif;background:${bg};color:${color}`, text));
+        b.onclick = () => { back.remove(); done(value); };
+      };
+      if (cancel) button(cancel, '#475569', '#fff', false);
+      button(ok, '#facc15', '#0f172a', true);
+    });
+  }
   window.openCoinShop = async () => {
     document.getElementById('coinShop')?.remove();
+    busy = false;
     const wrap = document.body.appendChild(el('div', 'position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(2,6,23,.9);color:#fff;font:700 13px Kanit,sans-serif'));
     wrap.id = 'coinShop';
     const box = wrap.appendChild(el('div', 'width:min(100%,420px);max-height:88vh;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;border:2px solid #facc15;background:#0f172a'));
@@ -47,13 +69,16 @@
         btn.prepend(coin(24));
         btn.disabled = !can;
         btn.onclick = async () => {
-          if (busy || !confirm(`ใช้ ${shop.price} เหรียญทอง แลก ${c.name} ?`)) return;
+          if (busy) return;
           busy = true;
+          const cost = el('div', 'display:flex;align-items:center;gap:6px;color:#fde047', `ใช้ ${shop.price} `);
+          cost.appendChild(coin(22));
+          if (!await popup(c, { title: 'ยืนยันแลกรับตัวนี้?', name: c.name, note: cost, ok: 'ยืนยัน', cancel: 'ยกเลิก' })) { busy = false; return; }
           try {
             await cloud.call('buy_legend', { p_char: item.id });
-            alert(`ได้รับ ${c.name} แล้ว`);
             cloud.start(window.syncFromAccount || (() => {})); // ดึงตัวละครล่าสุดจากเซิร์ฟเวอร์
             await draw();
+            await popup(c, { title: 'ได้รับตัวละคร!', name: `${c.name} +1`, ok: 'ตกลง' });
           } catch (e) { alert(e.message); }
           busy = false;
         };
