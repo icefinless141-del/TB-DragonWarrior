@@ -1,4 +1,4 @@
-// ร้านแลกเหรียญทอง (หน้าแรก) ยอดเหรียญและการหักเหรียญอยู่บนเซิร์ฟเวอร์ทั้งหมด
+// ร้านค้า (หน้าแรก): แท็บไอเทม และแท็บแลกเหรียญทอง — ยอดเหรียญและการหักเหรียญอยู่บนเซิร์ฟเวอร์ทั้งหมด
 (() => {
   let busy = false;
   const el = (tag, css, text) => {
@@ -43,21 +43,39 @@
     busy = false;
     const wrap = document.body.appendChild(el('div', 'position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(2,6,23,.9);color:#fff;font:700 13px Kanit,sans-serif'));
     wrap.id = 'coinShop';
-    const box = wrap.appendChild(el('div', 'width:min(100%,420px);max-height:88vh;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;border:2px solid #facc15;background:#0f172a'));
+    const box = wrap.appendChild(el('div', 'width:min(100%,420px);height:min(88vh,760px);display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;border:2px solid #facc15;background:#0f172a'));
     const head = box.appendChild(el('div', 'display:flex;justify-content:space-between;align-items:center'));
-    head.appendChild(el('div', 'font-size:18px;color:#fde047', 'ร้านแลกเหรียญทอง'));
+    head.appendChild(el('div', 'font-size:18px;color:#fde047', 'ร้านค้า / SHOP'));
     const close = head.appendChild(el('button', 'padding:2px 10px;border-radius:8px;background:#334155', '✕'));
     close.onclick = () => wrap.remove();
+    // แท็บ
+    const tabs = box.appendChild(el('div', 'display:flex;gap:8px;flex-shrink:0'));
+    const panelCss = 'flex:1;min-height:0;flex-direction:column;gap:8px';
+    const panels = ['ไอเทม', 'แลกเหรียญทอง'].map((label) => {
+      const tab = tabs.appendChild(el('button', '', label));
+      tab.type = 'button';
+      return { tab, body: el('div', panelCss) };
+    });
+    const show = (n) => panels.forEach(({ tab, body }, i) => {
+      tab.style.cssText = `flex:1;padding:9px;border-radius:12px;font:800 14px Kanit,sans-serif;border:2px solid ${i === n ? '#facc15' : '#334155'};background:${i === n ? '#facc15' : '#1e293b'};color:${i === n ? '#0f172a' : '#cbd5e1'}`;
+      tab.setAttribute('aria-selected', String(i === n));
+      body.style.display = i === n ? 'flex' : 'none';
+    });
+    panels.forEach(({ tab, body }, i) => { tab.onclick = () => show(i); box.appendChild(body); });
+    const [itemsPanel, coinPanel] = panels.map((x) => x.body);
+    // แท็บไอเทม: ยังไม่มีสินค้า
+    itemsPanel.appendChild(el('div', 'margin:auto;opacity:.6;font-size:15px;text-align:center', 'ยังไม่มีไอเทมวางขาย'));
+    show(0);
     // Mr. Satan พร้อมฟองคำพูด หางฟองชี้ไปที่ปาก
-    const promo = box.appendChild(el('div', 'display:flex;align-items:flex-end;gap:12px;flex-shrink:0'));
+    const promo = coinPanel.appendChild(el('div', 'display:flex;align-items:flex-end;gap:12px;flex-shrink:0'));
     const bubble = promo.appendChild(el('div', 'position:relative;flex:1;min-width:0;align-self:center;padding:9px 12px;border-radius:16px;background:#fff;color:#0f172a;font-size:13px;line-height:1.5;text-align:center', 'ใครว่าของชิ้นนี้ธรรมดา แชมป์โลกอย่างฉันรับประกันเองว่าของจริง 100%'));
     bubble.appendChild(el('span', 'position:absolute;right:-11px;bottom:12px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff'));
     const satan = promo.appendChild(el('img', 'display:block;width:96px;height:96px;flex-shrink:0;object-fit:contain;image-rendering:pixelated'));
     satan.src = 'assets/gacha/mr_satan.png';
     satan.alt = 'Mr. Satan';
-    const balance = box.appendChild(el('div', 'display:flex;align-items:center;gap:6px;flex-shrink:0', 'กำลังโหลด...'));
-    box.appendChild(el('div', 'opacity:.7;font-size:11px', 'สุ่ม 10 ครั้ง ได้ 1 เหรียญทอง (สุ่มทีละครั้งไม่ได้เหรียญ)'));
-    const list = box.appendChild(el('div', 'overflow-y:auto;display:flex;flex-direction:column;gap:6px'));
+    const balance = coinPanel.appendChild(el('div', 'display:flex;align-items:center;gap:6px;flex-shrink:0', 'กำลังโหลด...'));
+    coinPanel.appendChild(el('div', 'opacity:.7;font-size:11px', 'สุ่ม 10 ครั้ง ได้ 1 เหรียญทอง (สุ่มทีละครั้งไม่ได้เหรียญ)'));
+    const list = coinPanel.appendChild(el('div', 'flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px'));
 
     const draw = async () => {
       const [shop, db] = await Promise.all([cloud.call('get_coin_shop'), characters()]);
