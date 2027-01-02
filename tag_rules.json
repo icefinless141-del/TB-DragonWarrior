@@ -358,5 +358,20 @@
     "defTag": "",
     "defPct": "",
     "special": ""
+  },
+  {
+    "tag": "ชีวภาพดัดแปลง",
+    "min": "2",
+    "hp": "10",
+    "atk": "3",
+    "crit": "1",
+    "dodge": "2",
+    "regen": "",
+    "ki": "",
+    "vsTag": "",
+    "vsPct": "",
+    "defTag": "ชาวไซย่า",
+    "defPct": "15",
+    "special": ""
   }
 ]
