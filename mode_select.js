@@ -20,6 +20,34 @@ window.playerHasTeam = () => {
   return Array.isArray(team) && team.some(Boolean);
 };
 
+// ปุ่ม Raid Battle CO-OP: สีเขียว ใส่รูปได้ที่ assets/ui/mode_raid.png (ไม่มีไฟล์ก็ใช้ไอคอนเดิม)
+const RAID_CSS = `
+.mode-raid{--glow:#22c55e;position:relative;overflow:hidden;line-height:1.25;background:linear-gradient(180deg,rgba(34,197,94,.75),rgba(22,163,74,.65) 55%,rgba(20,83,45,.85))!important;border:1.5px solid #bbf7d0!important}
+.mode-raid>.mode-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.mode-raid>.mode-shade{position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.8));box-shadow:inset 0 0 18px 4px var(--glow),inset 0 6px 10px rgba(0,0,0,.45)}
+.mode-raid>.mode-label{position:absolute;left:0;right:0;bottom:8px;z-index:3;white-space:pre-line;font-size:16px;font-weight:800;text-shadow:0 2px 4px #000,0 0 8px #000;pointer-events:none}`;
+function decorateRaid(button) {
+  if (!document.getElementById('raidModeCss')) {
+    const style = document.head.appendChild(document.createElement('style'));
+    style.id = 'raidModeCss';
+    style.textContent = RAID_CSS;
+  }
+  button.classList.add('mode-gloss', 'mode-raid');
+  const img = new Image();
+  img.alt = '';
+  img.className = 'mode-img';
+  img.onload = () => {
+    const shade = document.createElement('span');
+    shade.className = 'mode-shade';
+    const label = document.createElement('span');
+    label.className = 'mode-label';
+    label.textContent = 'Raid Battle\nCO-OP';
+    button.replaceChildren(img, shade, label);
+    button.classList.add('has-img');
+  };
+  img.src = 'assets/ui/mode_raid.png';
+}
+
 window.openModeSelect = (missionUrl = 'stage_select.html') => {
   document.getElementById('modeSelect')?.remove();
   const noChars = !hasCharacters();
@@ -37,13 +65,15 @@ window.openModeSelect = (missionUrl = 'stage_select.html') => {
     panel.lastChild.before(Object.assign(document.createElement('div'), {textContent: warning[1]}));
   }
   (blocked ? [['🛡️', 'ไปหน้าจัดทีม', '#2563eb', 'team.html']]
-    : [['📜', 'ภารกิจ', '#2563eb', missionUrl], ['⚔️', 'Battle', '#ea580c', 'pvp.html'], ['🔥', 'Raid<br>Battle', 'linear-gradient(#ef4444,#7f1d1d)', 'coop.html']]).forEach(([icon, label, color, url]) => {
+    : [['📜', 'ภารกิจ', '#2563eb', missionUrl], ['⚔️', 'Battle', '#ea580c', 'pvp.html'], ['🔥', 'Raid Battle<br>CO-OP', '', 'coop.html']]).forEach(([icon, label, color, url]) => {
     const b = panel.lastChild.appendChild(document.createElement('button'));
     b.type = 'button';
-    b.style.cssText = `flex:1;height:130px;border-radius:18px;border:2px solid rgba(255,255,255,.6);background:${color};color:#fff;font-size:18px;font-weight:900;cursor:pointer`;
+    // ทุกปุ่มกว้างและสูงเท่ากัน (150px = ความสูงปุ่มที่มีรูป)
+    b.style.cssText = `flex:1 1 0;min-width:0;height:150px;border-radius:18px;border:2px solid rgba(255,255,255,.6);background:${color};color:#fff;font-size:18px;font-weight:900;cursor:pointer`;
     b.innerHTML = `<div style="font-size:38px">${icon}</div>${label}`;
     if (blocked) b.style.marginTop = '12px';
     b.onclick = () => { location.href = url; };
+    if (url === 'coop.html') decorateRaid(b);
   });
   const close = panel.appendChild(document.createElement('button'));
   close.type = 'button';
