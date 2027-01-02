@@ -702,6 +702,7 @@ body .btn-multi-summon::after{content:"+1";position:absolute;top:-13px;right:4px
           <strong style="font-size:13px;color:#fde047;">🔮 แตะเพื่อเปิดการ์ด</strong>
           <span class="muted" style="font-size:11px;margin-left:6px;" id="orbProgressText"></span>
         </div>
+        <span id="coinGain" role="status" style="display:none;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1.5px solid #fde047;background:#1c1206;color:#fde047;font:900 15px Kanit,sans-serif;box-shadow:0 0 10px #facc15aa;">+<img src="assets/gacha/gold_coin.png" alt="เหรียญทอง" style="width:24px;height:24px;">x1</span>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <button class="btn-reveal-all" id="btnRevealAllOrbs" type="button">✨ เปิดทั้งหมด</button>
           <button class="btn-close-summon-stage" id="btnCloseSummonStage" type="button" style="display:none;">✕ ปิดกลับหน้าตู้</button>
@@ -1231,7 +1232,7 @@ body .btn-multi-summon::after{content:"+1";position:absolute;top:-13px;right:4px
       history = history.slice(0, 80);
       localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
       document.getElementById("summonStageBox").classList.remove("active");
-      activePullSession = null; pendingPullSession = { pullCount, totalCost, entries }; machinePhase = "armed"; renderUI();
+      activePullSession = null; pendingPullSession = { pullCount, totalCost, entries, gotCoin: pullCount === 10 && server.coins !== undefined }; machinePhase = "armed"; renderUI();
     }
 
     function spinMachineAndStartCutscene() {
@@ -1347,6 +1348,7 @@ body .btn-multi-summon::after{content:"+1";position:absolute;top:-13px;right:4px
       document.getElementById("btnRevealAllOrbs").disabled = allRevealed;
       document.getElementById("btnRevealAllOrbs").style.display = allRevealed ? "none" : "inline-block";
       document.getElementById("btnCloseSummonStage").style.display = allRevealed ? "inline-block" : "none";
+      document.getElementById("coinGain").style.display = activePullSession.gotCoin ? "inline-flex" : "none";
       grid.innerHTML = ""; grid.classList.toggle("single-pull", entries.length === 1);
       entries.forEach((entry) => {
         const st = getRarityRankAndStyle(entry.pulled.rarity);
