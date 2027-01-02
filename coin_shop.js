@@ -48,13 +48,20 @@
     head.appendChild(el('div', 'font-size:18px;color:#fde047', 'ร้านแลกเหรียญทอง'));
     const close = head.appendChild(el('button', 'padding:2px 10px;border-radius:8px;background:#334155', '✕'));
     close.onclick = () => wrap.remove();
-    const balance = box.appendChild(el('div', '', 'กำลังโหลด...'));
+    // Mr. Satan พร้อมฟองคำพูด หางฟองชี้ไปที่ปาก
+    const promo = box.appendChild(el('div', 'display:flex;align-items:flex-end;gap:12px;flex-shrink:0'));
+    const bubble = promo.appendChild(el('div', 'position:relative;flex:1;min-width:0;align-self:center;padding:9px 12px;border-radius:16px;background:#fff;color:#0f172a;font-size:13px;line-height:1.5;text-align:center', 'ใครว่าของชิ้นนี้ธรรมดา แชมป์โลกอย่างฉันรับประกันเองว่าของจริง 100%'));
+    bubble.appendChild(el('span', 'position:absolute;right:-11px;bottom:12px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff'));
+    const satan = promo.appendChild(el('img', 'display:block;width:96px;height:96px;flex-shrink:0;object-fit:contain;image-rendering:pixelated'));
+    satan.src = 'assets/gacha/mr_satan.png';
+    satan.alt = 'Mr. Satan';
+    const balance = box.appendChild(el('div', 'display:flex;align-items:center;gap:6px;flex-shrink:0', 'กำลังโหลด...'));
     box.appendChild(el('div', 'opacity:.7;font-size:11px', 'สุ่ม 10 ครั้ง ได้ 1 เหรียญทอง (สุ่มทีละครั้งไม่ได้เหรียญ)'));
     const list = box.appendChild(el('div', 'overflow-y:auto;display:flex;flex-direction:column;gap:6px'));
 
     const draw = async () => {
       const [shop, db] = await Promise.all([cloud.call('get_coin_shop'), characters()]);
-      balance.replaceChildren(coin(30), ` เหรียญทองของคุณ: ${shop.coins}`);
+      balance.replaceChildren(coin(30), `เหรียญทองของคุณ: ${shop.coins}`);
       list.replaceChildren(...shop.items.filter((i) => db[i.id]).map((item) => {
         const c = db[item.id];
         const row = el('div', 'display:flex;align-items:center;gap:10px;padding:6px;border-radius:12px;background:#1e293b');
@@ -65,7 +72,8 @@
         info.appendChild(el('div', '', c.name));
         info.appendChild(el('div', 'opacity:.6;font-size:11px', `${c.title || ''}${item.count ? ` • มีแล้ว ${item.count}` : ''}`));
         const can = shop.coins >= shop.price;
-        const btn = row.appendChild(el('button', `padding:7px 10px;border-radius:10px;color:#0f172a;background:${can ? '#facc15' : '#64748b'}`, ` ${shop.price}`));
+        const btn = row.appendChild(el('button', `display:flex;align-items:center;gap:5px;flex-shrink:0;padding:7px 10px;border-radius:10px;color:#0f172a;background:${can ? '#facc15' : '#64748b'}`, ` ${shop.price}`));
+        btn.textContent = String(shop.price);
         btn.prepend(coin(24));
         btn.disabled = !can;
         btn.onclick = async () => {
