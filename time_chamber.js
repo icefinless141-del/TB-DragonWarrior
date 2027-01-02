@@ -127,21 +127,23 @@
     img.alt = '';
     return img;
   };
-  function popup(c, { title, lines, ok, cancel }) {
+  function popup(c, { title, lines, ok, cancel, blocked }) {
     return new Promise((done) => {
       const back = overlay('chamberPopup', 220);
       const card = back.appendChild(el('div', 'width:min(100%,300px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;border-radius:18px;border:2px solid #a78bfa;background:#0f172a;text-align:center'));
       card.appendChild(el('div', 'font-size:17px;color:#c4b5fd', title));
       card.appendChild(portrait(c, 130));
       card.appendChild(el('div', 'font-size:19px', c?.name || ''));
-      for (const line of lines) card.appendChild(el('div', 'opacity:.85', line));
+      for (const line of lines) card.appendChild(typeof line === 'string' ? el('div', 'opacity:.85', line) : line);
       const row = card.appendChild(el('div', 'display:flex;gap:10px;width:100%'));
       const button = (text, bg, color, value) => {
         const b = row.appendChild(el('button', `flex:1;padding:10px;border-radius:12px;font:800 15px Kanit,sans-serif;background:${bg};color:${color}`, text));
         b.onclick = () => { back.remove(); done(value); };
+        return b;
       };
       if (cancel) button(cancel, '#475569', '#fff', false);
-      button(ok, '#a78bfa', '#1e1b4b', true);
+      const yes = button(ok, '#a78bfa', '#1e1b4b', true);
+      if (blocked) { yes.disabled = true; yes.style.opacity = '.4'; }
     });
   }
 
@@ -242,10 +244,13 @@
         card.appendChild(el('span', 'color:#c4b5fd', max ? 'LV MAX' : `LV ${lv}`));
         card.disabled = max;
         card.onclick = () => run(async () => {
-          if (wallet() < FEE) throw new Error(`Zeni ไม่พอ (ต้องใช้ ${FEE.toLocaleString()})`);
-          const lines = [`LV ${lv} • ค่าเข้า ${FEE.toLocaleString()} Zeni`, 'ระหว่างฝึกจะถูกเอาออกจากทีม'];
+          // ยอดหลังหักค่าเข้า: พอ = เขียว, ไม่พอ = แดง
+          const have = wallet(), short = FEE - have;
+          const after = el('div', 'font-size:15px;font-variant-numeric:tabular-nums', `มี ${have.toLocaleString()} → `);
+          after.appendChild(el('span', `color:${short > 0 ? '#f87171' : '#4ade80'}`, short > 0 ? `ขาดอีก ${short.toLocaleString()}` : `เหลือ ${(-short).toLocaleString()}`));
+          const lines = [`LV ${lv} • ค่าเข้า ${FEE.toLocaleString()} Zeni`, after, 'ระหว่างฝึกจะถูกเอาออกจากทีม'];
           const fresh = cloud.flush();
-          if (!await popup(c, { title: 'ส่งเข้าห้องกาลเวลา?', lines, ok: 'ยืนยัน', cancel: 'ยกเลิก' })) return;
+          if (!await popup(c, { title: 'ส่งเข้าห้องกาลเวลา?', lines, ok: 'ยืนยัน', cancel: 'ยกเลิก', blocked: short > 0 })) return;
           title.textContent = 'กำลังส่งเข้าห้อง...';
           if (await fresh) { location.reload(); return; }
           try { await cloud.call('start_training', { p_slot: slot, p_char: id }); } catch (e) { await draw(); throw e; }
