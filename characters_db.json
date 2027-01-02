@@ -7863,3 +7863,308 @@
     ]
   }
 }
+  "char_030": {
+    "id": "char_030",
+    "name": "Goku (Kid)",
+    "title": "Turtle School's Unpolished Spark",
+    "rarity": "Legendary",
+    "rarity_color": "#f59e0b",
+    "rps_type": "rock",
+    "base_stats": {
+      "hp": 2500,
+      "atk": 4500,
+      "def": 3000,
+      "crit_rate_pct": 30,
+      "crit_dmg_mult": 1.5
+    },
+    "sprites": {
+      "portrait": "assets/characters/char_030/portrait.png"
+    },
+    "status": {
+      "guard": {
+        "enabled": true,
+        "damage_reduction_pct": 65
+      },
+      "hurt": {
+        "enabled": true,
+        "reaction": "stagger",
+        "ki_gain_on_hit": 35
+      },
+      "dodge": {
+        "enabled": true,
+        "evade_rate_pct": 20,
+        "style": "afterimage"
+      }
+    },
+    "animations": {
+      "idle": {
+        "fps": 8,
+        "loop": true,
+        "frames": [
+          "assets/characters/char_030/idle/01.png",
+          "assets/characters/char_030/idle/02.png",
+          "assets/characters/char_030/idle/03.png"
+        ]
+      },
+      "normal_atk": {
+        "fps": 12,
+        "loop": false,
+        "frames": [
+          "assets/characters/char_030/normal_atk/01.png",
+          "assets/characters/char_030/normal_atk/02.png",
+          "assets/characters/char_030/normal_atk/03.png",
+          "assets/characters/char_030/normal_atk/04.png",
+          "assets/characters/char_030/normal_atk/05.png",
+          "assets/characters/char_030/normal_atk/06.png",
+          "assets/characters/char_030/normal_atk/07.png",
+          "assets/characters/char_030/normal_atk/08.png"
+        ]
+      },
+      "super_atk": {
+        "fps": 12,
+        "loop": false,
+        "frames": [
+          "assets/characters/char_030/super_atk/01.png",
+          "assets/characters/char_030/super_atk/02.png",
+          "assets/characters/char_030/super_atk/03.png",
+          "assets/characters/char_030/super_atk/04.png",
+          "assets/characters/char_030/super_atk/05.png",
+          "assets/characters/char_030/super_atk/06.png",
+          "assets/characters/char_030/super_atk/07.png",
+          "assets/characters/char_030/super_atk/08.png",
+          "assets/characters/char_030/super_atk/09.png",
+          "assets/characters/char_030/super_atk/10.png",
+          "assets/characters/char_030/super_atk/11.png",
+          "assets/characters/char_030/super_atk/12.png"
+        ]
+      },
+      "ultra_super": {
+        "fps": 10,
+        "loop": false,
+        "frames": [
+          "assets/characters/char_030/ultra_super/01.png",
+          "assets/characters/char_030/ultra_super/02.png",
+          "assets/characters/char_030/ultra_super/03.png",
+          "assets/characters/char_030/ultra_super/04.png",
+          "assets/characters/char_030/ultra_super/05.png",
+          "assets/characters/char_030/ultra_super/06.png",
+          "assets/characters/char_030/ultra_super/07.png",
+          "assets/characters/char_030/ultra_super/08.png",
+          "assets/characters/char_030/ultra_super/09.png",
+          "assets/characters/char_030/ultra_super/10.png",
+          "assets/characters/char_030/ultra_super/11.png",
+          "assets/characters/char_030/ultra_super/12.png",
+          "assets/characters/char_030/ultra_super/13.png"
+        ]
+      },
+      "guard": {
+        "fps": 10,
+        "loop": true,
+        "frames": [
+          "assets/characters/char_030/guard/01.png",
+          "assets/characters/char_030/guard/02.png",
+          "assets/characters/char_030/guard/03.png",
+          "assets/characters/char_030/guard/04.png",
+          "assets/characters/char_030/guard/05.png",
+          "assets/characters/char_030/guard/06.png"
+        ]
+      },
+      "hurt": {
+        "fps": 12,
+        "loop": false,
+        "frames": [
+          "assets/characters/char_030/hurt/01.png"
+        ]
+      },
+      "dodge": {
+        "fps": 14,
+        "loop": false,
+        "frames": [
+          "assets/characters/char_030/dodge/01.png",
+          "assets/characters/char_030/dodge/02.png",
+          "assets/characters/char_030/dodge/03.png",
+          "assets/characters/char_030/dodge/04.png",
+          "assets/characters/char_030/dodge/05.png",
+          "assets/characters/char_030/dodge/06.png"
+        ]
+      }
+    },
+    "special_skills": [
+      {
+        "name": "I'm Son Goku! Let's Fight!",
+        "type": "active",
+        "trigger": "on_turn_start",
+        "effect_type": "buff_stats",
+        "ext": {},
+        "delay_turns": 0,
+        "effect_duration_turns": 3,
+        "hp_threshold_pct": 0,
+        "heal_hp_pct": 0,
+        "value_pct": 150,
+        "enemy_hp_dmg_pct": 0,
+        "enemy_target": "all_enemies",
+        "transform_to_id": "",
+        "crit_bonus_pct": 15,
+        "crit_dmg_bonus": 0,
+        "ki_gain": 0,
+        "max_triggers": 1,
+        "cutscene": {
+          "enabled": true,
+          "image_source": "portrait",
+          "custom_images": [],
+          "banner_text": "",
+          "post_banner": {
+            "enabled": true,
+            "source": "post_gallery",
+            "images": [
+              "assets/characters/char_030/cutscene_after/01.png"
+            ]
+          }
+        },
+        "description": "เมื่อเริ่มต้นเทิร์น จะแสดงคัตซีนสกิลพิเศษ (+ภาพต่อ) และ เพิ่ม ATK +150% และ เพิ่ม Crit Rate +15% เป็นเวลา 3 เทิร์น (สูงสุด 1 ครั้งต่อการสู้)"
+      },
+      {
+        "name": "Afterimage Dash",
+        "type": "passive",
+        "trigger": "on_dodge",
+        "effect_type": "move_effect",
+        "ext": {
+          "mode": "counter",
+          "extra": "",
+          "chance": "60"
+        },
+        "delay_turns": 0,
+        "effect_duration_turns": 0,
+        "hp_threshold_pct": 0,
+        "heal_hp_pct": 0,
+        "value_pct": 0,
+        "enemy_hp_dmg_pct": 0,
+        "enemy_target": "single_enemy",
+        "transform_to_id": "",
+        "crit_bonus_pct": 0,
+        "crit_dmg_bonus": 0.3,
+        "ki_gain": 100,
+        "max_triggers": 0,
+        "cutscene": {
+          "enabled": false,
+          "image_source": "special_custom",
+          "custom_images": [],
+          "banner_text": "",
+          "post_banner": {
+            "enabled": false,
+            "source": "none",
+            "images": []
+          }
+        },
+        "description": "เอฟเฟกต์ท่าใหญ่แบบ counter (ค่าหลัก 30%, ค่าเสริม %, 3 เทิร์น) (โอกาส 60%) | เมื่อหลบหลีกสำเร็จ จะเพิ่ม Crit DMG +0.3x และ ฟื้นฟู Ki +100 (ถาวรตลอดการต่อสู้)"
+      }
+    ],
+    "special_skill": {
+      "name": "I'm Son Goku! Let's Fight!",
+      "type": "active",
+      "trigger": "on_turn_start",
+      "effect_type": "buff_stats",
+      "ext": {},
+      "delay_turns": 0,
+      "effect_duration_turns": 3,
+      "hp_threshold_pct": 0,
+      "heal_hp_pct": 0,
+      "value_pct": 150,
+      "enemy_hp_dmg_pct": 0,
+      "enemy_target": "all_enemies",
+      "transform_to_id": "",
+      "crit_bonus_pct": 15,
+      "crit_dmg_bonus": 0,
+      "ki_gain": 0,
+      "max_triggers": 1,
+      "cutscene": {
+        "enabled": true,
+        "image_source": "portrait",
+        "custom_images": [],
+        "banner_text": "",
+        "post_banner": {
+          "enabled": true,
+          "source": "post_gallery",
+          "images": [
+            "assets/characters/char_030/cutscene_after/01.png"
+          ]
+        }
+      },
+      "description": "เมื่อเริ่มต้นเทิร์น จะแสดงคัตซีนสกิลพิเศษ (+ภาพต่อ) และ เพิ่ม ATK +150% และ เพิ่ม Crit Rate +15% เป็นเวลา 3 เทิร์น (สูงสุด 1 ครั้งต่อการสู้)"
+    },
+    "special_skill_cutscene": {
+      "duration_ms": 1800,
+      "default_image_source": "special_custom",
+      "banner_images": [],
+      "post_banner": {
+        "enabled": true,
+        "source": "post_gallery",
+        "duration_ms": 2800,
+        "caption": "",
+        "images": [
+          "assets/characters/char_030/cutscene_after/01.png"
+        ]
+      }
+    },
+    "attacks": {
+      "normal": {
+        "name": "Meteor Rush",
+        "multiplier": 1,
+        "ki_cost": 0
+      },
+      "super": {
+        "name": "Kamekameha",
+        "multiplier": 2.5,
+        "ki_cost": 6,
+        "action_effect": {
+          "mode": "damage",
+          "turns": 1,
+          "value": 250,
+          "extra_value": 10,
+          "target": "enemy",
+          "note": ""
+        },
+        "charge_pct": 0,
+        "charge_max": 3,
+        "charge_banner": "",
+        "charge_after": "",
+        "charge_guard": 0,
+        "bonus_tag": "กองทัพโบว์แดง",
+        "bonus_pct": 25
+      },
+      "ultra_super": {
+        "name": "Meteor Combination",
+        "multiplier": 4.5,
+        "ki_cost": 24,
+        "action_effect": {
+          "mode": "damage",
+          "turns": 3,
+          "value": 450,
+          "extra_value": 30,
+          "target": "enemy",
+          "note": ""
+        },
+        "cutscene": {
+          "enabled": true,
+          "style": "center_bar",
+          "duration_ms": 2000,
+          "image_source": "portrait",
+          "banner_images": [],
+          "theme_color": "#f59e0b",
+          "shake_screen": true
+        },
+        "bonus_tag": "กองทัพโบว์แดง",
+        "bonus_pct": 25
+      }
+    },
+    "scale": 0.275,
+    "tags": [
+      "ครอบครัวโกคู",
+      "ชาวไซย่า",
+      "ศิษย์อาจารย์",
+      "สำนักเต่า",
+      "เด็ก",
+      "ดราก้อนบอล"
+    ]
+  }
+}
