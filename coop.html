@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Co-op ตีบอส</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;justify-content:center;padding:14px;background:radial-gradient(circle at 50% 0,#3b1d6e,#0b1020 60%);color:#fff;font:700 14px Kanit,sans-serif}
+  main{width:min(100%,420px);display:flex;flex-direction:column;gap:12px;text-align:center}
+  button,select,input{font:800 15px Kanit,sans-serif;border-radius:12px;border:2px solid rgba(255,255,255,.35);padding:11px;color:#fff;background:#1e293b;width:100%}
+  button{cursor:pointer}
+  button:disabled{opacity:.45}
+  .card{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;border:2px solid #7c3aed;background:rgba(15,23,42,.92)}
+  .card[hidden]{display:none}
+  .go{background:#7c3aed}
+  .ok{background:#15803d}
+  .code{font-size:52px;font-weight:900;letter-spacing:12px;color:#fde047}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .team div{min-width:0;border-radius:12px;border:2px solid #334155;background:#0f172a;padding:6px;font-size:11px}
+  .team img{display:block;width:100%;height:76px;object-fit:contain}
+  .who{display:flex;justify-content:space-between;padding:8px 12px;border-radius:10px;background:#0f172a}
+</style>
+</head>
+<body>
+<main>
+  <button id="back" type="button">← กลับหน้าแรก</button>
+  <div style="font-size:24px;font-weight:900">🤝 ศึกบอสคู่หู</div>
+
+  <section class="card" id="shard" hidden style="border-color:#f59e0b">
+    <div style="display:flex;gap:10px;align-items:center;text-align:left">
+      <img src="assets/ui/shard_goku.png" alt="ชิ้นส่วน" style="width:58px;height:58px">
+      <div style="flex:1;min-width:0">
+        <div>ชิ้นส่วน <b style="color:#fdba74">Goku (Kid)</b></div>
+        <div style="height:12px;border-radius:99px;background:#334155;overflow:hidden;margin:4px 0"><div id="shardBar" style="height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#fde047)"></div></div>
+        <div id="shardText" style="font-size:12px"></div>
+      </div>
+    </div>
+    <button class="go" id="redeem" type="button" style="background:#b45309">แลกรับ Goku (Kid)</button>
+  </section>
+
+  <div id="pop" style="display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.88)">
+    <div class="card" style="width:min(100%,300px);border-color:#f59e0b">
+      <div id="popTitle" style="font-size:18px"></div>
+      <img src="assets/characters/char_030/portrait.png" alt="Goku (Kid)" style="width:160px;height:180px;object-fit:contain;margin:0 auto">
+      <div id="popName" style="color:#fde047;font-size:18px"></div>
+      <button class="ok" id="popOk" type="button"></button>
+      <button id="popNo" type="button">ยกเลิก</button>
+    </div>
+  </div>
+
+  <section class="card" id="home">
+    <div style="width:180px;height:160px;margin:0 auto;background:url(assets/ui/ape_body.png) -163px -195px/6050px 550px no-repeat;image-rendering:pixelated" role="img" aria-label="ลิงยักษ์ เบจิต้า"></div>
+    <div>บอส: <b style="color:#fde047">ลิงยักษ์ เบจิต้า</b></div>
+    <div style="font-size:12px;opacity:.75">คนละ 3 ตัว ลงทีละตัว สลับกันตี • รับรางวัลได้วันละ 3 ครั้ง</div>
+    <select id="diff">
+      <option value="1">ง่าย • ชิ้นส่วน 1-3 / เพชร 50 / Zeni 10,000</option>
+      <option value="2" selected>กลาง • ชิ้นส่วน 5-10 / เพชร 100 / Zeni 20,000 / ยาสุ่ม</option>
+      <option value="3">ยาก • ชิ้นส่วน 10-20 / เพชร 150 / Zeni 30,000 / ยาสุ่ม / ลุ้นเหรียญ</option>
+    </select>
+    <button class="go" id="create" type="button">สร้างห้อง</button>
+    <div style="opacity:.6">หรือเข้าห้องของเพื่อน</div>
+    <input id="code" inputmode="numeric" maxlength="4" placeholder="รหัสห้อง 4 หลัก" style="text-align:center;letter-spacing:6px">
+    <button class="ok" id="join" type="button">เข้าห้อง</button>
+  </section>
+
+  <section class="card" id="room" hidden>
+    <div style="opacity:.7">รหัสห้อง</div>
+    <div class="code" id="roomCode">----</div>
+    <div id="roomDiff" style="font-size:12px;opacity:.75"></div>
+    <div class="who"><span>เจ้าของห้อง</span><span id="p0"></span></div>
+    <div class="who"><span>เพื่อน</span><span id="p1"></span></div>
+    <div style="text-align:left">ทีมของคุณ</div>
+    <div class="team" id="team"></div>
+    <div style="text-align:left">ยาที่จะพกไป (ใช้ได้ 1 ครั้ง แล้วจบเทิร์น)</div>
+    <select id="item"></select>
+    <button class="go" id="ready" type="button">Ready</button>
+    <button id="leave" type="button">ออกจากห้อง</button>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
+<script src="items.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const DIFF = ['', 'ระดับง่าย', 'ระดับกลาง', 'ระดับยาก'];
+  let room = null, isReady = false, timer = 0, leaving = false, team = [], db = [];
+
+  function myTeam() {
+    const id = localStorage.getItem('rpg_uid') || '';
+    const per = read('db_rpg_account_data_' + id, {}), acc = read('db_rpg_account', {});
+    const slots = [per.team, acc.team, read('db_rpg_save', {}).team, read('db_rpg_team', [])].find(Array.isArray) || [];
+    const roster = [per.characters, per.ownedCharacters, acc.characters, read('db_rpg_owned_roster', [])].find(Array.isArray) || [];
+    const training = read('GAME_TRAINING', []);
+    return slots.filter(Boolean).slice(0, 3).map((slot) => {
+      const cid = typeof slot === 'string' ? slot : (slot.dbId || slot.charId || slot.id);
+      const own = roster.find((c) => (c.id || c.charId) === cid) || {};
+      return { id: cid, charId: cid, name: own.name || slot.name, lv: Number(own.lv ?? slot.lv ?? 1), stars: Number(own.stars ?? slot.stars ?? 1) };
+    }).filter((m) => m.id && !training.includes(m.id));
+  }
+  const playerName = () => {
+    const id = localStorage.getItem('rpg_uid') || '';
+    return read('db_rpg_account_data_' + id, {}).name || read('db_rpg_account', {}).name || 'ผู้เล่น';
+  };
+
+  function showTeam() {
+    team = myTeam();
+    $('team').replaceChildren(...team.map((m) => {
+      const dbc = db.find((c) => c.id === m.id) || {};
+      const box = document.createElement('div');
+      const img = box.appendChild(new Image());
+      img.src = dbc.sprites?.portrait || dbc.portrait || '';
+      img.alt = '';
+      box.append(`${dbc.name || m.name} • LV ${m.lv}`);
+      return box;
+    }));
+    const inv = window.Items.inv();
+    const options = window.Items.CATALOG.filter((i) => inv[i.id] > 0).map((i) => new Option(`${i.name.replace('คนเดียว', 'ตัวเรา').replace('ทั้งทีม', 'ทั้งสองคน')} — ${i.desc} (มี ${inv[i.id]})`, i.id));
+    $('item').replaceChildren(new Option('ไม่พกยา', ''), ...options);
+  }
+
+  async function shards() {
+    const s = await cloud.call('coop_shard_info');
+    $('shard').hidden = false;
+    $('shardBar').style.width = `${s.owned ? 100 : Math.min(100, s.shards / s.need * 100)}%`;
+    $('shardText').textContent = s.owned ? 'ได้รับตัวละครแล้ว ✅' : `${s.shards} / ${s.need} ชิ้น`;
+    $('redeem').hidden = s.owned;
+    $('redeem').disabled = s.shards < s.need;
+  }
+  function pop(title, name, ok, cancel) {
+    $('popTitle').textContent = title;
+    $('popName').textContent = name;
+    $('popOk').textContent = ok;
+    $('popNo').hidden = !cancel;
+    $('pop').style.display = 'flex';
+    return new Promise((done) => {
+      const answer = (yes) => { $('pop').style.display = 'none'; done(yes); };
+      $('popOk').onclick = () => answer(true);
+      $('popNo').onclick = () => answer(false);
+    });
+  }
+  $('redeem').onclick = async () => {
+    if (!await pop('ใช้ 300 ชิ้นแลกตัวละครนี้?', 'Goku (Kid)', 'ยืนยัน', true)) return;
+    $('redeem').disabled = true;
+    try {
+      await cloud.call('coop_shard_redeem');
+      await pop('ได้รับตัวละคร!', 'Goku (Kid) +1', 'ตกลง', false);
+      location.reload(); // โหลดรายชื่อตัวละครใหม่จากเซิร์ฟเวอร์
+    } catch (e) { alert(e.message); shards(); }
+  };
+
+  function open(id) {
+    room = id;
+    isReady = false;
+    $('home').hidden = true;
+    $('room').hidden = false;
+    showTeam();
+    poll();
+    timer = setInterval(poll, 1500);
+  }
+  function close(message) {
+    clearInterval(timer);
+    room = null;
+    $('room').hidden = true;
+    $('home').hidden = false;
+    if (message) alert(message);
+  }
+
+  async function poll() {
+    if (!room || leaving) return;
+    let r;
+    try { r = await cloud.call('coop_get', { p_room: room }); } catch (e) { if (/ปิด/.test(e.message)) close(e.message); return; }
+    if (!room) return;
+    $('roomCode').textContent = r.code;
+    $('roomDiff').textContent = DIFF[r.diff];
+    const [a, b] = r.players;
+    $('p0').textContent = a ? `${a.name} ✅ Ready` : 'ยังไม่ Ready';
+    $('p1').textContent = b ? `${b.name} ✅ Ready` : r.joined ? 'เข้าห้องแล้ว ยังไม่ Ready' : 'รอเพื่อน...';
+    isReady = Boolean(r.host ? a : b);
+    $('ready').textContent = isReady ? 'ยกเลิก Ready' : 'Ready';
+    $('item').disabled = isReady;
+    if (!r.started) return;
+    leaving = true;
+    clearInterval(timer);
+    const stage = {
+      id: 'coop', stageId: 'coop', stageName: 'ศึกบอสคู่หู',
+      waves: [{ waveCode: 'BOSS', enemies: [{ id: 'char_004', name: 'ลิงยักษ์ เบจิต้า', lv: 1 }] }],
+      coop: { room, host: r.host, diff: r.diff, players: r.players }
+    };
+    for (const k of ['db_rpg_active_stage', 'db_rpg_selected_stage']) localStorage.setItem(k, JSON.stringify(stage));
+    localStorage.setItem('db_rpg_save', JSON.stringify({ ...read('db_rpg_save', {}), selectedStage: stage }));
+    await cloud.flush();
+    location.href = 'battle_screen.html';
+  }
+
+  const run = async (button, task) => {
+    button.disabled = true;
+    try { await task(); } catch (e) { alert(e.message); }
+    button.disabled = false;
+  };
+  $('create').onclick = (e) => run(e.target, async () => {
+    if (!myTeam().length) throw new Error('ยังไม่ได้จัดทีม กรุณาจัดทีมก่อน');
+    open((await cloud.call('coop_create', { p_diff: Number($('diff').value) })).id);
+  });
+  $('join').onclick = (e) => run(e.target, async () => {
+    if (!myTeam().length) throw new Error('ยังไม่ได้จัดทีม กรุณาจัดทีมก่อน');
+    const code = $('code').value.trim();
+    if (!/^\d{4}$/.test(code)) throw new Error('ใส่รหัสห้อง 4 หลัก');
+    open(await cloud.call('coop_join', { p_code: code }));
+  });
+  $('ready').onclick = (e) => run(e.target, async () => {
+    const data = isReady ? null : { name: playerName(), team: myTeam(), item: $('item').value };
+    await cloud.call('coop_ready', { p_room: room, p_data: data });
+    await poll();
+  });
+  $('leave').onclick = (e) => run(e.target, async () => {
+    await cloud.call('coop_leave', { p_room: room });
+    close();
+  });
+  $('back').onclick = async () => {
+    if (room) await cloud.call('coop_leave', { p_room: room }).catch(() => {});
+    location.href = 'firstpage.html';
+  };
+
+  fetch('characters_db.json', { cache: 'no-store' }).then((r) => r.json()).then((j) => {
+    db = Object.values(j.characters || j);
+    if (room) showTeam();
+  }).catch(() => {});
+  cloud.start(() => { shards().catch((e) => console.warn(e)); });
+})();
+</script>
+</body>
+</html>
