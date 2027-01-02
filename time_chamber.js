@@ -80,9 +80,25 @@
     const j = await (await fetch('characters_db.json', { cache: 'no-store' })).json();
     return Object.fromEntries(Object.values(j.characters || j).map((c) => [c.id, c]));
   }
+  // ตัวเลขบนปุ่ม: จำนวนตัวที่ฝึกครบเวลาแล้ว
+  let slots = [], slotsAt = 0;
+  function badge() {
+    const btn = document.getElementById('chamberButton');
+    if (!btn) return;
+    const n = slots.filter((t) => t.seconds + (Date.now() - slotsAt) / 1000 >= MAX_SEC).length;
+    let b = document.getElementById('chamberBadge');
+    if (!n) return b?.remove();
+    b ||= btn.appendChild(el('span', 'position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#f43f5e;color:#fff;font:900 11px/20px Kanit,sans-serif;text-align:center'));
+    b.id = 'chamberBadge';
+    b.textContent = n;
+  }
+  setInterval(badge, 1000);
   async function load() {
     const list = await cloud.call('get_training');
+    slots = list;
+    slotsAt = Date.now();
     setLocked(list.map((t) => t.char));
+    badge();
     return list;
   }
 
@@ -177,6 +193,8 @@
           if (!await popup(c, { title: 'เอาออกจากห้อง?', lines, ok: 'ยืนยัน', cancel: 'ยกเลิก' })) return;
           if (await cloud.flush()) { location.reload(); return; } // มีเซฟใหม่กว่า: โหลดก่อนค่อยรับ EXP
           const r = await cloud.call('end_training', { p_slot: slot });
+          slots = slots.filter((x) => x.slot !== slot);
+          badge();
           const { from, to } = grantExp(r.char, r.exp);
           setLocked(list.filter((x) => x.slot !== slot).map((x) => x.char));
           await cloud.flush();
