@@ -38,6 +38,15 @@
       button(ok, '#facc15', '#0f172a', true);
     });
   }
+  // Mr. Satan พร้อมฟองคำพูด หางฟองชี้ไปที่ปาก
+  function satanSays(panel, text) {
+    const promo = panel.appendChild(el('div', 'display:flex;align-items:flex-end;gap:12px;flex-shrink:0'));
+    const bubble = promo.appendChild(el('div', 'position:relative;flex:1;min-width:0;align-self:center;padding:9px 12px;border-radius:16px;background:#fff;color:#0f172a;font-size:13px;line-height:1.5;text-align:center', text));
+    bubble.appendChild(el('span', 'position:absolute;right:-11px;bottom:12px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff'));
+    const satan = promo.appendChild(el('img', 'display:block;width:96px;height:96px;flex-shrink:0;object-fit:contain;image-rendering:pixelated'));
+    satan.src = 'assets/gacha/mr_satan.png';
+    satan.alt = 'Mr. Satan';
+  }
   window.openCoinShop = async () => {
     document.getElementById('coinShop')?.remove();
     busy = false;
@@ -64,15 +73,13 @@
     panels.forEach(({ tab, body }, i) => { tab.onclick = () => show(i); box.appendChild(body); });
     const [itemsPanel, coinPanel] = panels.map((x) => x.body);
     // แท็บไอเทม: ยังไม่มีสินค้า
+    satanSays(itemsPanel, 'เทคนิคพิเศษ? ไม่ต้องใช้! แค่มีของชิ้นนี้ไว้ในมือ คุณก็ดูเหนือกว่าคนทั้งโลกแล้ว');
+    // ของในแท็บนี้ซื้อด้วย Zeni ของไอดี (ยอดเดียวกับที่แสดงบนหน้าแรก)
+    const zeni = document.getElementById('zeniCountDisplay')?.textContent || '0';
+    itemsPanel.appendChild(el('div', 'flex-shrink:0;color:#fde68a', `Zeni ของคุณ: ${zeni} Z`));
     itemsPanel.appendChild(el('div', 'margin:auto;opacity:.6;font-size:15px;text-align:center', 'ยังไม่มีไอเทมวางขาย'));
     show(0);
-    // Mr. Satan พร้อมฟองคำพูด หางฟองชี้ไปที่ปาก
-    const promo = coinPanel.appendChild(el('div', 'display:flex;align-items:flex-end;gap:12px;flex-shrink:0'));
-    const bubble = promo.appendChild(el('div', 'position:relative;flex:1;min-width:0;align-self:center;padding:9px 12px;border-radius:16px;background:#fff;color:#0f172a;font-size:13px;line-height:1.5;text-align:center', 'ใครว่าของชิ้นนี้ธรรมดา แชมป์โลกอย่างฉันรับประกันเองว่าของจริง 100%'));
-    bubble.appendChild(el('span', 'position:absolute;right:-11px;bottom:12px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff'));
-    const satan = promo.appendChild(el('img', 'display:block;width:96px;height:96px;flex-shrink:0;object-fit:contain;image-rendering:pixelated'));
-    satan.src = 'assets/gacha/mr_satan.png';
-    satan.alt = 'Mr. Satan';
+    satanSays(coinPanel, 'ใครว่าของชิ้นนี้ธรรมดา แชมป์โลกอย่างฉันรับประกันเองว่าของจริง 100%');
     const balance = coinPanel.appendChild(el('div', 'display:flex;align-items:center;gap:6px;flex-shrink:0', 'กำลังโหลด...'));
     coinPanel.appendChild(el('div', 'opacity:.7;font-size:11px', 'สุ่ม 10 ครั้ง ได้ 1 เหรียญทอง (สุ่มทีละครั้งไม่ได้เหรียญ)'));
     const list = coinPanel.appendChild(el('div', 'flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px'));
