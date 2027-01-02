@@ -36,7 +36,7 @@
     const words = bubble.appendChild(el('span'));
     bubble.appendChild(el('span', 'position:absolute;right:-11px;top:50%;margin-top:-7px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff'));
     const baba = promo.appendChild(el('img', 'display:block;width:52px;height:96px;flex-shrink:0;object-fit:contain;image-rendering:pixelated'));
-    baba.src = 'assets/gacha/baba.png';
+    baba.src = 'assets/ui/baba.png';
     baba.alt = 'ป้าบาบะ';
     const DAY = 86400000;
     const dayNo = () => Math.floor((Date.now() + 7 * 3600000) / DAY); // ไทย = UTC+7
