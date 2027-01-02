@@ -171,6 +171,51 @@ if (list && window.openItemBagModal) {
   }, 700);
 }
 
+// ฉากต่อสู้: ไอคอนยาที่กำลังออกฤทธิ์ใต้ป้าย TURN (ชี้เมาส์หรือแตะเพื่อดูรายละเอียด)
+const turnBadge = document.getElementById('turnBadge');
+if (turnBadge) {
+  const EFFECTS = [
+    {f:'_itemGuard', k:'guard1', title:'ยาป้องกัน', desc:'โดนดาเมจเหลือ 1/5 ทุกครั้ง'},
+    {f:'_itemDodge', k:'dodge1', title:'ยาหลบหลีก', desc:'โอกาสหลบ 80%'},
+    {f:'_itemHit', k:'hit3', title:'ยาแม่นยำ', desc:'โจมตีโดนอย่างน้อย 90%'}
+  ];
+  const row = turnBadge.parentElement.insertBefore(document.createElement('div'), turnBadge.nextSibling);
+  row.id = 'potionHud';
+  row.style.cssText = 'display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0 0 8px;width:max-content;pointer-events:auto;position:relative;z-index:30';
+  let shown = '';
+  setInterval(() => {
+    const b = bs();
+    const list = EFFECTS.map(e => {
+      const units = (b.party || []).filter(u => u.hp > 0 && active(u, e.f));
+      return units.length && {...e, left: Math.max(...units.map(u => u[e.f].to - b.turnNumber)), names: units.map(u => u.name)};
+    }).filter(x => x && !b.battleEnded);
+    const now = JSON.stringify(list.map(x => [x.k, x.left, x.names]));
+    if (now === shown) return; // ไม่วาดใหม่ถ้าไม่เปลี่ยน กล่องรายละเอียดจะได้ไม่หาย
+    shown = now;
+    row.replaceChildren(...list.map(x => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.setAttribute('aria-label', `${x.title} เหลือ ${x.left} เทิร์น`);
+      chip.style.cssText = 'position:relative;display:flex;align-items:center;gap:3px;padding:2px 8px 2px 3px;border-radius:999px;background:rgba(2,6,23,.85);border:1px solid #facc15;color:#fde047;font:900 13px Kanit,sans-serif;cursor:help';
+      chip.appendChild(iconEl({img: KINDS.find(i => i.k === x.k).img}, 30));
+      chip.append(String(x.left));
+      const tip = chip.appendChild(document.createElement('div'));
+      tip.style.cssText = 'display:none;position:absolute;left:calc(100% + 6px);top:0;width:190px;padding:8px 10px;border-radius:10px;background:#0f172a;border:1px solid #facc15;color:#e2e8f0;font:600 11px/1.6 Kanit,sans-serif;text-align:left;pointer-events:none';
+      for (const [text, css] of [[x.title, 'color:#fde047;font-weight:900;font-size:12px'], [x.desc, ''], [`เหลือ ${x.left} เทิร์น`, ''], [`มีผลกับ: ${x.names.join(', ')}`, 'opacity:.75']]) {
+        const line = tip.appendChild(document.createElement('div'));
+        line.textContent = text;
+        line.style.cssText = css;
+      }
+      const open = on => { tip.style.display = on ? 'block' : 'none'; };
+      chip.onpointerenter = e => { if (e.pointerType === 'mouse') open(true); };
+      chip.onpointerleave = e => { if (e.pointerType === 'mouse') open(false); };
+      chip.onclick = () => open(tip.style.display === 'none'); // มือถือ: แตะเพื่อเปิด/ปิด
+      chip.onblur = () => open(false);
+      return chip;
+    }));
+  }, 300);
+}
+
 // หน้า stage_creator: แจกไอเทมให้บัญชีปัจจุบัน
 const reward = document.getElementById('pvpRewardForm');
 if (reward) {
