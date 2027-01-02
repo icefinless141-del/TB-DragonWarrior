@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<script src="folder_sync.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVP Arena</title>
+<style>
+body{margin:0;min-height:100vh;background:#0b1020;color:#e2e8f0;font-family:Kanit,sans-serif;display:flex;justify-content:center;align-items:center;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:url("assets/ui/pvp_bg.gif") center/cover no-repeat;opacity:.5;pointer-events:none;z-index:-1}
+main{width:min(94vw,440px);text-align:center}
+.row{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.card{flex:1;background:#1e293b;border:2px solid #475569;border-radius:12px;padding:8px;font-size:12px}
+.card img{width:100%;height:90px;object-fit:contain;image-rendering:pixelated}
+button,a{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;color:#e2e8f0;background:#334155;text-decoration:none}
+#fight{background:#dc2626;font-size:20px;width:100%;margin-bottom:12px}#fight[hidden]{display:none}
+#spin{width:130px;height:130px;margin:18px auto;border-radius:50%;border:8px solid #334155;border-top-color:#ef4444;border-right-color:#f59e0b;animation:rot .7s linear infinite}
+#spin[hidden]{display:none}@keyframes rot{to{transform:rotate(360deg)}}
+.card{animation:pop .45s backwards cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(0)}}
+#rank{background:#1e293b;border:2px solid #f59e0b;border-radius:14px;padding:12px;margin-bottom:12px}
+/* หน้าตาใหม่ */
+h2{margin:8px 0 14px;font-size:34px;color:#fcd34d;text-shadow:0 2px 0 #78350f,0 0 14px #f59e0b88}
+h2::after{content:"";display:block;width:80%;height:2px;margin:6px auto 0;background:linear-gradient(90deg,transparent,#fbbf24,#38bdf8,#fbbf24,transparent)}
+#emblem{position:relative;width:min(64vw,250px);aspect-ratio:1;margin:0 auto 10px}
+#emblem img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain}
+.aura{position:absolute;inset:6%;border-radius:45% 45% 40% 40%;background:radial-gradient(ellipse at 50% 60%,var(--c) 0 30%,transparent 70%);filter:blur(14px);animation:flare 1.1s ease-in-out infinite alternate}
+.ember{position:absolute;bottom:18%;width:14px;height:34px;border-radius:50%;background:linear-gradient(transparent,var(--c),#fff8);filter:blur(4px);opacity:0;z-index:1;animation:rise 1.4s ease-out infinite}
+@keyframes flare{from{transform:scale(.95);opacity:.65}to{transform:scale(1.12) translateY(-5%);opacity:1}}
+@keyframes rise{20%{opacity:.95}to{transform:translateY(-190px) scale(.2);opacity:0}}
+.emblem.aurafx img{filter:drop-shadow(0 0 10px var(--c))}
+.emblem.master .aura{inset:-8%;filter:blur(18px);animation-duration:.7s}
+.bolts{position:absolute;inset:-6%;width:112%;height:112%;z-index:3;pointer-events:none;fill:none;stroke:#fff;stroke-width:1.2;filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 8px #60a5fa)}
+.bolts polyline{opacity:0;animation:zap 2.2s steps(1) infinite}.bolts polyline:nth-child(2){animation-delay:.7s}.bolts polyline:nth-child(3){animation-delay:1.4s}
+@keyframes zap{0%,6%{opacity:1}3%,9%{opacity:0}}
+#rank{background:linear-gradient(#1e293bee,#0f172aee);border:2px solid #b08d57;padding:12px 16px;box-shadow:inset 0 0 0 3px #0008,0 0 14px #0009}
+.tier{font-size:28px;font-weight:800}.next{text-align:right;font-size:13px}
+.bar{position:relative;height:18px;margin:4px 0;border-radius:99px;border:1px solid #94a3b8;background:#0f172a;overflow:hidden;font-size:11px;line-height:18px}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b45309,#fbbf24)}.bar span{position:relative}
+.stats{display:inline-block;margin-top:6px;padding:4px 16px;border:1px solid #475569;border-radius:8px;background:#0f172a}.stats em{font-style:normal;color:#f87171}
+#fight{background:linear-gradient(#fbbf24,#ea580c);border:2px solid #fde68a;box-shadow:0 0 16px #f59e0baa;font-size:23px;padding:13px}
+a.team{display:block;margin-bottom:12px;background:linear-gradient(#0ea5e9,#075985);border:2px solid #7dd3fc;box-shadow:0 0 14px #0ea5e988;font-size:19px}
+a.home{display:inline-block;background:#1f2937ee;border:2px solid #9ca3af}
+.tier{display:flex;align-items:center;justify-content:center;gap:8px}.tier img{width:44px;height:44px;object-fit:contain}
+.track{display:flex;align-items:center;gap:6px;margin-top:4px}.track .bar{flex:1}.track img{width:42px;height:42px;object-fit:contain}
+/* ปุ่มแก้วใสเคลือบเงา */
+#fight,a.team{position:relative;overflow:hidden;color:#fff;text-shadow:0 2px 3px #000a;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px}
+#fight::before,a.team::before{content:"";position:absolute;left:4px;right:4px;top:3px;height:46%;border-radius:10px 10px 40% 40%;background:linear-gradient(#ffffff73,#ffffff0a);pointer-events:none}
+body #fight{background:linear-gradient(#ef4444d9,#7f1d1dd9)!important;border:2px solid #fca5a5!important;animation:redflash 1.4s ease-in-out infinite!important}
+#fight::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff9,transparent);animation:shine 2.4s infinite;pointer-events:none}
+a.team{background:linear-gradient(#3b82f6a6,#1e3a8acc);border:2px solid #93c5fd;box-shadow:0 0 12px #2563eb99,inset 0 -6px 14px #60a5fa66}
+@keyframes redflash{0%,100%{box-shadow:0 0 8px #ef4444aa,inset 0 -6px 14px #f8717166;filter:brightness(1)}50%{box-shadow:0 0 30px 6px #ff1f1f,inset 0 -6px 18px #fecaca88;filter:brightness(1.3)}}
+@keyframes shine{55%,100%{left:120%}}
+/* การ์ดคู่แข่ง */
+#vs{display:flex;align-items:center;gap:14px;text-align:left;margin:10px 0;padding:12px;border-radius:16px;border:2px solid #ef4444;background:linear-gradient(135deg,#3f0d17ee,#0f172aee);box-shadow:0 0 18px #ef444488;animation:pop .45s backwards}
+#vs[hidden]{display:none}#vs .face{width:76px;height:76px;flex:none;padding:4px;border-radius:14px}
+#vs .face div{width:100%;height:100%;border-radius:10px;background:#0f172a;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:36px;color:#fbbf24}
+#vs .face img{width:100%;height:100%;object-fit:cover;object-position:top}
+#vs b{display:block;font-size:20px;overflow-wrap:anywhere}#vs span{display:flex;align-items:center;gap:6px;color:#fcd34d;font-weight:700}#vs{overflow:hidden}#vs>div:nth-child(2){flex:1;min-width:0}
+#vs .emblem{position:relative;width:112px;height:112px;flex:none;margin:-6px -4px -6px 0}
+#vs .emblem img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain}
+#vs .ember{bottom:8%;width:9px;height:22px;animation-name:rise-sm}
+#vs .aura{filter:blur(10px)}
+@keyframes rise-sm{20%{opacity:.95}to{transform:translateY(-92px) scale(.2);opacity:0}}
+/* การ์ดตามระดับ */
+.row .card{position:relative;text-shadow:0 1px 3px #000,0 0 4px #000}
+.row .card>*:not(.shock){position:relative;z-index:1}.row .card span,.row .card button{text-shadow:none}
+.card.r-Normal{background:linear-gradient(160deg,#9ca3af,#374151);border-color:#d1d5db}
+.card.r-Rare{background:linear-gradient(160deg,#38bdf8,#075985);border-color:#7dd3fc;box-shadow:0 0 10px #38bdf877}
+.card.r-Epic{background:linear-gradient(160deg,#c084fc,#581c87);border-color:#d8b4fe;box-shadow:0 0 12px #a855f788}
+.card.r-Legendary{background:linear-gradient(110deg,#92600a 20%,#fbbf24 40%,#fff7c2 50%,#fbbf24 60%,#92600a 80%);background-size:250% 100%;border-color:#fde68a;box-shadow:0 0 16px #fbbf24aa;animation:pop .45s backwards,gleam 2.2s linear infinite}
+@keyframes gleam{from{background-position:100% 0}to{background-position:-50% 0}}
+.shock{position:absolute;left:-7px;top:-7px;width:calc(100% + 14px);height:calc(100% + 14px);z-index:2;pointer-events:none;fill:none;stroke:#e0f2fe;stroke-width:2;filter:drop-shadow(0 0 4px #38bdf8) drop-shadow(0 0 7px #2563eb)}
+.shock polygon{vector-effect:non-scaling-stroke;animation:shock .36s steps(1) infinite;opacity:0}
+.shock polygon:nth-child(2){animation-delay:.12s}.shock polygon:nth-child(3){animation-delay:.24s}
+@keyframes shock{0%,33%{opacity:1}34%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<main>
+  <h2>⚔️ PVP Arena</h2>
+  <div id="emblem"></div>
+  <div id="rank"></div>
+  <div id="spin" hidden></div>
+  <h3 id="rival"></h3>
+  <div id="vs" hidden></div>
+  <div class="row" id="foes"></div>
+  <button id="fight">🔍 ค้นหาคู่ต่อสู้</button>
+  <button id="cancel" hidden style="width:100%;margin-bottom:12px">✕ ยกเลิกการค้นหา</button>
+  <a href="team.html?from=pvp" class="team">🛡️ จัดทีม</a>
+  <a href="firstpage.html" class="home">🏠 กลับหน้าแรก</a>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
+<script src="mode_select.js"></script>
+<script>
+// ฝันร้ายระดับเดียว
+// รางวัล PVP ตั้งที่บรรทัดนี้ที่เดียว (เพชรต้องตรงกับแถว pvp ในตาราง stage_rewards)
+const L = {exp:3000, gems:30, zeni:2000};
+// เลเวล 20-50 ดาว 2-7 (สุ่มเอนไปทางค่าสูง)
+const high = (min, max) => min + Math.floor(Math.sqrt(Math.random()) * (max - min + 1));
+const TIERS = [[1000,'👑 Master'],[700,'💎 Diamond'],[450,'🔷 Platinum'],[250,'🥇 Gold'],[100,'🥈 Silver'],[0,'🥉 Bronze']];
+const NAMES = ['KakarotTH','ShadowVegeta','เทพหมัดเมา','FriezaFan99','นักล่าดราก้อนบอล','Ultra_Nine','GohanZaa','PiccoloKung','ลุงเต่าสายฟรี','BrolyMaiPloy','TrunksBlade','เจ้าชายไซย่า','SaiyanBoy07','น้องคุริลินหัวใส','BuuMuaiMuai','Zenkai_X','หมัดพลังคลื่น','CellPerfect','ก๊อตจิ888','NongBank_Z','ออมสินซ่า','MrKhun','Ploy_Pika','เอกซุปเปอร์ไซย่า','BallHunter','KaiokenX10','ตาลเองจ้า','BeerusSama','PotaraTH','จอมยุทธพุงพลุ้ย','Mikezaa','FirstBlood99','เบสคุง','Aommy_W','ดาวนาเม็กบ้านเรา','ArmKung007','หนึ่งหมัดจอด','Yamcha_Comeback','เจ๊หมวยสายเติม','NightRaven','Tonkla_TK','มังกรหลับ','GokuBlackTea','PeeMai2027','ไอซ์เย็นเจี๊ยบ','VegitoBlue','พี่โต้งคนเดิม','Kenji_55','SenzuBean','บอลลูกที่แปด'];
+const RANK = {Legendary:4, Epic:3, Rare:2, Normal:1};
+const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
+let pool = [], all = [], team = [], rival = '', busy = false;
+const $ = id => document.getElementById(id);
+
+// เลเวลสูงสุดของตัวที่ผู้เล่นมี ใช้ตั้งเลเวลคู่ต่อสู้
+function playerLevel() {
+  const acc = read('db_rpg_account');
+  const per = read('db_rpg_account_data_' + encodeURIComponent(acc.accountId || ''));
+  const list = [per.characters, per.ownedCharacters, acc.characters, read('db_rpg_save').ownedCharacters].find(Array.isArray) || [];
+  return Math.max(1, ...list.map(c => Number(c?.level ?? c?.lv) || 1));
+}
+// สุ่ม 3 ตัว โดยตัวระดับสูงออกบ่อยกว่า
+function roll() {
+  const bag = [...pool];
+  team = [];
+  while (team.length < 3 && bag.length) {
+    let r = Math.random() * bag.reduce((n, c) => n + (RANK[c.rarity] || 1) ** 2, 0);
+    const i = bag.findIndex(c => (r -= (RANK[c.rarity] || 1) ** 2) <= 0);
+    team.push(...bag.splice(Math.max(0, i), 1));
+  }
+  rival = NAMES[Math.floor(Math.random() * NAMES.length)];
+}
+const rankKey = () => 'pvp_rank_' + (read('db_rpg_account').accountId || 'guest');
+function showRank() {
+  const r = {pts:0, w:0, l:0, streak:0, ...read(rankKey())};
+  if (r.pending) { // ออกกลางแมตช์ = แพ้
+    Object.assign(r, {pending:false, l:r.l + 1, streak:0, pts:Math.max(0, r.pts - 25)});
+    localStorage.setItem(rankKey(), JSON.stringify(r));
+  }
+  const i = TIERS.findIndex(x => r.pts >= x[0]), next = TIERS[i - 1];
+  const level = TIERS.length - i; // Bronze = 1 ... Master = 6
+  paintEmblem($('emblem'), level, TIERS[i][1]);
+  const from = TIERS[i][0], pct = next ? Math.min(100, (r.pts - from) / (next[0] - from) * 100) : 100;
+  $('rank').innerHTML = `<div class="tier"><img src="assets/ranks/${level}R.png" alt="">${TIERS[i][1].split(' ')[1]}</div>
+    <div class="track"><div class="bar"><i style="width:${pct}%"></i><span>${next ? `${r.pts} / ${next[0]}` : 'MAX'}</span></div>${next ? `<img src="assets/ranks/${level + 1}R.png" alt="${next[1]}">` : ''}</div>
+    <div style="text-align:left">${r.pts} แต้ม</div>
+    <div class="stats">ชนะ ${r.w} • แพ้ <em>${r.l}</em> • ชนะติดกัน ${r.streak}</div>`;
+}
+const FRAMES = {gold:'#f59e0b', blue:'#38bdf8', red:'#ef4444', purple:'#a855f7', green:'#22c55e'};
+const myPts = () => Number(read(rankKey()).pts) || 0;
+// โปรไฟล์ที่ส่งให้อีกฝั่ง (เลือกไว้จากหน้าแรก)
+const myProfile = () => { const p = read('GAME_profile'); return {avatar: p.avatar || '', frame: p.frame || 'gold', pts: myPts()}; };
+function showRival(p) {
+  const i = TIERS.findIndex(x => (Number(p.pts) || 0) >= x[0]), at = i < 0 ? TIERS.length - 1 : i;
+  const face = document.createElement('div'); face.className = 'face';
+  face.style.background = FRAMES[p.frame] || FRAMES.gold;
+  const inner = face.appendChild(document.createElement('div')); inner.textContent = '★';
+  // รับเฉพาะรูปในเกม กันลิงก์ภายนอกจากอีกฝั่ง
+  if (typeof p.avatar === 'string' && p.avatar.startsWith('assets/')) {
+    const img = document.createElement('img'); img.src = p.avatar; img.alt = ''; img.onerror = () => inner.textContent = '★'; inner.replaceChildren(img);
+  }
+  const info = document.createElement('div');
+  info.appendChild(document.createElement('b')).textContent = rival;
+  const rank = info.appendChild(document.createElement('span'));
+  const badge = document.createElement('div');
+  paintEmblem(badge, TIERS.length - at, TIERS[at][1]);
+  rank.append(TIERS[at][1].split(' ')[1]);
+  $('vs').replaceChildren(face, info, badge);
+  $('vs').hidden = false; $('rank').hidden = $('emblem').hidden = true;
+}
+function paintEmblem(e, level, title) {
+  const color = {4:'#a855f7', 5:'#22d3ee', 6:'#ff3b1f'}[level];
+  const master = level === 6;
+  e.className = 'emblem' + (color ? (master ? ' aurafx master' : ' aurafx') : '');
+  e.style.setProperty('--c', color || 'transparent');
+  const embers = color ? Array.from({length: master ? 18 : 7}, (_, n) =>
+    `<b class="ember" style="left:${12 + (n * 37) % 72}%;animation-delay:${(n * .23) % 1.4}s"></b>`).join('') : '';
+  const bolts = master ? `<svg class="bolts" viewBox="0 0 100 100"><polyline points="14,20 24,34 18,38 30,54"/><polyline points="88,28 76,42 84,46 70,66"/><polyline points="30,88 40,76 36,72 48,62"/></svg>` : '';
+  e.innerHTML = `${color ? '<div class="aura"></div>' : ''}${embers}<img src="assets/ranks/${level}R.png" alt="${title}">${bolts}`;
+}
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+let cancelled = false;
+
+// ทีมของเรา ในรูปแบบที่อีกฝั่งใช้เป็นคู่ต่อสู้ได้
+function myTeam() {
+  const acc = read('db_rpg_account');
+  const per = read('db_rpg_account_data_' + encodeURIComponent(acc.accountId || ''));
+  const list = [per.team, acc.team, read('db_rpg_save').team, read('db_rpg_team')].find(Array.isArray) || [];
+  const owned = per.characters || acc.characters || [];
+  return list.filter(Boolean).slice(0, 3).map(m => {
+    const id = typeof m === 'string' ? m : m.charId || m.dbId || m.id;
+    const o = owned.find(c => (c.charId || c.id) === id) || {};
+    return {id, lv: Number(o.lv ?? o.level ?? m.lv ?? m.level) || 1, star: Number(o.stars ?? m.stars) || 1};
+  }).filter(f => all.some(c => c.id === f.id));
+}
+
+// สายฟ้าหยึกหยักรอบกรอบ 3 แบบ สลับกันให้ดูช็อต
+function shockBorder() {
+  const path = () => {
+    const pts = [], j = () => 1 + Math.random() * 6;
+    for (let x = 0; x < 100; x += 10) pts.push(`${x},${j()}`);
+    for (let y = 0; y < 100; y += 8) pts.push(`${100 - j()},${y}`);
+    for (let x = 100; x > 0; x -= 10) pts.push(`${x},${100 - j()}`);
+    for (let y = 100; y > 0; y -= 8) pts.push(`${j()},${y}`);
+    return `<polygon points="${pts.join(' ')}"/>`;
+  };
+  return `<svg class="shock" viewBox="0 0 100 100" preserveAspectRatio="none">${path()}${path()}${path()}</svg>`;
+}
+// รอผู้เล่นจริง คืน null ถ้าไม่เจอ
+async function findPlayer(team) {
+  const start = Date.now(), end = start + (15 + Math.random() * 15) * 1000;
+  const name = read('db_rpg_account').name || 'ผู้เล่น';
+  while (!cancelled && Date.now() < end) {
+    const m = await cloud.call('pvp_search', {p_name: name, p_team: team});
+    if (m) return m;
+    $('rival').textContent = `กำลังค้นหาผู้เล่น... ${Math.floor((Date.now() - start) / 1000)}`;
+    await wait(2000);
+  }
+  return null;
+}
+const leaveQueue = () => cloud.call('pvp_cancel').catch(() => {});
+
+async function search() {
+  if (busy || !pool.length) return;
+  if (!window.playerHasTeam()) { alert('ยังไม่ได้จัดทีม กรุณาจัดทีมก่อน'); location.href = 'team.html?from=pvp'; return; }
+  busy = true; cancelled = false;
+  $('fight').hidden = true; $('cancel').hidden = false; $('foes').replaceChildren(); $('spin').hidden = false;
+  $('rival').textContent = 'กำลังค้นหาผู้เล่น...';
+  $('vs').hidden = true; $('rank').hidden = $('emblem').hidden = false;
+  let match = null;
+  try {
+    const mine = myTeam();
+    if (!mine.length) throw new Error('อ่านข้อมูลทีมไม่ได้');
+    mine[0].profile = myProfile(); // ฝากไปกับทีม ไม่ต้องแก้เซิร์ฟเวอร์
+    match = await findPlayer(mine);
+  } catch (e) {
+    console.warn('[pvp]', e.message);
+    for (const stop = Date.now() + 5000 + Math.random() * 6000; !cancelled && Date.now() < stop;) await wait(500);
+  }
+  $('cancel').hidden = true;
+  if (!match) leaveQueue();
+  if (cancelled) {
+    busy = false; $('spin').hidden = true; $('fight').hidden = false; $('rival').textContent = '';
+    return;
+  }
+  document.querySelectorAll('a.team, a.home').forEach(a => a.style.display = 'none');
+  localStorage.setItem(rankKey(), JSON.stringify({pts:0, w:0, l:0, streak:0, ...read(rankKey()), pending:true}));
+  let foes = [], profile = {};
+  if (match) {
+    foes = match.team.filter(f => all.some(c => c.id === f.id));
+    team = foes.map(f => all.find(c => c.id === f.id));
+    rival = match.name;
+    profile = match.team.find(f => f.profile)?.profile || {};
+  }
+  if (!foes.length) {
+    match = null;
+    roll();
+    foes = team.map(c => ({id: c.id, name: c.name, lv: high(20, 50), star: high(2, 7)}));
+    const any = pool[Math.floor(Math.random() * pool.length)];
+    profile = {avatar: any.sprites?.portrait || any.portrait, frame: Object.keys(FRAMES)[Math.floor(Math.random() * 5)],
+      pts: Math.max(0, myPts() + Math.floor(Math.random() * 101) - 50)};
+  }
+  foes = foes.map(({profile: _, ...f}, i) => ({...f, name: team[i].name}));
+  showRival(profile);
+  $('spin').hidden = true;
+  $('foes').replaceChildren(...team.map((c, i) => {
+    const d = document.createElement('div'); d.className = `card r-${RANK[c.rarity] ? c.rarity : 'Normal'}`; d.style.animationDelay = `${i * .25}s, 0s`;
+    const img = d.appendChild(document.createElement('img'));
+    img.src = c.sprites?.portrait || c.portrait || ''; img.alt = '';
+    d.appendChild(document.createElement('div')).textContent = c.name;
+    d.append(`LV ${foes[i].lv} ★${foes[i].star}`);
+    if (foes[i].star >= 7) d.insertAdjacentHTML('beforeend', shockBorder());
+    return d;
+  }));
+  for (let n = 3; n > 0; n--) { $('rival').textContent = `เข้าสนามใน ${n}`; await wait(1000); }
+  enter(foes, match && {id: match.id, host: match.host});
+}
+function enter(foes, live) {
+  const rewards = {exp: L.exp, zeni: L.zeni, gems: L.gems, drops: []};
+  const stage = {
+    id: 'pvp', stageId: 'pvp', stageNumber: 'PVP', title: `PVP vs ${rival}`, stageName: `PVP vs ${rival}`,
+    statMultipliers: {hp: 1, atk: 1, def: 1}, rewards,
+    waves: [{waveCode: 'PVP', enemies: foes, rewards}],
+    live, accountId: read('db_rpg_account').accountId, updatedAt: Date.now()
+  };
+  for (const k of ['db_rpg_active_stage', 'db_rpg_selected_stage']) localStorage.setItem(k, JSON.stringify(stage));
+  localStorage.setItem('db_rpg_save', JSON.stringify({...read('db_rpg_save'), selectedStage: stage}));
+  location.href = 'battle_screen.html';
+}
+$('fight').onclick = search;
+$('cancel').onclick = () => { cancelled = true; $('cancel').hidden = true; };
+window.addEventListener('pagehide', () => { if (busy) leaveQueue(); });
+window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+showRank();
+fetch('characters_db.json', {cache: 'no-store'}).then(r => r.json()).then(db => {
+  // ทีมผู้เล่นใช้ได้ทุกตัว รวม NPC ส่วน pool (ทีมบอท) ไม่สุ่ม NPC
+  all = Object.values(db.characters || db).filter(c => c?.id && c.base_stats);
+  // ร่างแปลง/ร่างสลับ บอทห้ามสุ่มมาเป็นตัวเริ่มต้น
+  const forms = new Set(all.flatMap(c => (c.special_skills || []).map(s =>
+    s.transform_to_id || s.to || s.ext?.to)));
+  pool = all.filter(c => !/^npc/i.test(c.id) && !forms.has(c.id));
+  if (new URLSearchParams(location.search).has('auto')) {
+    history.replaceState(null, '', 'pvp.html'); // รีเฟรชแล้วไม่สุ่มซ้ำเอง
+    search();
+  }
+}).catch(() => { $('rival').textContent = 'โหลด characters_db.json ไม่ได้ (เปิดผ่าน start.bat)'; });
+</script>
+<script src="game_theme.js"></script>
+<script src="tags_view.js"></script>
+</body>
+</html>
