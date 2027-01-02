@@ -5839,8 +5839,8 @@
     "rps_type": "scissors",
     "base_stats": {
       "hp": 5000,
-      "atk": 1500,
-      "def": 2500,
+      "atk": 2500,
+      "def": 2000,
       "crit_rate_pct": 15,
       "crit_dmg_mult": 1.5
     },
@@ -6114,8 +6114,8 @@
     "rarity_color": "#a855f7",
     "rps_type": "paper",
     "base_stats": {
-      "hp": 4000,
-      "atk": 2000,
+      "hp": 3000,
+      "atk": 1000,
       "def": 2500,
       "crit_rate_pct": 10,
       "crit_dmg_mult": 1.5
@@ -7548,7 +7548,7 @@
       "ชีวภาพดัดแปลง"
     ]
   },
-  "char_029": {
+ "char_029": {
     "id": "char_029",
     "name": "Cell Super Perfect",
     "title": "Apex Ascendant",
@@ -7691,7 +7691,9 @@
         "cutscene": {
           "enabled": false,
           "image_source": "special_custom",
-          "custom_images": [],
+          "custom_images": [
+            "assets/characters/char_029/special_cutscene/01.png"
+          ],
           "banner_text": "SAIYAN INSTINCT!",
           "post_banner": {
             "enabled": false,
@@ -7725,7 +7727,9 @@
         "cutscene": {
           "enabled": false,
           "image_source": "special_custom",
-          "custom_images": [],
+          "custom_images": [
+            "assets/characters/char_029/special_cutscene/01.png"
+          ],
           "banner_text": "",
           "post_banner": {
             "enabled": false,
@@ -7763,7 +7767,9 @@
       "cutscene": {
         "enabled": false,
         "image_source": "special_custom",
-        "custom_images": [],
+        "custom_images": [
+          "assets/characters/char_029/special_cutscene/01.png"
+        ],
         "banner_text": "SAIYAN INSTINCT!",
         "post_banner": {
           "enabled": false,
@@ -7774,18 +7780,20 @@
       "description": "เอฟเฟกต์ท่าใหญ่แบบ counter (ค่าหลัก 30%, ค่าเสริม %, 2 เทิร์น) (โอกาส 60%) | เมื่อหลบหลีกสำเร็จ จะฟื้นฟู HP +20% และ ลดเลือดเป้าหมาย 15% และ เพิ่ม ATK +80% และ เพิ่ม Crit Rate +25% และ ฟื้นฟู Ki +150 (ถาวรตลอดการต่อสู้) (สูงสุด 1 ครั้งต่อการสู้)"
     },
     "special_skill_cutscene": {
-      "duration_ms": 1800,
+      "duration_ms": 1200,
       "default_image_source": "special_custom",
-      "banner_images": [],
+      "banner_images": [
+        "assets/characters/char_029/special_cutscene/01.png"
+      ],
       "post_banner": {
         "enabled": true,
         "source": "post_gallery",
         "duration_ms": 8400,
+        "sync_duration": true,
         "caption": "",
         "images": [
           "assets/characters/char_029/cutscene_after/01.mp4"
-        ],
-        "sync_duration": true
+        ]
       }
     },
     "attacks": {
@@ -7829,7 +7837,7 @@
         "cutscene": {
           "enabled": true,
           "style": "center_bar",
-          "duration_ms": 800,
+          "duration_ms": 1200,
           "image_source": "ultra_banner_gallery",
           "banner_images": [
             "assets/characters/char_029/ultra_banner/01.png"
