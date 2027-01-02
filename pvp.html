@@ -292,7 +292,10 @@ fetch('characters_db.json', {cache: 'no-store'}).then(r => r.json()).then(db => 
   // ร่างแปลง/ร่างสลับ บอทห้ามสุ่มมาเป็นตัวเริ่มต้น
   const forms = new Set(all.flatMap(c => (c.special_skills || []).map(s =>
     s.transform_to_id || s.to || s.ext?.to)));
-  pool = all.filter(c => !/^npc/i.test(c.id) && !forms.has(c.id));
+  // ตัวแจกจาก Co-op: บอทเริ่มใช้เมื่อผู้เล่นน่าจะสะสมครบแล้ว (เวลาไทย) อยากเลื่อนให้แก้วันที่
+  const botFrom = { char_030: '2027-01-17' };
+  const day = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Bangkok'});
+  pool = all.filter(c => !/^npc/i.test(c.id) && !forms.has(c.id) && !(day < botFrom[c.id]));
   if (new URLSearchParams(location.search).has('auto')) {
     history.replaceState(null, '', 'pvp.html'); // รีเฟรชแล้วไม่สุ่มซ้ำเอง
     search();
